@@ -6,9 +6,9 @@
 | Complete course rounds | 25% | Verified in local Chromium |
 | Playable park owner | 25% | Verified in local browsers |
 | Visual overhaul | 30% | Verified in local browsers |
-| Final debugging and playtest release | 10% | Local qualification passed. Live check pending |
+| Final debugging and playtest release | 10% | Verified on GitHub Pages |
 
-Verified milestone weight is 90% before the live Pages check. Physical-device playtesting is tracked separately.
+Verified development milestone weight is 100%. Physical-device playtesting remains open.
 
 ## Original export
 
@@ -92,3 +92,10 @@ a versioned service worker. The web HTML SHA-256 is
 `695a6a61075eb88f8035095f5b72f7464602e157f1f880b1ff338a35e166dc4a`.
 The service worker SHA-256 is
 `a610bbbc8205cbe8bda152d459f71a010344a7074bfbe2fce087c74613306d6c`.
+
+The [Pages deployment](https://github.com/hdog960/Minigolf-world/actions/runs/47471839831) published
+release commit `0b2d3ea4b901a8701688a24d89df770ff364f0eb`. All eight live shell files matched the
+tested release byte for byte. A clean Chromium context opened the public site, created a customized
+owner, built a course, started a round and resumed the second hole offline with the first score and
+appearance intact. Linux WebKit also resumed a saved round in a fresh page after the local HTTP
+server was stopped.
