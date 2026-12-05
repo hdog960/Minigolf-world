@@ -162,8 +162,10 @@ const Owner={
   const a=park.owner,o=ref.o;
   a.state=o?.type==='bench'?'sit':'interact';a.pose=.75;
   if(o?.type==='course'&&playCourse){
-   const course=courseOf(o);
-   if(course)CourseRound.start(course);
+   const course=typeof playCourse==='object'?Architect.get(playCourse.id):courseOf(o);
+   if(course?.architect&&playCourse.resume&&CourseRound.locked(course))CourseRound.resume();
+   else if(course?.architect)Architect.begin(course,playCourse.kind);
+   else if(course)CourseRound.start(course);
    return;
   }
   if(ref.pet)patPet();

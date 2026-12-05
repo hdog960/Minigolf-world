@@ -16,11 +16,74 @@ const RLE={enc(str){let o='',i=0;while(i<str.length){const ch=str[i];let j=i+1;w
  },
  grid(a,max){let s='';for(let i=0;i<a.length;i++)s+=String.fromCharCode(97+Math.min(max,a[i]));return this.enc(s);},
  ungrid(str,a){const s=this.dec(str);for(let i=0;i<a.length;i++)a[i]=i<s.length?Math.max(0,s.charCodeAt(i)-97):0;}};
-const packHole=h=>{const o={i:h.id,n:h.name,t:RLE.enc(h.t),o:h.o.map(q=>q.d!==undefined?[q.k,q.x,q.y,q.d]:q.id!==undefined?[q.k,q.x,q.y,'#'+q.id]:[q.k,q.x,q.y]),tee:h.tee,cup:h.cup};if(h.best)o.b=h.best;if(h.ach&&Object.keys(h.ach).length)o.a=h.ach;if(h.custom)o.c=1;return o;};
-const unpackHole=h=>({id:typeof h.i==='string'?h.i:undefined,n:h.n,t:/[0-9]/.test(h.t)?RLE.dec(h.t,GW*GH):h.t,o:(h.o||[]).map(q=>Array.isArray(q)?(q.length<4?{k:q[0],x:q[1],y:q[2]}:typeof q[3]==='string'&&q[3][0]==='#'?{k:q[0],x:q[1],y:q[2],id:+q[3].slice(1)}:{k:q[0],x:q[1],y:q[2],d:q[3]}):q),tee:h.tee,cup:h.cup,best:h.b??h.best??null,ach:h.a||h.ach||{},custom:!!(h.c||h.custom)});
+const packHole=h=>{const o={i:h.id,n:h.name,t:RLE.enc(h.t),o:h.o.map(q=>q.d!==undefined?[q.k,q.x,q.y,q.d]:q.id!==undefined?[q.k,q.x,q.y,'#'+q.id]:[q.k,q.x,q.y]),tee:h.tee,cup:h.cup};if(h.best)o.b=h.best;if(h.ach&&Object.keys(h.ach).length)o.a=h.ach;if(h.custom)o.c=1;
+ if(h.rev>1||h.updated||h.draft||h.retired||h.rounds)o.m=[h.rev||1,h.updated||0,+!!h.draft,+!!h.retired,h.rounds||0,h.strokes||0,h.aces||0];return o;};
+const unpackHole=h=>({id:architectReference(h.i)?h.i:undefined,n:h.n,t:/[0-9]/.test(h.t)?RLE.dec(h.t,GW*GH):h.t,o:(h.o||[]).map(q=>Array.isArray(q)?(q.length<4?{k:q[0],x:q[1],y:q[2]}:typeof q[3]==='string'&&q[3][0]==='#'?{k:q[0],x:q[1],y:q[2],id:+q[3].slice(1)}:{k:q[0],x:q[1],y:q[2],d:q[3]}):q),tee:h.tee,cup:h.cup,best:h.b??h.best??null,ach:h.a||h.ach||{},custom:!!(h.c||h.custom),
+ rev:architectCount(h.m?.[0])||1,updated:architectCount(h.m?.[1],Number.MAX_SAFE_INTEGER),draft:h.m?.[2]===1,retired:h.m?.[3]===1,
+ rounds:architectCount(h.m?.[4]),strokes:architectCount(h.m?.[5]),aces:architectCount(h.m?.[6])});
+const savePoint=p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isInteger(n)&&n>=0&&n<(i?GH:GW));
+function validSavedHole(h){
+ if(!h||typeof h.t!=='string'||h.t.length>GW*GH*3||!savePoint(h.tee)||!savePoint(h.cup)||h.o!=null&&!Array.isArray(h.o))return false;
+ const tiles=RLE.dec(h.t,GW*GH);
+ return tiles.length===GW*GH&&!/[^.gsh#^<>vi]/.test(tiles);
+}
+function packArchitect(p){
+ const a=p.architect,holes=[...a.holes.values()].filter(h=>h.site===null);
+ const courses=[...a.courses.values()];
+ if(!holes.length&&!courses.length&&!Object.keys(a.awards).length)return undefined;
+ return{v:1,holes:holes.map(h=>({z:h.theme,...packHole(h)})),courses:courses.map(c=>({
+  id:c.id,name:c.name,size:c.size,status:c.status,slots:c.slots,host:c.host,open:c.open,fee:c.fee,
+  plays:c.plays,playsToday:c.playsToday,revToday:c.revToday,revTotal:c.revTotal,lastEventDay:c.lastEventDay,
+  visitors:c.visitors,favorites:c.favorites,revisions:c.revisions
+ })),featured:a.featured,awards:a.awards};
+}
+function restoreArchitect(data){
+ if(!data||data.v!==1)return;
+ for(const row of Array.isArray(data.holes)?data.holes:[]){
+  if(!validSavedHole(row)||!Object.hasOwn(THEMES,row.z)||!architectReference(row.i)||Architect.hole(row.i)||
+   (row.o?.length||0)>GW*GH)continue;
+  const raw=unpackHole(row);
+  raw.o=raw.o.filter(o=>o&&savePoint([o.x,o.y])&&['bump','post','mill','move','boost','well','port'].includes(o.k)&&
+   (o.k!=='boost'||Number.isInteger(o.d)&&o.d>=0&&o.d<4)&&
+   (o.k!=='move'||o.d==='x'||o.d==='y')&&(o.k!=='port'||o.id===0||o.id===1));
+  const h=finishHole({...raw,name:architectName(row.n,'Custom hole',28),theme:row.z});
+  h.ok=!Architect.issue(h);Architect.register(h);
+ }
+ for(const raw of Array.isArray(data.courses)?data.courses:[]){
+  if(!raw||!Number.isSafeInteger(raw.id)||raw.id<1||raw.id>1e9||park.courses.has(raw.id)||Architect.get(raw.id))continue;
+  const size=ARCHITECT_LENGTHS[raw.size]?Number(raw.size):3;
+  const c={id:raw.id,architect:true,name:architectName(raw.name,'Custom course'),size,
+   status:['draft','published','archived'].includes(raw.status)?raw.status:'draft',
+   slots:(Array.isArray(raw.slots)?raw.slots:[]).slice(0,size).map((id,i)=>architectReference(id)?id:'unavailable-'+i),
+   host:Number.isSafeInteger(raw.host)?raw.host:null,open:raw.open===true,fee:architectCount(raw.fee,60),
+   plays:architectCount(raw.plays),playsToday:architectCount(raw.playsToday),revToday:architectCount(raw.revToday),
+   revTotal:architectCount(raw.revTotal),lastEventDay:architectCount(raw.lastEventDay),playingN:0,revisions:[],visitors:architectStats(),cond:100,broken:false};
+  for(const key of ['starts','finished','repeat','rating','price','difficulty','variety'])c.visitors[key]=architectCount(raw.visitors?.[key]);
+  c.visitors.favorite=architectReference(raw.visitors?.favorite)?raw.visitors.favorite:null;
+  c.visitors.days=(Array.isArray(raw.visitors?.days)?raw.visitors.days:[]).filter(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)).slice(-14);
+  c.favorites=Object.fromEntries(Object.entries(raw.favorites||{}).filter(([id,n])=>architectReference(id)&&Number.isFinite(n)).map(([id,n])=>[id,architectCount(n)]));
+  for(const record of Array.isArray(raw.revisions)?raw.revisions:[]){
+   if(!record||typeof record.key!=='string'||record.key.length>1400||!Array.isArray(record.holes)||
+    record.holes.length>18||record.holes.some(h=>!Array.isArray(h)||!Object.hasOwn(THEMES,h[1])||!Number.isFinite(h[2])))continue;
+   const r={...record,holes:record.holes.map(h=>[architectName(h[0],'Hole',28),h[1],architectCount(h[2],12)]),
+    recent:(Array.isArray(record.recent)?record.recent:[]).filter(a=>Array.isArray(a)&&a.length===record.holes.length+1&&a.every(Number.isFinite)).slice(-10),
+    events:(Array.isArray(record.events)?record.events:[]).filter(a=>a&&Number.isFinite(a.day)&&Array.isArray(a.standings)&&a.standings.length<=7&&
+     a.standings.every(s=>s&&typeof s.name==='string'&&Number.isFinite(s.strokes))).slice(-5)};
+   for(const key of ['n','par','played','ranked','strokes','aces','tournaments','lastEventDay'])r[key]=architectCount(record[key]);
+   r.last=architectCount(record.last,Number.MAX_SAFE_INTEGER);
+   if(!Number.isFinite(r.best?.strokes)||r.best.strokes<1)r.best=null;
+   c.revisions.push(r);
+  }
+  park.nextId=Math.max(park.nextId,c.id+1);park.architect.courses.set(c.id,c);Architect.sync(c);
+ }
+ if(park.courses.get(data.featured)?.architect)park.architect.featured=data.featured;
+ for(const [key,value] of Object.entries(data.awards||{})){
+  if(/^[\w:/-]{1,160}$/.test(key)&&value&&typeof value.name==='string')
+   Object.defineProperty(park.architect.awards,key,{value:{name:value.name.slice(0,72),day:architectCount(value.day)},enumerable:true});
+ }
+}
 const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,again:null,cloudData:null,localData:null,invalidLocal:null,
  validate(d){
-  const point=p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isInteger(n)&&n>=0&&n<(i?GH:GW));
   if(!d||d.v!==SAVE_VER||typeof d.name!=='string'||typeof d.player!=='string'||typeof d.path!=='string'||
    /[^a-b0-9]/.test(d.path)||RLE.dec(d.path).length!==MAP*MAP||
    !Number.isFinite(d.money)||!Number.isFinite(d.day)||!Number.isFinite(d.minute)||
@@ -31,7 +94,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
   for(const c of d.courses){
    if(!c||!Object.hasOwn(THEMES,c.theme)||!Array.isArray(c.holes)||c.holes.length<1||c.holes.length>9)throw new Error('Save has an invalid course');
    for(const h of c.holes){
-    if(!h||typeof h.t!=='string'||!point(h.tee)||!point(h.cup))throw new Error('Save has an invalid hole');
+    if(!validSavedHole(h))throw new Error('Save has an invalid hole');
     const tiles=RLE.dec(h.t,GW*GH);
     if(tiles.length!==GW*GH||/[^.gsh#^<>vi]/.test(tiles)||
      !playable(tiles[h.tee[1]*GW+h.tee[0]])||!playable(tiles[h.cup[1]*GW+h.cup[0]]))throw new Error('Save has an invalid hole layout');
@@ -50,7 +113,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
    mode:p.owner.mode,dir:p.owner.dir,flip:p.owner.flip,petFollow:p.owner.petFollow},diff:p.diff,money:Math.round(p.money),day:p.day,minute:Math.round(p.minute),weather:p.weather,entryFee:p.entryFee,xp:Math.round(p.xp),level:p.level,
    rating:{sum:+p.rating.sum.toFixed(2),n:+p.rating.n.toFixed(2)},stats:p.stats,fin:p.fin,quest:p.quest,marketing:p.marketing,pet:{kind:p.pet.kind,breed:p.pet.breed,name:p.pet.name,collar:p.pet.collar,x:+p.pet.x.toFixed(2),y:+p.pet.y.toFixed(2),hearts:p.pet.hearts,lv:p.pet.lv||1},
    tutorial:p.tutorial,settings:p.settings,nextId:p.nextId,unlocked:[...p.unlocked],feed:p.feed.slice(0,20),round:p.round,guestsN:p.guests.length,playMs:Math.round(p.playMs),path,litter:lit,objects:objs,
-   courses:[...p.courses.values()].map(c=>({id:c.id,objId:c.objId,name:c.name,theme:c.theme,fee:c.fee,open:c.open,cond:Math.round(c.cond),broken:c.broken,plays:c.plays,revTotal:c.revTotal,playsToday:c.playsToday,revToday:c.revToday,record:c.record||undefined,
+   architect:packArchitect(p),courses:[...p.courses.values()].filter(c=>!c.architect).map(c=>({id:c.id,objId:c.objId,name:c.name,theme:c.theme,fee:c.fee,open:c.open,cond:Math.round(c.cond),broken:c.broken,plays:c.plays,revTotal:c.revTotal,playsToday:c.playsToday,revToday:c.revToday,record:c.record||undefined,
     holes:c.holes.map(packHole)})),
    staff:p.staff.map(s=>[s.id,s.role,s.name])};},
  restore(d){
@@ -72,6 +135,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
   for(const e of d.objects||[]){const[id,type,x,y,th,v,nat,price]=e;const theme=typeof th==='number'?ZONE_IDS[th]:th;if(!Object.hasOwn(ITEMS,type)||type==='gate')continue;let clash=false;const it=ITEMS[type];for(let j=0;j<it.h;j++)for(let i=0;i<it.w;i++)if(!inMap(x+i,y+j)||p.occ[idx(x+i,y+j)]>=0)clash=true;if(clash)continue;
    placeObject(type,x,y,{id,theme,v,nat:!!nat,free:true,data:price!==undefined?{price}:{}});}
   for(const c of d.courses||[]){if(p.objects.has(c.objId)&&c.holes&&c.holes.length)restoreCourse(Object.assign({},c,{holes:c.holes.map(unpackHole)}));}
+  restoreArchitect(d.architect);
   p.round=CourseRound.restore(d.round);
   for(const o of[...p.objects.values()])if(o.type==='course'&&!courseOf(o))removeObject(o,false);
   for(const[id,role,name]of d.staff||[]){if(!STAFF[role])continue;const s=hireStaffQuiet(role,name,id);}

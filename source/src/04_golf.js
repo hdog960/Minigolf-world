@@ -269,7 +269,8 @@ const Golf={on:false,mode:'practice',W:null,ball:null,hole:null,course:null,idx:
   this.course=o.course||null;this.idx=o.idx||0;this.mode=o.mode||'practice';this.round=o.round||null;
   const h=o.hole||(this.course?this.course.holes[this.idx]:genHole('classic',Date.now(),2));this.loadHole(h);if(o.checkpoint)this.restoreShot(o.checkpoint);
   UI.closeSheet();App.setMode('golf');this.on=true;$('#golf').hidden=false;this.resize();
-  if(this.mode==='edit')Editor.start(h,this.course,this.idx);else{Editor.stop();this.hud();this.resize();this.intro();}
+  this.returnSheet=o.returnSheet||null;
+  if(this.mode==='edit')Editor.start(h,this.course,this.idx,o.library);else{Editor.stop();this.hud();this.resize();this.intro();}
   Snd.play('pop');
  },
  loadHole(h){this.hole=h;this.W=makeWorld(h);this.amb=[];this.rings=[];this.works=[];this.ball={x:h.tee[0]+.5,y:h.tee[1]+.5,vx:0,vy:0,sink:0,lip:false,pcd:0};this.shotFrom=[this.ball.x,this.ball.y];this.strokes=0;this.penalties=0;this.still=0;this.hazT=0;this.swingUntil=0;this.state='aim';this.sunk=false;this.parts=[];this.floats=[];this.trail=[];this.stat=null;this.aim=null;this.hideBanner();if(this.on){this.resize();this.intro();}},
@@ -278,9 +279,18 @@ const Golf={on:false,mode:'practice',W:null,ball:null,hole:null,course:null,idx:
   this.penalties=s.penalties;this.W.t=s.worldTime;this.still=s.still;this.hazT=s.hazT;
  },
  intro(){if(Editor.on)return;const el=$('#gIntro');if(!el)return;const h=this.hole,c=this.mode==='round';
+  el.classList.remove('world-arrival');
   el.innerHTML=`<small>${c?`Hole ${this.idx+1} of ${this.course.holes.length}`:this.mode==='practice'?'Practice green':'Test play'}</small><b>${esc(h.name||'Custom hole')}</b><span>Par ${h.par}</span>`;
   el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(this._it);this._it=setTimeout(()=>{el.hidden=true;},2300);},
- close(){this.on=false;$('#golf').hidden=true;Editor.stop();this.hideBanner();App.setMode(App.hasPark()?'park':'title');if(App.hasPark()){UI.refresh(true);Save.auto();}Snd.play('close');},
+ worldArrival(){
+  const h=this.hole,el=$('#gIntro'),theme=THEMES[h.theme];
+  if(!motionEnabled()){el.hidden=true;return;}
+  el.classList.add('world-arrival');
+  el.innerHTML=`<img alt="" src="${imgUrl('logo_'+h.theme)}"><small>${esc(theme.name)} · Hole ${this.idx+1}</small><b>${esc(h.name)}</b><button class="btn ghost xs" data-act="skipWorld">Skip</button>`;
+  clearTimeout(this._it);this._it=setTimeout(()=>{el.hidden=true;},1550);
+  Snd.play('whoosh');
+ },
+ close(){const back=this.returnSheet;this.returnSheet=null;this.on=false;$('#golf').hidden=true;Editor.stop();this.hideBanner();App.setMode(App.hasPark()?'park':'title');if(App.hasPark()){UI.refresh(true);Save.auto();if(back)UI.openSheet('architect',back);}Snd.play('close');},
  resize(){
   if(!this.on)return;
   const width=innerWidth,height=innerHeight;
@@ -554,13 +564,14 @@ const Golf={on:false,mode:'practice',W:null,ball:null,hole:null,course:null,idx:
 /* ============================== GOLF: EDITOR ============================== */
 const EDIT_TOOLS=[{id:'g',n:'Green'},{id:'.',n:'Erase'},{id:'s',n:'Sand'},{id:'h',n:'Hazard'},{id:'#',n:'Wall'},{id:'slope',n:'Slope'},{id:'i',n:'Ice',f:'ice'},{id:'tee',n:'Tee'},{id:'cup',n:'Cup'},{id:'bump',n:'Bumper'},{id:'post',n:'Post'},{id:'mill',n:'Windmill'},{id:'move',n:'Mover',f:'move'},{id:'boost',n:'Booster',f:'boost'},{id:'well',n:'Gravity well',f:'well'},{id:'port',n:'Portal',f:'port'}];
 const Editor={on:false,h:null,course:null,idx:0,tool:'g',dir:1,undo:[],painting:false,lastCell:-1,dirty:false,
- start(h,course,idx){this.on=true;this.h=cloneHole(h);this.course=course;this.idx=idx;this.undo=[];this.dirty=false;Golf.loadHole(this.h);this.palette();this.top();Golf.resize();},
+ start(h,course,idx,library){this.on=true;this.h=cloneHole(h);this.course=course;this.idx=idx;this.source=library||course?.holes[idx];this.undo=[];this.dirty=false;Golf.loadHole(this.h);this.palette();this.top();Golf.resize();},
  stop(){if(!this.on)return;this.on=false;$('#gPal').hidden=true;},
  avail(t){return!t.f||park.unlocked.has(FEATURE_UNLOCK[t.f]);},
  palette(){const pal=$('#gPal');const th=THEMES[this.h.theme];pal.hidden=false;const oldPT=$('.pal-tools',pal),sl=oldPT?oldPT.scrollLeft:0;
   pal.innerHTML=`<div class="pal-tools">${EDIT_TOOLS.map(t=>{const ok=this.avail(t);const name=t.id==='h'?HAZ_NAMES[th.golf.haz]:t.id==='slope'?'Slope '+DIR_ARROW[this.dir]:t.id==='boost'?'Booster '+DIR_ARROW[this.dir]:t.n;
    return`<button class="tool ${this.tool===t.id?'sel':''} ${ok?'':'locked'}" data-act="edTool" data-id="${t.id}" ${ok?'':'aria-disabled="true"'}><canvas width="56" height="56" data-sw="${t.id}"></canvas><span>${esc(name)}</span>${ok?'':`<i>${esc(THEMES[FEATURE_UNLOCK[t.f]].name)}</i>`}</button>`;}).join('')}</div>
-  <div class="pal-actions"><button class="btn ghost" data-act="edUndo">${ICON.undo}<span>Undo</span></button><button class="btn ghost" data-act="edRandom">${ICON.dice}<span>Random</span></button><button class="btn blue" data-act="edTest">${ICON.play}<span>Test hole</span></button><button class="btn green" data-act="edSave">${ICON.check}<span>Save</span></button></div>`;
+  <div class="pal-actions"><button class="btn ghost" data-act="edUndo">${ICON.undo}<span>Undo</span></button><button class="btn ghost" data-act="edRandom">${ICON.dice}<span>Random</span></button><button class="btn blue" data-act="edTest">${ICON.play}<span>Test hole</span></button><button class="btn green" data-act="edSave">${ICON.check}<span>${this.source?.draft?'Build':'Save'}</span></button></div>
+  ${Golf.returnSheet?'<button class="link editor-draft" data-act="archSaveHoleDraft">Save as draft</button>':''}`;
   $$('canvas[data-sw]',pal).forEach(cv=>this.swatch(cv,cv.dataset.sw));const pt=$('.pal-tools',pal),sel=$('.tool.sel',pal);if(pt){pt.scrollLeft=sl;if(sel){const l=sel.offsetLeft-pt.offsetLeft,r=l+sel.offsetWidth;if(l<pt.scrollLeft)pt.scrollLeft=l-8;else if(r>pt.scrollLeft+pt.clientWidth)pt.scrollLeft=r-pt.clientWidth+8;}}},
  pick(id){const t=EDIT_TOOLS.find(x=>x.id===id);if(!t)return;if(!this.avail(t)){UI.toast(`Unlock ${THEMES[FEATURE_UNLOCK[t.f]].name} to use the ${t.n.toLowerCase()}`,'warn');return Snd.play('error');}
   if(this.tool===id&&(id==='slope'||id==='boost'))this.dir=(this.dir+1)%4;this.tool=id;Snd.play('click');this.palette();},
@@ -602,12 +613,15 @@ const Editor={on:false,h:null,course:null,idx:0,tool:'g',dir:1,undo:[],painting:
   for(const o of this.h.o){if(o.k==='port')txt(c,o.id?'B':'A',(o.x+.5)*cs,(o.y+.5)*cs,cs*.4,'#fff','rgba(0,0,0,.6)');if(o.k==='move')txt(c,o.d==='x'?'↔':'↕',(o.x+.5)*cs,(o.y-.1)*cs,cs*.4,'#fff','rgba(0,0,0,.6)');}},
  doUndo(){const s=this.undo.pop();if(!s)return Snd.play('error');Object.assign(this.h,{t:s.t,o:s.o,tee:s.tee,cup:s.cup});Golf.loadHole(this.h);this.top();Snd.play('click');},
  random(){this.snap();const g=genHole(this.h.theme,(Date.now()&0xffffff)^rint(0,1e6),rint(2,4));this.h.t=g.t;this.h.o=g.o;this.h.tee=g.tee;this.h.cup=g.cup;this.dirty=true;Golf.loadHole(this.h);this.top();Snd.play('whoosh');},
- test(){const a=analyzeHole(this.h);if(!a.ok){UI.toast('Connect the tee to the cup first','warn');return Snd.play('error');}$('#gPal').hidden=true;Golf.mode='test';this.on=false;Golf.loadHole(cloneHole(this.h));Golf.hud();Golf.resize();},
+ test(){const issue=Architect.issue(this.h);if(issue){UI.toast(issue,'warn');return Snd.play('error');}$('#gPal').hidden=true;Golf.mode='test';this.on=false;Golf.loadHole(cloneHole(this.h));Golf.hud();Golf.resize();},
  back(){this.on=true;Golf.mode='edit';Golf.loadHole(this.h);this.palette();this.top();Golf.resize();},
  rename(){UI.ask('Name this hole',this.h.name||'',v=>{this.h.name=v.slice(0,28);this.dirty=true;this.top();});},
  cancel(){if(this.dirty)UI.confirm('Leave without saving?','Your changes to this hole will be lost.','Discard changes',()=>Golf.close());else Golf.close();},
- save(){const a=analyzeHole(this.h);if(!a.ok){UI.toast('Connect the tee to the cup first','warn');return Snd.play('error');}
-  const draft=cloneHole(this.h);delete draft.id;const h=finishHole(draft);h.custom=true;h.best=null;h.ach={};if(!h.name)h.name='Custom hole';
-  if(this.course){if(!CourseRound.checkEdit(this.course))return;this.course.holes[this.idx]=h;courseLayoutChanged(this.course);}
-  park.stats.holesDesigned=(park.stats.holesDesigned||0)+1;addXP(15);Snd.play('fanfare');UI.toast(`Saved ${h.name}, par ${h.par}`,'good');this.dirty=false;Golf.close();Quests.check();},
+ save(build=true){
+  if(this.course&&!CourseRound.checkEdit(this.course))return;
+  const h=Architect.writeHole(this.source,cloneHole(this.h),build);
+  if(!h)return Snd.play('error');
+  Snd.play('fanfare');UI.toast(build?`Saved ${h.name}, par ${h.par}`:`Saved ${h.name} as a draft`,'good');
+  this.dirty=false;Golf.close();Quests.check();
+ },
 };

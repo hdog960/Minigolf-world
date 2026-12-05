@@ -39,3 +39,16 @@ Perform a full debugging pass AFTER all feature implementation, including explor
 Deploy only the tested, reproducible static output using the verified GitHub Pages configuration. Confirm live URL and service worker behavior when access permits; distinguish local/emulated verification from live/physical checks. Record commit SHA, build hash, screenshots, tests, migration notes and precise remaining blockers. Deliver a short friend playtest checklist: create recognizable owner, walk park, interact with guests/pet, play a whole course without ejection, pause/resume, create/test a hole, inspect multiple themed worlds.
 ## Execution contract
 One developer owns this assignment. Work independently in incremental commits, maintain a checked progress ledger with phase weights and evidence, use branches as appropriate, keep pristine baseline and source history. Avoid parallel conflicting writers, unapproved scope expansion, paid dependencies, and unnecessary human checkpoints. Foundry may be inspected as an optional toolkit, not required or imported blindly. Treat a clean repo, passing tests, functional owner and complete rounds, genuinely cohesive visuals, and final full debugging as acceptance gates. Do not call the work finished until verified or precise external blockers are documented. Final deliverable is a playable, polished build ready for owner and friend playtesting, not a commercial launch.
+
+## Course Architect expansion
+
+The Course Architect builds on the released owner, golf, save and resort graphics systems. Implementation follows these dependencies.
+
+| Stage | Roadmap phases | Qualification |
+| --- | --- | --- |
+| Shared hole library and ordered routes | 1–3, 12 | Stored hole identities, detached holes, drafts, cross-world references and repair |
+| Owner play and records | 4–5, 7–8, 12 | All four lengths, persistent rounds, themed transitions and revision scorecards |
+| Admissions and park prestige | 6, 9–11 | Shared capacity, visitor history, feature designation, World Tour trophies and tournaments |
+| Presentation and release | 13–14 | Mobile browser flows, large-library scenarios, previous release upgrades and existing-game regression |
+
+[Course Architect release evidence](docs/COURSE_ARCHITECT.md)

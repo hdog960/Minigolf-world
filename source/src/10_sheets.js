@@ -20,17 +20,19 @@ const SHEETS={
   return{title:'Decorations',html:tabs+`<p class="hint">Decorations near a course raise its quality. Matching the course's world counts the most.</p><div class="grid g3">${DECOR_BY_THEME[th].map(t=>itemCard(t,th,true)).join('')}</div>`,
    after(b){const on=$('.tabs .on',b);if(on)on.scrollIntoView({block:'nearest',inline:'center'});}};}},
  courses:{live:true,render(){const list=[...park.courses.values()];
-  const cards=list.map(c=>{const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];
+  const cards=list.map(c=>{if(c.architect)return ArchitectUI.courseCard(c);const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];
    return`<button class="ccard" data-act="courseOpen" data-id="${c.id}"><img class="cl" alt="" src="${imgUrl('logo_'+(c.theme==='classic'?'classic':c.theme))}"><span class="cm"><b>${esc(c.name)}</b>${starsHTML(courseStars(c))}<small>${c.holes.length} holes, ${c.playsToday} plays today, ${fmt$(c.revToday)}</small>${barHTML(c.cond,c.cond<45?'bad':c.cond<70?'warn':'')}</span><span class="chip ${st[0]}">${st[1]}</span></button>`;}).join('');
   const active=CourseRound.course;
   const paused=active?'<div class="round-summary"><span><b>'+esc(active.name)+
    '</b><small>Round paused · Hole '+(CourseRound.current.index+1)+' of '+active.holes.length+'</small></span>'+
    '<button class="btn ghost xs" data-act="roundManage">Options</button>'+
    '<button class="btn green xs" data-act="roundResume">Resume</button></div>':'';
-  return{title:'Courses',html:paused+`<div class="btnrow"><button class="btn green" data-act="pickItem" data-type="course">${ICON.plus}<span>New course</span></button><button class="btn purple" data-act="practice">${ICON.flag}<span>Practice</span></button></div>`+
+  return{title:'Courses',html:paused+`<button class="arch-entry" data-act="openArchitect"><span class="arch-entry-icon">${ICON.flag}</span><span><b>Course Architect</b><small>Hole library and custom courses</small></span><span aria-hidden="true">›</span></button>
+   <div class="btnrow"><button class="btn green" data-act="pickItem" data-type="course">${ICON.plus}<span>New course</span></button><button class="btn purple" data-act="practice">${ICON.flag}<span>Practice</span></button></div>`+
    (list.length?`<div class="list">${cards}</div>`:`<div class="empty"><img alt="" src="${thumb('course','classic',96)}"><p>No courses yet. Build one on a glowing lot and guests will start arriving by ferry.</p></div>`)};}},
  course:{live:true,render(o){const c=park.courses.get(o.id);if(!c)return null;const obj=objOfCourse(c);if(obj&&(!UI.sel||UI.sel.o!==obj))UI.sel={o:obj};const th=THEMES[c.theme];
   const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];const val=courseValue(c);const locked=CourseRound.locked(c),lock=locked?'aria-disabled="true"':'';
+  const hosted=Architect.hosted(c);
   const holes=c.holes.map((h,i)=>`<li class="hole"><img alt="" src="${holeThumb(h,64)}"><span class="hm"><b>${i+1}. ${esc(h.name)}</b><small>Par ${h.par}${h.best?`, your best ${h.best}`:''}${h.ach&&h.ach.hio?' ⛳':''}</small></span><button class="btn ghost xs practice-hole" data-act="holePlay" data-id="${c.id}" data-i="${i}" aria-label="Practice hole ${i+1}">Practice</button><button class="btn blue xs" data-act="holeEdit" data-id="${c.id}" data-i="${i}" aria-label="Edit hole ${i+1}" ${lock}>${ICON.edit}</button>${c.holes.length>1?`<button class="btn ghost xs" data-act="holeDel" data-id="${c.id}" data-i="${i}" aria-label="Remove hole ${i+1}" ${lock}>${ICON.trash}</button>`:''}</li>`).join('');
   return{title:`<span class="ttl">${esc(c.name)}</span><button class="ibtn sm" data-act="courseRename" data-id="${c.id}" aria-label="Rename course" ${lock}>${ICON.edit}</button>`,
    html:`<div class="chips"><span class="chip zc" style="--c:${th.accent}">${esc(th.name)}</span><span class="chip ${st[0]}">${st[1]}</span>${starsHTML(courseStars(c))}</div>
@@ -41,6 +43,7 @@ const SHEETS={
    <div class="cond"><span>Condition ${Math.round(c.cond)}%</span>${barHTML(c.cond,c.cond<45?'bad':c.cond<70?'warn':'')}${c.broken||c.cond<90?`<button class="btn orange xs" data-act="courseRepair" data-id="${c.id}">Service ${fmt$(c.broken?600:250)}</button>`:''}</div>
    ${stepperHTML('Price per round',c.fee,'courseFee',c.id,0,60,`Guests think it's worth about ${fmt$(val)}`)}
    <button class="toggle" role="switch" aria-checked="${c.open}" data-act="courseToggle" data-id="${c.id}"><span>Open for guests</span><i></i></button>
+   ${hosted.length?'<h3>Custom routes from this entrance</h3><div class="arch-courses">'+hosted.map(x=>ArchitectUI.courseCard(x)).join('')+'</div>':''}
    <h3>Holes <small>${c.holes.length} of 9, par ${c.par}</small></h3><ol class="holes">${holes}</ol>
    ${c.holes.length<9?`<button class="rowbtn" data-act="holeAdd" data-id="${c.id}" ${lock}><span class="ri">${ICON.plus}</span><span><b>Add a hole</b><small>${fmt$(holeCost(c))}. More holes earn more per round.</small></span></button>`:''}
    <button class="link danger" data-act="objRemove" ${lock}>Remove this course</button>`};}},

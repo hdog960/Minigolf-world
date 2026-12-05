@@ -169,11 +169,12 @@ const UI={sel:null,sheet:null,sheetOpen:false,lastRefresh:0,lastSheet:0,questHTM
    return '<tr><td>'+(i+1)+'</td><th scope="row">'+esc(h.name)+(a.picked?'<small>Picked up</small>':'')+
     '</th><td>'+h.par+'</td><td>'+a.strokes+'</td><td>'+a.penalties+'</td><td>'+(h.best??'–')+'</td></tr>';
   }).join('');
-  const best=r.personalBest?'New personal best · '+total.strokes+' strokes':
+  const best=r.kind==='test'?'Test round · no records or rewards':r.personalBest?'New personal best · '+total.strokes+' strokes':
    c.record?'Personal best · '+c.record.strokes+' strokes':'Sink every hole to set a course record';
   Golf.hideBanner();
   this.modal('<h2>'+esc(c.name)+' scorecard</h2><p class="big">'+CourseRound.signed(total.strokes-c.par)+
-   '</p><p>'+esc(best)+'</p><div class="scroll"><table class="score round-score"><thead><tr><th>#</th>'+
+   '</p><p>'+esc(best)+'</p>'+(r.tour?'<p class="arch-medal">★ World Tour complete</p>':'')+
+   (r.event?ArchitectUI.standings(r.event):'')+'<div class="scroll"><table class="score round-score"><thead><tr><th>#</th>'+
    '<th>Hole</th><th>Par</th><th>Score</th><th>Penalty</th><th>Best</th></tr></thead><tbody>'+rows+
    '</tbody><tfoot><tr><td></td><th scope="row">Total</th><td>'+c.par+'</td><td>'+total.strokes+'</td><td>'+
    total.penalties+'</td><td></td></tr></tfoot></table></div><p>Golf rewards · '+fmt$(total.cash)+' · '+total.xp+
@@ -283,9 +284,10 @@ const Actions={
  pathMode(el){Input.tool.erase=el.dataset.v==='erase';UI.toolStrip();Snd.play('click');},
  parkTab(el){UI.parkTab=el.dataset.tab;UI.sheet.opts.tab=el.dataset.tab;UI.renderSheet(false);Snd.play('click');},
  // course
- courseOpen(el){const c=park.courses.get(+el.dataset.id);if(!c)return;const o=objOfCourse(c);if(Owner.walking()){UI.closeSheet();Owner.approach({o});return;}UI.sel={o};Cam.flyTo(o.x+2,o.y+2,Math.max(Cam.z,.8));UI.openSheet('course',{id:c.id});},
+ courseOpen(el){const c=park.courses.get(+el.dataset.id);if(!c)return;if(c.architect){UI.openSheet('architect',{id:c.id});return;}const o=objOfCourse(c);if(Owner.walking()){UI.closeSheet();Owner.approach({o});return;}UI.sel={o};Cam.flyTo(o.x+2,o.y+2,Math.max(Cam.z,.8));UI.openSheet('course',{id:c.id});},
  courseRound(el){
   const c=park.courses.get(+el.dataset.id);
+  if(c?.architect){Architect.begin(c);return;}
   if(Owner.walking()&&c){UI.closeSheet();Owner.approach({o:objOfCourse(c)},true);}
   else CourseRound.start(c);
  },
@@ -296,16 +298,17 @@ const Actions={
  },
  holeEdit(el){
   const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;
-  if(c?.holes[i]&&!Golf.on&&CourseRound.checkEdit(c))Golf.open({course:c,idx:i,mode:'edit'});
+  if(c?.holes[i]&&!c.architect&&!Golf.on&&CourseRound.checkEdit(c)&&!Architect.lockedHole(c.holes[i]))Golf.open({course:c,idx:i,mode:'edit'});
  },
- holeAdd(el){const c=park.courses.get(+el.dataset.id);if(!c||c.holes.length>=9||!CourseRound.checkEdit(c))return;const cost=holeCost(c);if(!spend(cost,'build'))return;
-  const h=genHole(c.theme,(Date.now()^c.id*7919)>>>0,clamp(1+Math.ceil(c.holes.length/2),2,4));c.holes.push(h);courseLayoutChanged(c);Snd.play('place');UI.toast('Added hole '+c.holes.length+': '+h.name,'good');addXP(10);Quests.check();UI.renderSheet(true);},
+ holeAdd(el){const c=park.courses.get(+el.dataset.id);if(!c||c.architect||c.holes.length>=9||!CourseRound.checkEdit(c)||c.playingN)return;const cost=holeCost(c);if(!spend(cost,'build'))return;
+  const h=genHole(c.theme,(Date.now()^c.id*7919)>>>0,clamp(1+Math.ceil(c.holes.length/2),2,4));c.holes.push(h);Architect.register(h,c.id);courseLayoutChanged(c);Snd.play('place');UI.toast('Added hole '+c.holes.length+': '+h.name,'good');addXP(10);Quests.check();UI.renderSheet(true);},
  holeDel(el){
   const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;
-  if(!c?.holes[i]||c.holes.length<=1||!CourseRound.checkEdit(c))return;
-  UI.confirm('Remove hole '+(i+1)+'?',c.holes[i].name+' will be removed from '+c.name+'.','Remove hole',()=>{
-   if(!CourseRound.checkEdit(c))return;
-   c.holes.splice(i,1);courseLayoutChanged(c);Snd.play('remove');UI.renderSheet(true);
+  if(!c?.holes[i]||c.architect||c.holes.length<=1||!CourseRound.checkEdit(c)||Architect.lockedHole(c.holes[i]))return;
+  const hole=c.holes[i];
+  UI.confirm('Remove hole '+(i+1)+'?',hole.name+' will stay in your hole library.','Remove hole',()=>{
+   if(!CourseRound.checkEdit(c)||Architect.lockedHole(hole))return;
+   c.holes.splice(i,1);Architect.detach(hole,c);courseLayoutChanged(c);Snd.play('remove');Save.now(false);UI.renderSheet(true);
   });
  },
  courseFee(el){const c=park.courses.get(+el.dataset.id);if(!c)return;c.fee=stepFee(c.fee,+el.dataset.d,0,60);Snd.play('click');UI.renderSheet(true);},
@@ -395,7 +398,7 @@ const Actions={
  roundMenu(){CourseRound.choose();},
  roundResume(){
   const c=CourseRound.course;
-  if(Owner.walking()&&c){UI.closeModal();UI.closeSheet();Owner.approach({o:objOfCourse(c)},true);}
+  if(Owner.walking()&&c&&objOfCourse(c)&&CourseRound.current.kind!=='test'){UI.closeModal();UI.closeSheet();Owner.approach({o:objOfCourse(c)},c.architect?{id:c.id,resume:true}:true);}
   else CourseRound.resume();
  },
 
@@ -432,4 +435,4 @@ const Actions={
  titlePractice(){Golf.open({mode:'practice',hole:genHole(rpick(['classic','pirate','volcano','space']),Date.now()>>>0,rint(2,3))});},
  tutorNext(){Tutor.next();},tutorSkip(){Tutor.skip();},
 };
-function doRemove(o){if(o.type==='course'&&!CourseRound.checkEdit(courseOf(o)))return;const nm=o.type==='course'?courseOf(o)?.name:ITEMS[o.type].name;const val=removeObject(o,true);Snd.play('remove');Fx.sparks(o.x+o.w/2,o.y+o.h/2,'#c9a26a');if(val)Fx.float(o.x+o.w/2,o.y+o.h/2,'+'+fmt$(val),'#7dff9a');if(!o.nat)feed('🧹',`Removed ${nm}`);Quests.check();UI.refresh(true);}
+function doRemove(o){if(o.type==='course'&&!CourseRound.checkEdit(courseOf(o)))return;const nm=o.type==='course'?courseOf(o)?.name:ITEMS[o.type].name;const val=removeObject(o,true);if(val===false){UI.toast('Finish any rounds using this entrance first.','warn');return;}Snd.play('remove');Fx.sparks(o.x+o.w/2,o.y+o.h/2,'#c9a26a');if(val)Fx.float(o.x+o.w/2,o.y+o.h/2,'+'+fmt$(val),'#7dff9a');if(!o.nat)feed('🧹',`Removed ${nm}`);Quests.check();UI.refresh(true);}
