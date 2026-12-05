@@ -4,7 +4,7 @@ const Tutor={i:-1,spot:null,
   {text:()=>`Hey there, I'm ${GUIDE.name}! Welcome to your island. Let's open with a mini golf course. Tap Build to start.`,target:'#tb_openBuild',until:(e,a)=>e==='open'&&a==='build'},
   {text:()=>'Pick the mini golf course.',target:'[data-act="pickItem"][data-type="course"]',until:(e,a)=>e==='tool'&&a==='course'},
   {text:()=>'See the glowing lots? Every world has nine of them. I saved you a sunny one right by the entrance. Tap the price button to build it.',spot:{x:TUTOR_LOT.cx,y:TUTOR_LOT.cy,w:4,h:4},fly:[TUTOR_LOT.cx+2,TUTOR_LOT.cy+3.4],target:'[data-act="stripPlace"]',until:(e,a)=>e==='placed'&&a==='course'},
-  {text:()=>'The ferry is bringing guests! Tap your new course, then a purple play button to putt a hole yourself.',target:'[data-act="holePlay"],[data-act="courseRound"]',until:e=>e==='golf'},
+  {text:()=>'The ferry is bringing guests! Tap your new course, then Play course to putt every hole in order.',target:'[data-act="courseRound"]',until:e=>e==='golf'},
   {text:()=>'Guests get hungry and need restrooms. Build a snack shack and restrooms in the back corner of a lot, right beside a path.',target:'#tb_openBuild',until:(e,a)=>e==='placed'&&(a==='snack'||a==='restroom')},
   {text:()=>`That's the basics! Follow the quest card up top to grow the park. Find me on the plaza for tips, and give ${park.pet.name} a pat now and then.`,done:true},
  ],
@@ -49,7 +49,7 @@ const App={mode:'title',speed:1,speedIdx:1,paused:false,modalOpen:false,last:0,t
    if(this.mode==='park'&&park){if(dt>1/26)this.slow+=dt;else this.slow=Math.max(0,this.slow-dt*.5);if(this.slow>3&&Render.dprCap>1.25&&!document.hidden){Render.dprCap-=.25;Render.resize();this.slow=0;}
    if(!this.paused&&!this.modalOpen){Sim.update(dt);park.playMs+=dt*1000;}Cam.update(dt);Render.frame(dt);Terrain.pump(2);UI.refresh();UI.tickMoney(dt);this.tick+=dt;if(this.tick>20){this.tick=0;Save.auto();}}
    else if(this.mode==='title'&&park&&this.demo){this.demoStep(dt);Cam.update(dt);Render.frame(dt);Terrain.pump(3);}
-   else if(this.mode==='golf')Golf.frame(dt);
+   else if(this.mode==='golf'&&!this.modalOpen)Golf.frame(dt);
   }catch(e){console.error(e);}
   requestAnimationFrame(n=>this.loop(n));},
  /* ---- the live island behind the title ---- */

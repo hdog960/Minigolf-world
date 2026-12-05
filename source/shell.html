@@ -176,6 +176,10 @@ h2,h3,h4,b,.num{font-family:var(--font-display);font-weight:400;letter-spacing:.
 .toggle[aria-checked="true"] i{background:var(--green)}.toggle[aria-checked="true"] i::after{left:25px}
 .cond{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:8px 0;font-weight:900;font-size:13.5px}
 .holes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.round-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin:8px 0;border-radius:16px;background:#16364e}
+.round-summary span{min-width:0}.round-summary small,.round-score small{display:block;color:var(--muted);font-size:11px}
+.round-summary button,.practice-hole{flex:none}.round-modal .mcard{width:min(520px,100%)}
+.round-score th:first-child,.round-score td:first-child{width:2ch}.round-score th[scope=row]{text-align:left}
 .hole{display:flex;align-items:center;gap:8px;padding:6px;border-radius:14px;background:rgba(255,255,255,.06)}
 .hole img{width:56px;height:56px;border-radius:9px;flex:none}
 .hm{flex:1;min-width:0;display:flex;flex-direction:column}.hm b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hm small{font-size:12.5px;color:var(--muted)}

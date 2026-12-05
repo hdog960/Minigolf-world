@@ -256,19 +256,23 @@ const _thumbCache=new Map();
 function holeThumb(h,size=72){const key=h.t+JSON.stringify(h.o)+h.tee+h.cup+h.theme+size;let u=_thumbCache.get(key);if(u)return u;const cs=size/GW;const cv=makeCanvas(size*2,size*2);const c=cv.getContext('2d');c.scale(2,2);drawHoleStatic(c,h,cs,true);u=cv.toDataURL();if(_thumbCache.size>300)_thumbCache.clear();_thumbCache.set(key,u);return u;}
 
 /* ============================== GOLF: CONTROLLER ============================== */
-const Golf={on:false,mode:'play',W:null,ball:null,hole:null,course:null,idx:0,strokes:0,state:'aim',cs:30,ox:0,oy:0,cv:null,ctx:null,stat:null,dpr:1,
+const Golf={on:false,mode:'practice',W:null,ball:null,hole:null,course:null,idx:0,strokes:0,penalties:0,hazT:0,state:'aim',cs:30,ox:0,oy:0,cv:null,ctx:null,stat:null,dpr:1,
  aim:null,parts:[],floats:[],trail:[],still:0,round:null,shotFrom:null,sunk:false,_bt:0,amb:[],rings:[],works:[],
  init(){this.cv=$('#gcv');this.ctx=this.cv.getContext('2d');
   this.cv.addEventListener('pointerdown',e=>this.down(e));this.cv.addEventListener('pointermove',e=>this.move(e));this.cv.addEventListener('pointerup',e=>this.up(e));this.cv.addEventListener('pointercancel',()=>{this.aim=null;Editor.painting=false;});},
  open(o){
-  this.course=o.course||null;this.idx=o.idx||0;this.mode=o.mode||'play';this.round=o.round||null;
-  const h=o.hole||(this.course?this.course.holes[this.idx]:genHole('classic',Date.now(),2));this.loadHole(h);
+  this.course=o.course||null;this.idx=o.idx||0;this.mode=o.mode||'practice';this.round=o.round||null;
+  const h=o.hole||(this.course?this.course.holes[this.idx]:genHole('classic',Date.now(),2));this.loadHole(h);if(o.checkpoint)this.restoreShot(o.checkpoint);
   UI.closeSheet();App.setMode('golf');this.on=true;$('#golf').hidden=false;this.resize();
   if(this.mode==='edit')Editor.start(h,this.course,this.idx);else{Editor.stop();this.hud();this.resize();this.intro();}
   Snd.play('pop');
  },
- loadHole(h){this.hole=h;this.W=makeWorld(h);this.amb=[];this.rings=[];this.works=[];this.ball={x:h.tee[0]+.5,y:h.tee[1]+.5,vx:0,vy:0,sink:0,lip:false,pcd:0};this.shotFrom=[this.ball.x,this.ball.y];this.strokes=0;this.state='aim';this.sunk=false;this.parts=[];this.floats=[];this.trail=[];this.stat=null;this.aim=null;this.hideBanner();if(this.on){this.resize();this.intro();}},
- intro(){if(Editor.on)return;const el=$('#gIntro');if(!el)return;const h=this.hole,c=this.course&&this.mode!=='test'&&this.mode!=='practice';
+ loadHole(h){this.hole=h;this.W=makeWorld(h);this.amb=[];this.rings=[];this.works=[];this.ball={x:h.tee[0]+.5,y:h.tee[1]+.5,vx:0,vy:0,sink:0,lip:false,pcd:0};this.shotFrom=[this.ball.x,this.ball.y];this.strokes=0;this.penalties=0;this.still=0;this.hazT=0;this.state='aim';this.sunk=false;this.parts=[];this.floats=[];this.trail=[];this.stat=null;this.aim=null;this.hideBanner();if(this.on){this.resize();this.intro();}},
+ restoreShot(s){
+  this.state=s.state;this.ball={...s.ball};this.shotFrom=[...s.shotFrom];this.strokes=s.strokes;
+  this.penalties=s.penalties;this.W.t=s.worldTime;this.still=s.still;this.hazT=s.hazT;
+ },
+ intro(){if(Editor.on)return;const el=$('#gIntro');if(!el)return;const h=this.hole,c=this.mode==='round';
   el.innerHTML=`<small>${c?`Hole ${this.idx+1} of ${this.course.holes.length}`:this.mode==='practice'?'Practice green':'Test play'}</small><b>${esc(h.name||'Custom hole')}</b><span>Par ${h.par}</span>`;
   el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(this._it);this._it=setTimeout(()=>{el.hidden=true;},2300);},
  close(){this.on=false;$('#golf').hidden=true;Editor.stop();this.hideBanner();App.setMode(App.hasPark()?'park':'title');if(App.hasPark()){UI.refresh(true);Save.auto();}Snd.play('close');},
@@ -289,58 +293,92 @@ const Golf={on:false,mode:'play',W:null,ball:null,hole:null,course:null,idx:0,st
  move(e){if(Editor.on)return Editor.move(e);if(!this.aim||e.pointerId!==this.aim.id)return;this.aim.x=e.clientX;this.aim.y=e.clientY;},
  up(e){Snd.unlock();if(Editor.on)return Editor.up(e);if(!this.aim||e.pointerId!==this.aim.id)return;const a=this.shotVec();this.aim=null;if(a&&a.p>.04)this.shoot(a.dx*a.p*VMAX,a.dy*a.p*VMAX,a.p);},
  shotVec(){const a=this.aim;if(!a)return null;const dx=a.x0-a.x,dy=a.y0-a.y,d=Math.hypot(dx,dy);if(d<6)return null;const maxD=Math.min(window.innerWidth,window.innerHeight)*.36;return{dx:dx/d,dy:dy/d,p:clamp(d/maxD,0,1)};},
- shoot(vx,vy,p){const b=this.ball;b.vx=vx;b.vy=vy;this.shotFrom=[b.x,b.y];this.strokes++;this.state='roll';this.still=0;Snd.play('putt',p);this.hud();},
+ shoot(vx,vy,p){const b=this.ball;b.vx=vx;b.vy=vy;this.shotFrom=[b.x,b.y];this.strokes++;this.state='roll';this.still=0;Snd.play('putt',p);this.hud();CourseRound.saveCheckpoint();},
  fx(k,v){const G=Golf;if(k==='wall')Snd.play('bounce',v);else if(k==='bump'){Snd.play('bumper');G.burst(G.ball.x,G.ball.y,'#ff6a5a',8);}else if(k==='portal'){Snd.play('portal');G.burst(G.ball.x,G.ball.y,'#7af0ff',14);}else if(k==='boost'){if(G.W.t-G._bt>.4){Snd.play('boost');G._bt=G.W.t;}}else if(k==='lip')Snd.play('bounce',3);},
  frame(dt){if(!this.on)return;const b=this.ball,W=this.W;
   if(this.state==='roll'){const sp=Math.hypot(b.vx,b.vy);const n=Math.min(48,Math.max(1,Math.ceil(sp*dt/.04)));const h=dt/n;let ev=null;
    for(let i=0;i<n;i++){W.t+=h;ev=subStep(W,b,h,this.fx);if(ev)break;}
    if(sp>3&&Math.random()<.5)this.trail.push({x:b.x,y:b.y,t:.3});
-   if(ev==='cup')this.sink();else if(ev==='haz')this.hazard();else if(ev==='oob'){b.x=this.shotFrom[0];b.y=this.shotFrom[1];b.vx=b.vy=0;this.state='aim';}
+   if(ev==='cup')this.sink();else if(ev==='haz')this.hazard();else if(ev==='oob')this.resetAfterShot(true);
    else{const ch=tAt(this.hole,Math.floor(b.x),Math.floor(b.y));if(ch==='s'&&sp>2&&Math.random()<.3)this.burst(b.x,b.y,SAND_COL[this.hole.theme],2,.6);
-    const s2=Math.hypot(b.vx,b.vy);if(s2<.12){this.still+=dt;const need=SLOPE_DIR[ch]?.55:.2;if(this.still>need){b.vx=b.vy=0;this.state='aim';if(this.strokes>=12)this.finish(true);}}else this.still=0;}}
+    const s2=Math.hypot(b.vx,b.vy);if(s2<.12){this.still+=dt;const need=SLOPE_DIR[ch]?.55:.2;if(this.still>need)this.resetAfterShot(false);}else this.still=0;}}
   else W.t+=dt;
   if(this.state==='sink'){b.sink+=dt*3;const cx=this.hole.cup[0]+.5,cy=this.hole.cup[1]+.5;b.x=lerp(b.x,cx,.25);b.y=lerp(b.y,cy,.25);if(b.sink>=1){this.sunk=true;this.finish(false);}}
-  if(this.state==='haz'){this.hazT-=dt;if(this.hazT<=0){b.x=this.shotFrom[0];b.y=this.shotFrom[1];b.vx=b.vy=0;b.sink=0;this.state='aim';if(this.strokes>=12)this.finish(true);}}
+  if(this.state==='haz'){this.hazT-=dt;if(this.hazT<=0)this.resetAfterShot(true);}
   for(const o of W.bumps)if(o.hitT>0)o.hitT-=dt;
   for(const p of this.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.t-=dt;}this.parts=this.parts.filter(p=>p.t>0);
   for(const f of this.floats){f.t-=dt;f.y-=dt*.8;}this.floats=this.floats.filter(f=>f.t>0);for(const t of this.trail)t.t-=dt;this.trail=this.trail.filter(t=>t.t>0);
   this.draw();},
+ resetAfterShot(returnToStart){
+  const b=this.ball;
+  if(returnToStart){[b.x,b.y]=this.shotFrom;b.sink=0;}
+  b.vx=b.vy=0;
+  this.state='aim';
+  if(this.strokes>=12)this.finish(true);
+  else CourseRound.saveCheckpoint();
+ },
  burst(x,y,col,n=10,sp=2.5){for(let i=0;i<n;i++){const a=Math.random()*TAU,s=Math.random()*sp;this.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,g:3,t:.4+Math.random()*.5,col,r:.05+Math.random()*.05});}},
  confetti(){const cols=['#ffcf3a','#ff5b4f','#39c25a','#2f8df2','#8b52f2','#ff6fae'];for(let i=0;i<70;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,s=4+Math.random()*6;this.parts.push({x:this.hole.cup[0]+.5,y:this.hole.cup[1]+.5,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:7,t:1.2+Math.random(),col:cols[i%6],r:.07,conf:true});}},
- sink(){const b=this.ball;b.vx=b.vy=0;this.state='sink';Snd.play('cup');this.burst(this.hole.cup[0]+.5,this.hole.cup[1]+.5,'#ffffff',14,2.2);this.rings.push({x:this.hole.cup[0]+.5,y:this.hole.cup[1]+.5,t:0},{x:this.hole.cup[0]+.5,y:this.hole.cup[1]+.5,t:-.18});},
- hazard(){const b=this.ball;this.state='haz';this.hazT=.9;const hz=this.W.th.golf.haz;this.strokes++;
+ sink(){const b=this.ball;b.vx=b.vy=0;this.state='sink';Snd.play('cup');this.burst(this.hole.cup[0]+.5,this.hole.cup[1]+.5,'#ffffff',14,2.2);this.rings.push({x:this.hole.cup[0]+.5,y:this.hole.cup[1]+.5,t:0},{x:this.hole.cup[0]+.5,y:this.hole.cup[1]+.5,t:-.18});CourseRound.saveCheckpoint();},
+ hazard(){const b=this.ball;this.state='haz';this.hazT=.9;const hz=this.W.th.golf.haz;this.strokes++;this.penalties++;
   if(hz==='lava'||hz==='tar'){Snd.play('sizzle');this.burst(b.x,b.y,hz==='lava'?'#ff8a2a':'#6a5a7a',16,3);}else if(hz==='void'){Snd.play('portal');this.burst(b.x,b.y,'#b9a8ff',16,2);}else if(hz==='quicksand'){Snd.play('sink');this.burst(b.x,b.y,'#c99d55',10,1.5);}else{Snd.play('splash');this.burst(b.x,b.y,'#bfe8ff',18,3.5);}
-  this.floats.push({x:b.x,y:b.y-.3,t:1.3,txt:'+1 penalty',col:'#ff6a5a'});this.hud();},
+  this.floats.push({x:b.x,y:b.y-.3,t:1.3,txt:'+1 penalty',col:'#ff6a5a'});this.hud();CourseRound.saveCheckpoint();},
  finish(picked){
-  this.state='done';const h=this.hole,strokes=picked?this.strokes+1:this.strokes,rel=strokes-h.par;
-  const name=strokes===1&&!picked?'Hole in one!':rel<=-3?'Albatross!':rel===-2?'Eagle!':rel===-1?'Birdie!':rel===0?'Par':picked?'Picked up':rel===1?'Bogey':rel===2?'Double bogey':'+'+rel+' over par';
-  if(strokes===1&&!picked){Snd.play('hio');this.confetti();this.fireworks(7);}else if(rel<0){Snd.play('birdie');this.confetti();this.fireworks(3);}else if(rel===0)Snd.play('chime');
-  let reward='';
-  if(this.mode==='play'||this.mode==='round'){
-   if(!h.best||strokes<h.best)h.best=strokes;const th=h.theme,st=park.stats;
-   if(rel<=0&&!picked)st.golfPar[th]=true;if(rel<=-1&&!picked)st.golfBirdie[th]=true;if(strokes===1&&!picked)st.hio=(st.hio||0)+1;
-   const ach=h.ach||(h.ach={});let cash=0,xp=5;
-   if(rel<=0&&!picked&&!ach.par){ach.par=1;cash+=300;xp+=20;}if(rel<=-1&&!picked&&!ach.bird){ach.bird=1;cash+=700;xp+=30;}if(strokes===1&&!picked&&!ach.hio){ach.hio=1;cash+=2500;xp+=80;}
-   if(cash){earn(cash,'golf');reward=`Bonus ${fmt$(cash)}`;}addXP(xp);Quests.check();
-   if(this.round)this.round.scores[this.idx]=strokes;
+  if(this.state==='done'||this.mode==='edit')return;
+  this.state='done';
+  const strokes=this.strokes+Number(picked);
+  if(this.mode==='round'){
+   const result=CourseRound.finish(picked,strokes,this.penalties);
+   if(result)this.showRoundResult(result,true);
+   return;
   }
-  const last=!this.round||this.idx>=this.course.holes.length-1;
-  const btns=[];if(this.mode==='test')btns.push(['editBack','Back to editor','blue']);
-  else if(this.mode==='practice')btns.push(['practiceNew','New hole','green']);
-  else if(this.round&&!last)btns.push(['nextHole','Next hole','green']);
-  else if(this.round&&last)btns.push(['scorecard','See scorecard','green']);
-  btns.push(['retryHole','Play again','blue']);if(this.mode!=='test')btns.push(['golfExit','Back to park','ghost']);
-  this.showBanner(name,`${strokes} stroke${strokes>1?'s':''} on a par ${h.par}`,reward,btns,(rel<0||strokes===1)&&!picked);
+  const btns=this.mode==='test'?[['editBack','Back to editor','green']]:
+   [['practiceNew','New hole','green'],['golfExit',App.hasPark()?'Back to park':'Back to title','ghost']];
+  btns.splice(1,0,['retryHole',this.mode==='test'?'Test again':'Practice again','blue']);
+  this.showHoleResult({strokes,picked,penalties:this.penalties,cash:0},btns,true);
+ },
+ showRoundResult(result,celebrate=false){
+  this.state='done';
+  this.strokes=result.strokes;
+  this.penalties=result.penalties;
+  if(!result.picked){this.ball.x=this.hole.cup[0]+.5;this.ball.y=this.hole.cup[1]+.5;this.ball.sink=1;}
+  this.hud();
+  const final=this.round.phase==='complete';
+  const buttons=final?[['scorecard','See scorecard','green']]:
+   [['nextHole','Next hole','green'],['roundMenu','Pause round','ghost']];
+  this.showHoleResult(result,buttons,celebrate);
+ },
+ showHoleResult(result,buttons,celebrate){
+  const {strokes,picked,penalties,cash}=result,rel=strokes-this.hole.par;
+  const title=picked?'Picked up':strokes===1?'Hole in one!':rel<=-3?'Albatross!':rel===-2?'Eagle!':
+   rel===-1?'Birdie!':rel===0?'Par':rel===1?'Bogey':rel===2?'Double bogey':'+'+rel+' over par';
+  if(celebrate&&!picked){
+   if(strokes===1){Snd.play('hio');this.confetti();this.fireworks(7);}
+   else if(rel<0){Snd.play('birdie');this.confetti();this.fireworks(3);}
+   else if(rel===0)Snd.play('chime');
+  }
+  const sub=strokes+' '+(strokes===1?'stroke':'strokes')+' on a par '+this.hole.par+
+   (penalties?' · '+penalties+' '+(penalties===1?'penalty':'penalties'):'');
+  this.showBanner(title,sub,cash?'Bonus '+fmt$(cash):'',buttons,!picked&&rel<0);
  },
  showBanner(title,sub,reward,btns,gold){const el=$('#gBanner');el.innerHTML=`<div class="gb-card ${gold?'gold':''}"><h2>${esc(title)}</h2><p>${esc(sub)}</p>${reward?`<p class="gb-reward">${esc(reward)}</p>`:''}<div class="gb-btns">${btns.map(([a,l,c])=>`<button class="btn ${c}" data-act="${a}">${esc(l)}</button>`).join('')}</div></div>`;el.hidden=false;},
  hideBanner(){const el=$('#gBanner');if(el)el.hidden=true;},
  hud(){
   if(Editor.on)return;const h=this.hole,top=$('#gTop'),bot=$('#gBot');
-  const title=this.course&&this.mode!=='test'?esc(this.course.name):this.mode==='practice'?'Practice green':'Test play';
-  const sub=this.course&&this.mode!=='test'?`Hole ${this.idx+1} of ${this.course.holes.length}: ${esc(h.name)}`:esc(h.name||'Custom hole');
-  top.innerHTML=`<button class="ibtn" data-act="${this.mode==='test'?'editBack':'golfExit'}" aria-label="Close">${ICON.close}</button><div class="gt-mid"><b>${title}</b><small>${sub}</small></div><div class="gt-score"><span>Par ${h.par}</span><b>${this.strokes}</b><small>strokes</small></div>`;
+  const round=this.mode==='round',test=this.mode==='test';
+  const title=round?esc(this.course.name):test?'Test hole':'Practice hole';
+  const sub=(round?'Hole '+(this.idx+1)+' of '+this.course.holes.length+' · ':'')+esc(h.name||'Custom hole');
+  const action=round?'roundMenu':test?'editBack':'golfExit';
+  const label=round?(this.round.phase==='complete'?'See scorecard':'Pause round'):test?'Back to editor':'Close practice';
+  top.innerHTML='<button class="ibtn" data-act="'+action+'" aria-label="'+label+'">'+(round?ICON.pause:ICON.close)+
+   '</button><div class="gt-mid"><b>'+title+'</b><small>'+sub+'</small></div><div class="gt-score"><span>Par '+h.par+
+   '</span><b>'+this.strokes+'</b><small>strokes'+(this.penalties?' · '+this.penalties+' penalty':'')+'</small></div>';
   const guide=!park||park.settings.guide!==false;
-  bot.innerHTML=`<div class="gb-row">${this.mode==='test'?`<button class="btn blue" data-act="editBack">${ICON.edit}<span>Editor</span></button>`:''}${this.mode==='practice'?`<button class="btn green" data-act="practiceNew">New hole</button>`:''}<button class="btn ghost" data-act="retryHole">${ICON.retry}<span>Retry</span></button><button class="btn ghost ${guide?'on':''}" data-act="toggleGuide" aria-pressed="${guide}">Aim guide</button></div><p class="g-hint">Drag back from anywhere on the screen, then let go to putt.</p>`;
+  const total=round?'<p class="g-hint">Round '+CourseRound.totals().strokes+' strokes · Course par '+this.course.par+'</p>':'';
+  const retry=round?'':'<button class="btn ghost" data-act="retryHole">'+ICON.retry+'<span>Retry</span></button>';
+  bot.innerHTML='<div class="gb-row">'+retry+'<button class="btn ghost '+(guide?'on':'')+
+   '" data-act="toggleGuide" aria-pressed="'+guide+'">Aim guide</button></div>'+total+
+   '<p class="g-hint">Drag back from anywhere on the screen, then let go to putt.</p>';
  },
  predict(vx,vy){const W=this.W,b={x:this.ball.x,y:this.ball.y,vx,vy,lip:false,pcd:0};const pts=[];const saveT=W.t;let hits=0;
   for(let s=0;s<90;s++){const n=6,h=.016/n*2;for(let i=0;i<n;i++){const ev=subStep(W,b,h,k=>{if(k==='wall'||k==='bump')hits++;},true);if(ev){W.t=saveT;pts.push([b.x,b.y]);return pts;}}if(s%2===0)pts.push([b.x,b.y]);if(hits>=2||Math.hypot(b.vx,b.vy)<.3)break;}
@@ -424,7 +462,7 @@ const Editor={on:false,h:null,course:null,idx:0,tool:'g',dir:1,undo:[],painting:
  palette(){const pal=$('#gPal');const th=THEMES[this.h.theme];pal.hidden=false;const oldPT=$('.pal-tools',pal),sl=oldPT?oldPT.scrollLeft:0;
   pal.innerHTML=`<div class="pal-tools">${EDIT_TOOLS.map(t=>{const ok=this.avail(t);const name=t.id==='h'?HAZ_NAMES[th.golf.haz]:t.id==='slope'?'Slope '+DIR_ARROW[this.dir]:t.id==='boost'?'Booster '+DIR_ARROW[this.dir]:t.n;
    return`<button class="tool ${this.tool===t.id?'sel':''} ${ok?'':'locked'}" data-act="edTool" data-id="${t.id}" ${ok?'':'aria-disabled="true"'}><canvas width="56" height="56" data-sw="${t.id}"></canvas><span>${esc(name)}</span>${ok?'':`<i>${esc(THEMES[FEATURE_UNLOCK[t.f]].name)}</i>`}</button>`;}).join('')}</div>
-  <div class="pal-actions"><button class="btn ghost" data-act="edUndo">${ICON.undo}<span>Undo</span></button><button class="btn ghost" data-act="edRandom">${ICON.dice}<span>Random</span></button><button class="btn blue" data-act="edTest">${ICON.play}<span>Test</span></button><button class="btn green" data-act="edSave">${ICON.check}<span>Save</span></button></div>`;
+  <div class="pal-actions"><button class="btn ghost" data-act="edUndo">${ICON.undo}<span>Undo</span></button><button class="btn ghost" data-act="edRandom">${ICON.dice}<span>Random</span></button><button class="btn blue" data-act="edTest">${ICON.play}<span>Test hole</span></button><button class="btn green" data-act="edSave">${ICON.check}<span>Save</span></button></div>`;
   $$('canvas[data-sw]',pal).forEach(cv=>this.swatch(cv,cv.dataset.sw));const pt=$('.pal-tools',pal),sel=$('.tool.sel',pal);if(pt){pt.scrollLeft=sl;if(sel){const l=sel.offsetLeft-pt.offsetLeft,r=l+sel.offsetWidth;if(l<pt.scrollLeft)pt.scrollLeft=l-8;else if(r>pt.scrollLeft+pt.clientWidth)pt.scrollLeft=r-pt.clientWidth+8;}}},
  pick(id){const t=EDIT_TOOLS.find(x=>x.id===id);if(!t)return;if(!this.avail(t)){UI.toast(`Unlock ${THEMES[FEATURE_UNLOCK[t.f]].name} to use the ${t.n.toLowerCase()}`,'warn');return Snd.play('error');}
   if(this.tool===id&&(id==='slope'||id==='boost'))this.dir=(this.dir+1)%4;this.tool=id;Snd.play('click');this.palette();},
@@ -471,7 +509,7 @@ const Editor={on:false,h:null,course:null,idx:0,tool:'g',dir:1,undo:[],painting:
  rename(){UI.ask('Name this hole',this.h.name||'',v=>{this.h.name=v.slice(0,28);this.dirty=true;this.top();});},
  cancel(){if(this.dirty)UI.confirm('Leave without saving?','Your changes to this hole will be lost.','Discard changes',()=>Golf.close());else Golf.close();},
  save(){const a=analyzeHole(this.h);if(!a.ok){UI.toast('Connect the tee to the cup first','warn');return Snd.play('error');}
-  const h=finishHole(cloneHole(this.h));h.custom=true;h.best=null;h.ach={};if(!h.name)h.name='Custom hole';
-  if(this.course){this.course.holes[this.idx]=h;this.course.ver++;recalcCourse(this.course);}
+  const draft=cloneHole(this.h);delete draft.id;const h=finishHole(draft);h.custom=true;h.best=null;h.ach={};if(!h.name)h.name='Custom hole';
+  if(this.course){if(!CourseRound.checkEdit(this.course))return;this.course.holes[this.idx]=h;courseLayoutChanged(this.course);}
   park.stats.holesDesigned=(park.stats.holesDesigned||0)+1;addXP(15);Snd.play('fanfare');UI.toast(`Saved ${h.name}, par ${h.par}`,'good');this.dirty=false;Golf.close();Quests.check();},
 };

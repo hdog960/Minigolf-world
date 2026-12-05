@@ -22,21 +22,28 @@ const SHEETS={
  courses:{live:true,render(){const list=[...park.courses.values()];
   const cards=list.map(c=>{const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];
    return`<button class="ccard" data-act="courseOpen" data-id="${c.id}"><img class="cl" alt="" src="${imgUrl('logo_'+(c.theme==='classic'?'classic':c.theme))}"><span class="cm"><b>${esc(c.name)}</b>${starsHTML(courseStars(c))}<small>${c.holes.length} holes, ${c.playsToday} plays today, ${fmt$(c.revToday)}</small>${barHTML(c.cond,c.cond<45?'bad':c.cond<70?'warn':'')}</span><span class="chip ${st[0]}">${st[1]}</span></button>`;}).join('');
-  return{title:'Courses',html:`<div class="btnrow"><button class="btn green" data-act="pickItem" data-type="course">${ICON.plus}<span>New course</span></button><button class="btn purple" data-act="practice">${ICON.flag}<span>Practice</span></button></div>`+
+  const active=CourseRound.course;
+  const paused=active?'<div class="round-summary"><span><b>'+esc(active.name)+
+   '</b><small>Round paused · Hole '+(CourseRound.current.index+1)+' of '+active.holes.length+'</small></span>'+
+   '<button class="btn ghost xs" data-act="roundManage">Options</button>'+
+   '<button class="btn green xs" data-act="roundResume">Resume</button></div>':'';
+  return{title:'Courses',html:paused+`<div class="btnrow"><button class="btn green" data-act="pickItem" data-type="course">${ICON.plus}<span>New course</span></button><button class="btn purple" data-act="practice">${ICON.flag}<span>Practice</span></button></div>`+
    (list.length?`<div class="list">${cards}</div>`:`<div class="empty"><img alt="" src="${thumb('course','classic',96)}"><p>No courses yet. Build one on a glowing lot and guests will start arriving by ferry.</p></div>`)};}},
  course:{live:true,render(o){const c=park.courses.get(o.id);if(!c)return null;const obj=objOfCourse(c);if(obj&&(!UI.sel||UI.sel.o!==obj))UI.sel={o:obj};const th=THEMES[c.theme];
-  const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];const val=courseValue(c);
-  const holes=c.holes.map((h,i)=>`<li class="hole"><img alt="" src="${holeThumb(h,64)}"><span class="hm"><b>${i+1}. ${esc(h.name)}</b><small>Par ${h.par}${h.best?`, your best ${h.best}`:''}${h.ach&&h.ach.hio?' ⛳':''}</small></span><button class="btn purple xs" data-act="holePlay" data-id="${c.id}" data-i="${i}" aria-label="Play hole ${i+1}">${ICON.play}</button><button class="btn blue xs" data-act="holeEdit" data-id="${c.id}" data-i="${i}" aria-label="Edit hole ${i+1}">${ICON.edit}</button>${c.holes.length>1?`<button class="btn ghost xs" data-act="holeDel" data-id="${c.id}" data-i="${i}" aria-label="Remove hole ${i+1}">${ICON.trash}</button>`:''}</li>`).join('');
-  return{title:`<span class="ttl">${esc(c.name)}</span><button class="ibtn sm" data-act="courseRename" data-id="${c.id}" aria-label="Rename course">${ICON.edit}</button>`,
+  const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];const val=courseValue(c);const locked=CourseRound.locked(c),lock=locked?'aria-disabled="true"':'';
+  const holes=c.holes.map((h,i)=>`<li class="hole"><img alt="" src="${holeThumb(h,64)}"><span class="hm"><b>${i+1}. ${esc(h.name)}</b><small>Par ${h.par}${h.best?`, your best ${h.best}`:''}${h.ach&&h.ach.hio?' ⛳':''}</small></span><button class="btn ghost xs practice-hole" data-act="holePlay" data-id="${c.id}" data-i="${i}" aria-label="Practice hole ${i+1}">Practice</button><button class="btn blue xs" data-act="holeEdit" data-id="${c.id}" data-i="${i}" aria-label="Edit hole ${i+1}" ${lock}>${ICON.edit}</button>${c.holes.length>1?`<button class="btn ghost xs" data-act="holeDel" data-id="${c.id}" data-i="${i}" aria-label="Remove hole ${i+1}" ${lock}>${ICON.trash}</button>`:''}</li>`).join('');
+  return{title:`<span class="ttl">${esc(c.name)}</span><button class="ibtn sm" data-act="courseRename" data-id="${c.id}" aria-label="Rename course" ${lock}>${ICON.edit}</button>`,
    html:`<div class="chips"><span class="chip zc" style="--c:${th.accent}">${esc(th.name)}</span><span class="chip ${st[0]}">${st[1]}</span>${starsHTML(courseStars(c))}</div>
+   <div class="round-summary"><span><b>${c.holes.length} ${c.holes.length===1?'hole':'holes'} · Par ${c.par}</b><small>${c.record?'Your best: '+c.record.strokes+' strokes':'Play the holes in order'}</small></span>
+   <button class="btn green" data-act="courseRound" data-id="${c.id}">${ICON.flag}<span>${locked?'Resume round':'Play course'}</span></button></div>
+   ${locked?'<p class="hint">Finish or abandon your round to change this course.</p>':''}
    ${statHTML([['Plays today',c.playsToday],['Earned today',fmt$(c.revToday),'up'],['All time',fmt$(c.revTotal)],['Quality',c.q+'/100']])}
    <div class="cond"><span>Condition ${Math.round(c.cond)}%</span>${barHTML(c.cond,c.cond<45?'bad':c.cond<70?'warn':'')}${c.broken||c.cond<90?`<button class="btn orange xs" data-act="courseRepair" data-id="${c.id}">Service ${fmt$(c.broken?600:250)}</button>`:''}</div>
    ${stepperHTML('Price per round',c.fee,'courseFee',c.id,0,60,`Guests think it's worth about ${fmt$(val)}`)}
    <button class="toggle" role="switch" aria-checked="${c.open}" data-act="courseToggle" data-id="${c.id}"><span>Open for guests</span><i></i></button>
    <h3>Holes <small>${c.holes.length} of 9, par ${c.par}</small></h3><ol class="holes">${holes}</ol>
-   ${c.holes.length<9?`<button class="rowbtn" data-act="holeAdd" data-id="${c.id}"><span class="ri">${ICON.plus}</span><span><b>Add a hole</b><small>${fmt$(holeCost(c))}. More holes earn more per round.</small></span></button>`:''}
-   <div class="btnrow"><button class="btn purple wide" data-act="courseRound" data-id="${c.id}">${ICON.flag}<span>Play all ${c.holes.length} holes</span></button></div>
-   <button class="link danger" data-act="objRemove">Remove this course</button>`};}},
+   ${c.holes.length<9?`<button class="rowbtn" data-act="holeAdd" data-id="${c.id}" ${lock}><span class="ri">${ICON.plus}</span><span><b>Add a hole</b><small>${fmt$(holeCost(c))}. More holes earn more per round.</small></span></button>`:''}
+   <button class="link danger" data-act="objRemove" ${lock}>Remove this course</button>`};}},
  shop:{live:true,render(){const o=UI.sel&&UI.sel.o;if(!o||!park.objects.has(o.id))return null;const it=ITEMS[o.type];
   return{title:esc(it.name),html:`<div class="hero"><img alt="" src="${thumb(o.type,o.theme,96)}"><p>${esc(it.desc)}</p></div>
    ${statHTML([['Sold today',o.data.sales],['Earned today',fmt$(o.data.rev),'up'],['Upkeep',fmt$(it.upkeep)+'/day']])}

@@ -18,7 +18,7 @@ function blankPark(o){
  const pet=o.pet||{};
  return{v:2,name:o.name||'Minigolf World',player:o.player||'Hunter',avatar:o.avatar||'av_7',diff:o.diff??1,money:[60000,40000,28000][o.diff??1],day:1,minute:540,weather:'sunny',
   zone:new Uint8Array(MAP*MAP),tvar:new Uint8Array(MAP*MAP),path:new Uint8Array(MAP*MAP),litter:new Uint8Array(MAP*MAP),traffic:new Uint8Array(MAP*MAP),occ:new Int32Array(MAP*MAP).fill(-1),appeal:new Float32Array(MAP*MAP),binNear:new Uint8Array(MAP*MAP),
-  objects:new Map(),courses:new Map(),guests:[],staff:[],nextId:1,unlocked:new Set(['classic','pirate']),entryFee:10,xp:0,level:1,rating:{sum:0,n:0},
+  objects:new Map(),courses:new Map(),round:null,guests:[],staff:[],nextId:1,unlocked:new Set(['classic','pirate']),entryFee:10,xp:0,level:1,rating:{sum:0,n:0},
   stats:{totalGuests:0,reviews:0,maxGuests:0,bestDayIncome:0,holesDesigned:0,golfPar:{},golfBirdie:{},hio:0,turnedAway:0,thoughts:{}},
   fin:{today:newFinDay(),hist:[],last:null},quest:{chapter:'pirate',idx:0,done:{},victory:false},marketing:null,
   pet:{kind:pet.kind==='cat'?'cat':'dog',breed:pet.breed||'golden',name:pet.name||'Buddy',collar:pet.collar||COLLARS[0],x:57.5,y:60.6,tx:57.5,ty:60.6,hearts:0,lv:1,cd:0,t:0,sit:0,fr:0,flip:false,hop:0},
@@ -70,7 +70,7 @@ function placeObject(type,x,y,o={}){
  Nav.dirty=true;return obj;
 }
 function removeObject(obj,refund=true){
- if(obj.type==='gate')return false;
+ if(obj.type==='gate'||(obj.type==='course'&&CourseRound.locked(courseOf(obj))))return false;
  for(let j=0;j<obj.h;j++)for(let i=0;i<obj.w;i++){const k=idx(obj.x+i,obj.y+j);if(park.occ[k]===obj.id)park.occ[k]=-1;}
  park.objects.delete(obj.id);Nav.fields.delete(obj.id);
  if(obj.type==='course'){const c=courseOf(obj);if(c){for(const g of park.guests)if(g.course===c.id){g.course=null;if(g.state==='play'||g.state==='queue'){g.state='idle';g.timer=.3;}}for(const s of park.staff)if(s.target===c.id)s.target=0;park.courses.delete(c.id);}}
@@ -90,9 +90,10 @@ function createCourse(x,y,theme){
  obj.data.course=c.id;park.courses.set(c.id,c);recalcCourse(c);c.fee=Math.max(4,Math.round(courseValue(c)*.75));return c;
 }
 function restoreCourse(d){
- const holes=d.holes.map(h=>finishHole({name:h.n,t:h.t,o:h.o,tee:h.tee,cup:h.cup,theme:d.theme,best:h.best,ach:h.ach||{},custom:h.custom}));
- const c={id:d.id,objId:d.objId,name:d.name,theme:d.theme,holes,fee:d.fee,open:d.open,cond:d.cond,broken:d.broken,ver:1,plays:d.plays||0,playsToday:d.playsToday||0,revToday:d.revToday||0,revTotal:d.revTotal||0,playingN:0,mech:null,q:50};
+ const holes=d.holes.map(h=>finishHole({name:h.n,t:h.t,o:h.o,tee:h.tee,cup:h.cup,theme:d.theme,id:h.id,best:h.best,ach:h.ach||{},custom:h.custom}));
+ const c={id:d.id,objId:d.objId,name:d.name,theme:d.theme,holes,fee:d.fee,open:d.open,cond:d.cond,broken:d.broken,record:Number.isInteger(d.record?.strokes)&&d.record.strokes>0?d.record:null,ver:1,plays:d.plays||0,playsToday:d.playsToday||0,revToday:d.revToday||0,revTotal:d.revTotal||0,playingN:0,mech:null,q:50};
  if(c.id>=park.nextId)park.nextId=c.id+1;const o=park.objects.get(c.objId);if(o)o.data.course=c.id;park.courses.set(c.id,c);recalcCourse(c);return c;}
+function courseLayoutChanged(c){c.ver++;c.record=null;recalcCourse(c);}
 function recalcCourse(c){
  const avg=c.holes.reduce((s,h)=>s+(h.q||0),0)/Math.max(1,c.holes.length);const o=objOfCourse(c);let bonus=0;
  if(o){for(let y=o.y-3;y<o.y+o.h+3;y++)for(let x=o.x-3;x<o.x+o.w+3;x++){if(!inMap(x,y))continue;const id=park.occ[idx(x,y)];if(id<0||id===o.id)continue;const d=park.objects.get(id);if(!d||d.x!==x||d.y!==y)continue;const it=ITEMS[d.type];if(!it.appeal)continue;bonus+=it.appeal*(it.theme===c.theme?1:.4)*(d.nat?.5:1);}}

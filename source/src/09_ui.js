@@ -121,11 +121,26 @@ const UI={sel:null,sheet:null,sheetOpen:false,lastRefresh:0,lastSheet:0,questHTM
   <dl class="sumgrid"><div><dt>Guests</dt><dd>${rec.guests.toLocaleString('en-US')}</dd></div><div><dt>Rating</dt><dd>${rec.rating.toFixed(1)} ★</dd></div><div><dt>Income</dt><dd class="up">${fmt$(rec.inc)}</dd></div><div><dt>Costs</dt><dd class="down">${fmt$(rec.exp)}</dd></div><div class="wide"><dt>Profit</dt><dd class="${prof>=0?'up':'down'}">${prof>=0?'+':''}${fmt$(prof)}</dd></div></dl>
   ${best?`<p class="muted">Top course so far: ${esc(best.name)}</p>`:''}${park.weather!=='sunny'?`<p class="muted">Tomorrow looks ${park.weather==='rain'?'rainy. Expect fewer guests.':'cloudy.'}</p>`:''}
   <div class="mbtns"><button class="btn green wide" data-act="nextDay">Start day ${park.day}</button></div>`,'day');},
- scorecard(){const r=Golf.round,c=Golf.course;if(!r||!c)return Golf.close();let par=0,tot=0;const rows=c.holes.map((h,i)=>{const s=r.scores[i];par+=h.par;if(s)tot+=s;return`<tr><td>${i+1}</td><td>${esc(h.name)}</td><td>${h.par}</td><td>${s??'–'}</td></tr>`;}).join('');
-  const rel=tot-par;Golf.hideBanner();
-  this.modal(`<h2>${esc(c.name)} scorecard</h2><div class="scroll"><table class="score"><thead><tr><th>#</th><th>Hole</th><th>Par</th><th>You</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td></td><td>Total</td><td>${par}</td><td>${tot}</td></tr></tfoot></table></div>
-  <p class="big ${rel<=0?'up':''}">${rel===0?'Even par':rel<0?Math.abs(rel)+' under par!':rel+' over par'}</p><div class="mbtns"><button class="btn ghost" data-act="scoreAgain">Play again</button><button class="btn green" data-act="scoreOk">Back to park</button></div>`);
-  if(rel<=0){Snd.play('fanfare');}addXP(25);},
+ scorecard(){
+  const r=CourseRound.current,c=CourseRound.course;
+  if(!CourseRound.ownsGolf()||r.phase!=='complete')return;
+  const total=CourseRound.totals(r);
+  const rows=c.holes.map((h,i)=>{
+   const a=r.results[i];
+   return '<tr><td>'+(i+1)+'</td><th scope="row">'+esc(h.name)+(a.picked?'<small>Picked up</small>':'')+
+    '</th><td>'+h.par+'</td><td>'+a.strokes+'</td><td>'+a.penalties+'</td><td>'+(h.best??'–')+'</td></tr>';
+  }).join('');
+  const best=r.personalBest?'New personal best · '+total.strokes+' strokes':
+   c.record?'Personal best · '+c.record.strokes+' strokes':'Sink every hole to set a course record';
+  Golf.hideBanner();
+  this.modal('<h2>'+esc(c.name)+' scorecard</h2><p class="big">'+CourseRound.signed(total.strokes-c.par)+
+   '</p><p>'+esc(best)+'</p><div class="scroll"><table class="score round-score"><thead><tr><th>#</th>'+
+   '<th>Hole</th><th>Par</th><th>Score</th><th>Penalty</th><th>Best</th></tr></thead><tbody>'+rows+
+   '</tbody><tfoot><tr><td></td><th scope="row">Total</th><td>'+c.par+'</td><td>'+total.strokes+'</td><td>'+
+   total.penalties+'</td><td></td></tr></tfoot></table></div><p>Golf rewards · '+fmt$(total.cash)+' · '+total.xp+
+   ' XP</p><div class="mbtns"><button class="btn ghost" data-act="scoreAgain">Replay course</button>'+
+   '<button class="btn green" data-act="scoreOk">Back to park</button></div>','round-modal');
+ },
  /* ---- new park wizard ---- */
  readWiz(){const w=this.wiz||this.petEdit;if(!w)return;const v=id=>{const e=$('#'+id);return e?e.value:null;};
   const pn=v('wzPlayer');if(pn!==null)w.player=pn;const pt=v('wzPet');if(pt!==null){if(pt!==w.petName)w.nameTouched=true;w.petName=pt;}const pk=v('wzPark');if(pk!==null)w.parkName=pk;},
@@ -182,17 +197,30 @@ const Actions={
  parkTab(el){UI.parkTab=el.dataset.tab;UI.sheet.opts.tab=el.dataset.tab;UI.renderSheet(false);Snd.play('click');},
  // course
  courseOpen(el){const c=park.courses.get(+el.dataset.id);if(!c)return;const o=objOfCourse(c);UI.sel={o};Cam.flyTo(o.x+2,o.y+2,Math.max(Cam.z,.8));UI.openSheet('course',{id:c.id});},
- courseRound(el){const c=park.courses.get(+el.dataset.id);if(!c)return;Golf.open({course:c,idx:0,mode:'round',round:{scores:[]}});Tutor.event('golf');},
- holePlay(el){const c=park.courses.get(+el.dataset.id);if(!c)return;Golf.open({course:c,idx:+el.dataset.i,mode:'play'});Tutor.event('golf');},
- holeEdit(el){const c=park.courses.get(+el.dataset.id);if(!c)return;Golf.open({course:c,idx:+el.dataset.i,mode:'edit'});},
- holeAdd(el){const c=park.courses.get(+el.dataset.id);if(!c||c.holes.length>=9)return;const cost=holeCost(c);if(!spend(cost,'build'))return;
-  const h=genHole(c.theme,(Date.now()^c.id*7919)>>>0,clamp(1+Math.ceil(c.holes.length/2),2,4));c.holes.push(h);c.ver++;recalcCourse(c);Snd.play('place');UI.toast(`Added hole ${c.holes.length}: ${h.name}`,'good');addXP(10);Quests.check();UI.renderSheet(true);},
- holeDel(el){const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;if(!c||c.holes.length<=1)return;UI.confirm(`Remove hole ${i+1}?`,`${c.holes[i].name} will be removed from ${c.name}.`,'Remove hole',()=>{c.holes.splice(i,1);c.ver++;recalcCourse(c);Snd.play('remove');UI.renderSheet(true);});},
+ courseRound(el){CourseRound.start(park.courses.get(+el.dataset.id));},
+ holePlay(el){
+  const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;
+  if(c?.holes[i]&&!Golf.on)Golf.open({course:c,idx:i,mode:'practice'});
+ },
+ holeEdit(el){
+  const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;
+  if(c?.holes[i]&&!Golf.on&&CourseRound.checkEdit(c))Golf.open({course:c,idx:i,mode:'edit'});
+ },
+ holeAdd(el){const c=park.courses.get(+el.dataset.id);if(!c||c.holes.length>=9||!CourseRound.checkEdit(c))return;const cost=holeCost(c);if(!spend(cost,'build'))return;
+  const h=genHole(c.theme,(Date.now()^c.id*7919)>>>0,clamp(1+Math.ceil(c.holes.length/2),2,4));c.holes.push(h);courseLayoutChanged(c);Snd.play('place');UI.toast('Added hole '+c.holes.length+': '+h.name,'good');addXP(10);Quests.check();UI.renderSheet(true);},
+ holeDel(el){
+  const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;
+  if(!c?.holes[i]||c.holes.length<=1||!CourseRound.checkEdit(c))return;
+  UI.confirm('Remove hole '+(i+1)+'?',c.holes[i].name+' will be removed from '+c.name+'.','Remove hole',()=>{
+   if(!CourseRound.checkEdit(c))return;
+   c.holes.splice(i,1);courseLayoutChanged(c);Snd.play('remove');UI.renderSheet(true);
+  });
+ },
  courseFee(el){const c=park.courses.get(+el.dataset.id);if(!c)return;c.fee=stepFee(c.fee,+el.dataset.d,0,60);Snd.play('click');UI.renderSheet(true);},
  courseToggle(el){const c=park.courses.get(+el.dataset.id);if(!c)return;c.open=!c.open;if(!c.open)for(const g of park.guests)if(g.state==='queue'&&g.course===c.id){g.state='idle';g.timer=.2;g.course=null;}Snd.play('click');UI.renderSheet(true);},
- courseRename(el){const c=park.courses.get(+el.dataset.id);if(!c)return;UI.ask('Name this course',c.name,v=>{c.name=v;UI.renderSheet(true);});},
+ courseRename(el){const c=park.courses.get(+el.dataset.id);if(!c||!CourseRound.checkEdit(c))return;UI.ask('Name this course',c.name,v=>{c.name=v;UI.renderSheet(true);});},
  courseRepair(el){const c=park.courses.get(+el.dataset.id);if(!c)return;const cost=c.broken?600:250;if(!spend(cost,'upkeep'))return;c.cond=100;c.broken=false;Snd.play('repair');UI.toast(`${c.name} is good as new`,'good');UI.renderSheet(true);},
- objRemove(){const o=UI.sel&&UI.sel.o;if(!o)return;const nm=o.type==='course'?courseOf(o)?.name:ITEMS[o.type].name;
+ objRemove(){const o=UI.sel&&UI.sel.o;if(!o||(o.type==='course'&&!CourseRound.checkEdit(courseOf(o))))return;const nm=o.type==='course'?courseOf(o)?.name:ITEMS[o.type].name;
   if(o.type==='course'||ITEMS[o.type].cat==='shops')UI.confirm(`Remove ${nm}?`,`You get ${fmt$(o.type==='course'?Math.round(itemCost('course',o.theme)*.5):Math.round(ITEMS[o.type].cost*.5))} back.`,'Remove',()=>{doRemove(o);UI.closeSheet();});else{doRemove(o);UI.closeSheet();}},
  shopPrice(el){const o=UI.sel&&UI.sel.o;if(!o)return;o.data.price=stepFee(o.data.price||0,+el.dataset.d,0,40);Snd.play('click');UI.renderSheet(true);},
  entryFee(el){park.entryFee=stepFee(park.entryFee,+el.dataset.d,0,80);Snd.play('click');UI.renderSheet(true);UI.refresh(true);},
@@ -228,13 +256,27 @@ const Actions={
  resetTips(){park.tutorial={step:0,done:false};Tutor.start();UI.closeSheet();},
  newGameAsk(){UI.confirm('Start a new park?','Your current park will be replaced. This cannot be undone.','Start over',()=>{UI.closeSheet();App.toTitle();setTimeout(()=>Actions.newPark(),50);});},
  // golf
- golfExit(){Golf.close();},editBack(){Editor.back();},
- retryHole(){Golf.loadHole(Golf.mode==='test'?cloneHole(Editor.h):Golf.hole);Golf.hud();Snd.play('click');},
- practiceNew(){const th=Golf.hole.theme;Golf.loadHole(genHole(park&&park.unlocked.size?rpick([...park.unlocked]):th,Date.now()>>>0,rint(2,4)));Golf.hud();Snd.play('whoosh');},
- nextHole(){Golf.idx++;Golf.loadHole(Golf.course.holes[Golf.idx]);Golf.hud();Snd.play('pop');},
+ golfExit(){if(CourseRound.ownsGolf())CourseRound.choose();else Golf.close();},editBack(){Editor.back();},
+ retryHole(){
+  if(Golf.mode!=='practice'&&Golf.mode!=='test')return;
+  Golf.loadHole(Golf.mode==='test'?cloneHole(Editor.h):Golf.hole);Golf.hud();Snd.play('click');
+ },
+ practiceNew(){
+  if(Golf.mode!=='practice')return;
+  const choices=App.hasPark()?[...park.unlocked]:['classic','pirate','volcano','space'];
+  Golf.loadHole(genHole(rpick(choices),Date.now()>>>0,rint(2,4)));Golf.hud();Snd.play('whoosh');
+ },
+ roundMenu(){CourseRound.choose();},
+ roundResume(){CourseRound.resume();},
+ roundManage(){CourseRound.choose(true);},
+ roundPauseNow(){CourseRound.pause();},
+ roundAskAbandon(){
+  UI.confirm('Abandon this round?','The unfinished scorecard will be cleared. Rewards already earned are kept.','Abandon round',()=>CourseRound.abandon());
+ },
+ nextHole(){CourseRound.next();},
  scorecard(){UI.scorecard();},
- scoreOk(){UI.closeModal();Golf.close();},
- scoreAgain(){UI.closeModal();Golf.round={scores:[]};Golf.idx=0;Golf.loadHole(Golf.course.holes[0]);Golf.hud();},
+ scoreOk(){CourseRound.leaveScorecard();},
+ scoreAgain(){CourseRound.replay();},
  toggleGuide(){if(park)park.settings.guide=!park.settings.guide;Golf.hud();Snd.play('click');},
  edTool(el){Editor.pick(el.dataset.id);},edUndo(){Editor.doUndo();},edRandom(){Editor.random();},edTest(){Editor.test();},edSave(){Editor.save();},edCancel(){Editor.cancel();},edRename(){Editor.rename();},
  // modals
@@ -249,4 +291,4 @@ const Actions={
  titlePractice(){Golf.open({mode:'practice',hole:genHole(rpick(['classic','pirate','volcano','space']),Date.now()>>>0,rint(2,3))});},
  tutorNext(){Tutor.next();},tutorSkip(){Tutor.skip();},
 };
-function doRemove(o){const nm=o.type==='course'?courseOf(o)?.name:ITEMS[o.type].name;const val=removeObject(o,true);Snd.play('remove');Fx.sparks(o.x+o.w/2,o.y+o.h/2,'#c9a26a');if(val)Fx.float(o.x+o.w/2,o.y+o.h/2,'+'+fmt$(val),'#7dff9a');if(!o.nat)feed('🧹',`Removed ${nm}`);Quests.check();UI.refresh(true);}
+function doRemove(o){if(o.type==='course'&&!CourseRound.checkEdit(courseOf(o)))return;const nm=o.type==='course'?courseOf(o)?.name:ITEMS[o.type].name;const val=removeObject(o,true);Snd.play('remove');Fx.sparks(o.x+o.w/2,o.y+o.h/2,'#c9a26a');if(val)Fx.float(o.x+o.w/2,o.y+o.h/2,'+'+fmt$(val),'#7dff9a');if(!o.nat)feed('🧹',`Removed ${nm}`);Quests.check();UI.refresh(true);}

@@ -50,7 +50,12 @@ BOT_JS = r"""
  // 7. the quests that ask you to putt: play a hole of that world at par (or a birdie), as a player would
  const golf={'pirate.m4':['any',0],'volcano.m4':['volcano',-1],'west.m4':['west',0],'fantasy.m4':['fantasy',-1]}[Quests.current().id];
  if(golf){const c=[...park.courses.values()].find(c=>golf[0]==='any'||c.theme===golf[0]);
-  if(c){Golf.course=c;Golf.idx=0;Golf.mode='play';Golf.round=null;Golf.loadHole(c.holes[0]);Golf.strokes=Math.max(2,c.holes[0].par+golf[1]);Golf.finish(false);Golf.hideBanner();acts++;}}
+  if(c){CourseRound.start(c);
+   for(let i=0;i<c.holes.length;i++){
+    Golf.strokes=Math.max(2,c.holes[i].par+golf[1]);Golf.finish(false);
+    if(i<c.holes.length-1)CourseRound.next();
+   }
+   CourseRound.leaveScorecard();acts++;}}
  return acts;}
 """
 
