@@ -64,6 +64,7 @@ const CourseRound={
  },
  leaveScorecard(){
   if(!this.ownsGolf()||this.current.phase!=='complete')return;
+  if(!this.totals().pickups){park.owner.state='celebrate';park.owner.pose=.8;}
   park.round=null;
   UI.closeModal();
   Golf.close();

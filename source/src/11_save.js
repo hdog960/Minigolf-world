@@ -1,25 +1,66 @@
 /* ============================== SAVING ============================== */
 const SAVE_KEY='minigolf-world-v2',SAVE_VER=2;
+const SAVE_BACKUP_KEY=SAVE_KEY+'-previous',SAVE_RECOVERY_KEY=SAVE_KEY+'-recovery';
+const MAX_SAVE_BYTES=2_000_000;
 // compact encodings: run-length text for grids and hole layouts (hole tiles never use digits)
 const RLE={enc(str){let o='',i=0;while(i<str.length){const ch=str[i];let j=i+1;while(j<str.length&&str[j]===ch)j++;const n=j-i;o+=ch+(n>1?n:'');i=j;}return o;},
- dec(str){let o='',i=0;while(i<str.length){const ch=str[i++];let n='';while(i<str.length&&str[i]>='0'&&str[i]<='9')n+=str[i++];o+=ch.repeat(n?+n:1);}return o;},
+ dec(str,max=MAP*MAP){
+  let o='',i=0;
+  while(i<str.length){
+   const ch=str[i++];let n='';while(i<str.length&&str[i]>='0'&&str[i]<='9')n+=str[i++];
+   const count=n?+n:1;
+   if(count<1||count>max-o.length)throw new Error('Save grid exceeds its supported size');
+   o+=ch.repeat(count);
+  }
+  return o;
+ },
  grid(a,max){let s='';for(let i=0;i<a.length;i++)s+=String.fromCharCode(97+Math.min(max,a[i]));return this.enc(s);},
  ungrid(str,a){const s=this.dec(str);for(let i=0;i<a.length;i++)a[i]=i<s.length?Math.max(0,s.charCodeAt(i)-97):0;}};
 const packHole=h=>{const o={i:h.id,n:h.name,t:RLE.enc(h.t),o:h.o.map(q=>q.d!==undefined?[q.k,q.x,q.y,q.d]:q.id!==undefined?[q.k,q.x,q.y,'#'+q.id]:[q.k,q.x,q.y]),tee:h.tee,cup:h.cup};if(h.best)o.b=h.best;if(h.ach&&Object.keys(h.ach).length)o.a=h.ach;if(h.custom)o.c=1;return o;};
-const unpackHole=h=>({id:typeof h.i==='string'?h.i:undefined,n:h.n,t:/[0-9]/.test(h.t)?RLE.dec(h.t):h.t,o:(h.o||[]).map(q=>Array.isArray(q)?(q.length<4?{k:q[0],x:q[1],y:q[2]}:typeof q[3]==='string'&&q[3][0]==='#'?{k:q[0],x:q[1],y:q[2],id:+q[3].slice(1)}:{k:q[0],x:q[1],y:q[2],d:q[3]}):q),tee:h.tee,cup:h.cup,best:h.b??h.best??null,ach:h.a||h.ach||{},custom:!!(h.c||h.custom)});
-const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,again:null,cloudData:null,localData:null,
+const unpackHole=h=>({id:typeof h.i==='string'?h.i:undefined,n:h.n,t:/[0-9]/.test(h.t)?RLE.dec(h.t,GW*GH):h.t,o:(h.o||[]).map(q=>Array.isArray(q)?(q.length<4?{k:q[0],x:q[1],y:q[2]}:typeof q[3]==='string'&&q[3][0]==='#'?{k:q[0],x:q[1],y:q[2],id:+q[3].slice(1)}:{k:q[0],x:q[1],y:q[2],d:q[3]}):q),tee:h.tee,cup:h.cup,best:h.b??h.best??null,ach:h.a||h.ach||{},custom:!!(h.c||h.custom)});
+const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,again:null,cloudData:null,localData:null,invalidLocal:null,
+ validate(d){
+  const point=p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isInteger(n)&&n>=0&&n<(i?GH:GW));
+  if(!d||d.v!==SAVE_VER||typeof d.name!=='string'||typeof d.player!=='string'||typeof d.path!=='string'||
+   /[^a-b0-9]/.test(d.path)||RLE.dec(d.path).length!==MAP*MAP||
+   !Number.isFinite(d.money)||!Number.isFinite(d.day)||!Number.isFinite(d.minute)||
+   !Number.isInteger(d.diff)||d.diff<0||d.diff>2||
+   !Array.isArray(d.objects)||!Array.isArray(d.courses)||!Array.isArray(d.staff))throw new Error('Save file is not readable');
+  if(d.litter!==undefined&&(typeof d.litter!=='string'||/[^a-j0-9]/.test(d.litter)||RLE.dec(d.litter).length!==MAP*MAP))
+   throw new Error('Save has an invalid litter grid');
+  for(const c of d.courses){
+   if(!c||!Object.hasOwn(THEMES,c.theme)||!Array.isArray(c.holes)||c.holes.length<1||c.holes.length>9)throw new Error('Save has an invalid course');
+   for(const h of c.holes){
+    if(!h||typeof h.t!=='string'||!point(h.tee)||!point(h.cup))throw new Error('Save has an invalid hole');
+    const tiles=RLE.dec(h.t,GW*GH);
+    if(tiles.length!==GW*GH||/[^.gsh#^<>vi]/.test(tiles)||
+     !playable(tiles[h.tee[1]*GW+h.tee[0]])||!playable(tiles[h.cup[1]*GW+h.cup[0]]))throw new Error('Save has an invalid hole layout');
+   }
+  }
+  return d;
+ },
+ parse(raw){
+  if(typeof raw!=='string'||raw.length>MAX_SAVE_BYTES)throw new Error('Save file is too large');
+  return this.validate(JSON.parse(raw));
+ },
  serialize(){CourseRound.capture();const p=park;const objs=[];
   for(const o of p.objects.values()){if(o.type==='gate')continue;const ti=ZONE_IDS.indexOf(o.theme);const e=[o.id,o.type,o.x,o.y,ti<0?o.theme:ti,o.v|0,o.nat?1:0];const it=ITEMS[o.type];if(it.price!==undefined&&o.data.price!==it.price)e.push(o.data.price);objs.push(e);}
   const path=RLE.grid(p.path,1),lit=RLE.grid(p.litter,9);
-  return{v:SAVE_VER,savedAt:Date.now(),name:p.name,player:p.player,avatar:p.avatar,diff:p.diff,money:Math.round(p.money),day:p.day,minute:Math.round(p.minute),weather:p.weather,entryFee:p.entryFee,xp:Math.round(p.xp),level:p.level,
+  return{v:SAVE_VER,savedAt:Date.now(),name:p.name,player:p.player,avatar:p.avatar,owner:{appearance:{...p.owner.appearance},x:+p.owner.x.toFixed(3),y:+p.owner.y.toFixed(3),
+   mode:p.owner.mode,dir:p.owner.dir,flip:p.owner.flip,petFollow:p.owner.petFollow},diff:p.diff,money:Math.round(p.money),day:p.day,minute:Math.round(p.minute),weather:p.weather,entryFee:p.entryFee,xp:Math.round(p.xp),level:p.level,
    rating:{sum:+p.rating.sum.toFixed(2),n:+p.rating.n.toFixed(2)},stats:p.stats,fin:p.fin,quest:p.quest,marketing:p.marketing,pet:{kind:p.pet.kind,breed:p.pet.breed,name:p.pet.name,collar:p.pet.collar,x:+p.pet.x.toFixed(2),y:+p.pet.y.toFixed(2),hearts:p.pet.hearts,lv:p.pet.lv||1},
    tutorial:p.tutorial,settings:p.settings,nextId:p.nextId,unlocked:[...p.unlocked],feed:p.feed.slice(0,20),round:p.round,guestsN:p.guests.length,playMs:Math.round(p.playMs),path,litter:lit,objects:objs,
    courses:[...p.courses.values()].map(c=>({id:c.id,objId:c.objId,name:c.name,theme:c.theme,fee:c.fee,open:c.open,cond:Math.round(c.cond),broken:c.broken,plays:c.plays,revTotal:c.revTotal,playsToday:c.playsToday,revToday:c.revToday,record:c.record||undefined,
     holes:c.holes.map(packHole)})),
    staff:p.staff.map(s=>[s.id,s.role,s.name])};},
  restore(d){
-  if(!d||d.v!==SAVE_VER||typeof d.path!=='string')throw new Error('Save file is not readable');
-  park=blankPark({name:d.name,player:d.player,avatar:d.avatar,diff:d.diff,pet:d.pet});const p=park;genMap(p);
+  this.validate(d);
+  const previous=park;
+  try{return this.restorePark(d);}
+  catch(error){park=previous;Nav.dirty=true;if(park)Render.prepare();throw error;}
+ },
+ restorePark(d){
+  park=blankPark({name:d.name,player:d.player,avatar:d.avatar,owner:d.owner,diff:d.diff,pet:d.pet});const p=park;genMap(p);
   for(const k of['money','day','minute','weather','entryFee','xp','level','nextId','playMs'])if(d[k]!==undefined)p[k]=d[k];
   p.rating={sum:d.rating?.sum||0,n:d.rating?.n||0};Object.assign(p.stats,d.stats||{});p.stats.thoughts=p.stats.thoughts||{};p.stats.golfPar=p.stats.golfPar||{};p.stats.golfBirdie=p.stats.golfBirdie||{};
   p.fin=d.fin&&d.fin.today?d.fin:{today:newFinDay(),hist:[],last:null};for(const k in newFinDay().inc)if(p.fin.today.inc[k]===undefined)p.fin.today.inc[k]=0;
@@ -28,19 +69,47 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
   RLE.ungrid(d.path,p.path);if(d.litter)RLE.ungrid(d.litter,p.litter);
   layEntry(p);
   placeObject('gate',GATE.x-1,GATE.y,{theme:'classic',free:true});
-  for(const e of d.objects||[]){const[id,type,x,y,th,v,nat,price]=e;const theme=typeof th==='number'?ZONE_IDS[th]:th;if(!ITEMS[type]||type==='gate')continue;let clash=false;const it=ITEMS[type];for(let j=0;j<it.h;j++)for(let i=0;i<it.w;i++)if(!inMap(x+i,y+j)||p.occ[idx(x+i,y+j)]>=0)clash=true;if(clash)continue;
+  for(const e of d.objects||[]){const[id,type,x,y,th,v,nat,price]=e;const theme=typeof th==='number'?ZONE_IDS[th]:th;if(!Object.hasOwn(ITEMS,type)||type==='gate')continue;let clash=false;const it=ITEMS[type];for(let j=0;j<it.h;j++)for(let i=0;i<it.w;i++)if(!inMap(x+i,y+j)||p.occ[idx(x+i,y+j)]>=0)clash=true;if(clash)continue;
    placeObject(type,x,y,{id,theme,v,nat:!!nat,free:true,data:price!==undefined?{price}:{}});}
   for(const c of d.courses||[]){if(p.objects.has(c.objId)&&c.holes&&c.holes.length)restoreCourse(Object.assign({},c,{holes:c.holes.map(unpackHole)}));}
   p.round=CourseRound.restore(d.round);
   for(const o of[...p.objects.values()])if(o.type==='course'&&!courseOf(o))removeObject(o,false);
   for(const[id,role,name]of d.staff||[]){if(!STAFF[role])continue;const s=hireStaffQuiet(role,name,id);}
   if(p.minute>=CLOSE){p.minute=CLOSE-1;}p.hourMark=Math.floor(p.minute/60);
-  Nav.rebuild();Render.prepare();this.warmStart(Math.min(d.guestsN||0,140));
+  Owner.reset();Owner.recover();Nav.rebuild();Render.prepare();this.warmStart(Math.min(d.guestsN||0,140));
   return p;},
  warmStart(n){if(n<=0||park.minute>=GATES_CLOSE)return;const tiles=[];const f=Nav.gateF;for(let i=0;i<MAP*MAP;i++)if(park.path[i]&&f&&f[i]>2&&zoneAt(i%MAP,(i/MAP)|0))tiles.push(i);if(!tiles.length)return;
   for(let k=0;k<n;k++){spawnGuest();const g=park.guests[park.guests.length-1];const t=rpick(tiles);g.ix=g.nx=t%MAP;g.iy=g.ny=(t/MAP)|0;g.x=g.ix+.5+g.ox;g.y=g.iy+.5+g.oy;g.state='idle';g.timer=rrange(.1,2);g.enter=park.minute-rint(10,120);g.money=rint(15,90);}},
- local(data){try{const blob=JSON.stringify(data);localStorage.setItem(SAVE_KEY,blob);this.lastLocal=Date.now();this.localData=JSON.parse(blob);return true;}catch(e){return false;}},
- readLocal(){try{const s=localStorage.getItem(SAVE_KEY);const d=s?JSON.parse(s):null;return d&&d.v===SAVE_VER?d:null;}catch(e){return null;}},
+ local(data){
+  try{
+   const blob=JSON.stringify(data);
+   if(this.invalidLocal!==null)localStorage.setItem(SAVE_RECOVERY_KEY,this.invalidLocal);
+   localStorage.setItem(SAVE_KEY,blob);
+   this.invalidLocal=null;this.lastLocal=Date.now();this.localData=JSON.parse(blob);
+   return true;
+  }catch(error){return false;}
+ },
+ readLocal(){
+  const raw=lsGet(SAVE_KEY);
+  if(raw===null)return null;
+  try{const d=this.parse(raw);this.invalidLocal=null;return d;}
+  catch(error){this.invalidLocal=raw;return null;}
+ },
+ recover(raw){
+  const data=this.parse(raw),previous=park,old=lsGet(SAVE_KEY);
+  this.restore(data);
+  try{
+   if(old&&old!==raw&&!this.invalidLocal)localStorage.setItem(SAVE_BACKUP_KEY,old);
+   if(!this.local(this.serialize()))throw new Error('This browser could not store the restored save');
+  }catch(error){park=previous;Nav.dirty=true;if(park)Render.prepare();throw error;}
+  return park;
+ },
+ download(raw,name){
+  if(!raw)return;
+  const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download=name;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ },
  auto(force){if(!park||App.mode==='title'||App.demo)return;const t=Date.now();if(!force&&t-this.lastLocal<4000)return;const d=this.serialize();this.local(d);if(force)this.cloud(true,d);},
  now(manual){if(!park||App.demo)return;const d=this.serialize();const okL=this.local(d);this.cloud(true,d,manual);if(manual){UI.toast(okL||this.doc?'Game saved':'This browser blocks saving','good');Snd.play('chime');if(UI.sheet&&UI.sheet.kind==='park')UI.renderSheet(true);}},
  async cloud(force,data,manual){if(!this.doc||this.cloudState==='readonly')return;const t=Date.now();if(!force&&t-this.lastCloud<60000)return;
@@ -53,7 +122,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
    const[db,user]=await Promise.all([cl.use('db'),cl.use('user')]);if(!db||!user){this.cloudState='off';return;}
    const id=await user.id();if(!id){this.cloudState='off';return;}
    this.doc=db.doc('data/users/'+id+'/save');const snap=await this.doc.get();
-   if(snap.exists){const b=snap.data();try{const d=b&&b.blob?JSON.parse(b.blob):null;this.cloudData=d&&d.v===SAVE_VER?d:null;}catch(e){this.cloudData=null;}}
+   if(snap.exists){const b=snap.data();try{this.cloudData=b?.blob?this.parse(b.blob):null;}catch(e){this.cloudData=null;}}
    this.cloudState='on';}
   catch(e){this.cloudState='off';}
   App.titleState();},

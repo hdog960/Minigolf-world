@@ -31,8 +31,8 @@ const Ambient={clouds:[],birds:[],boats:[],fish:[],parts:[],cloudSpr:[],t:0,read
   if(Math.random()<dt*.15)for(const b of this.birds)if(b.f===Math.floor(t)%3)b.a+=rrange(-.15,.15);
   // spawn local particles for the worlds in view
   const cu=(Cam.x/HW+Cam.y/HH)/2,cv=(Cam.y/HH-Cam.x/HW)/2,span=Math.min(26,(x1-x0)/HW*.6+4);
-  let want=Math.min(110,Math.round(60/Math.max(.35,z)));
-  if(this.parts.length<want&&z>.28){for(let k=0;k<3;k++){const u=cu+rrange(-span,span),v=cv+rrange(-span,span);const zid=zoneAt(Math.floor(u),Math.floor(v));if(!zid)continue;const th=THEMES[zid].amb;const[wx,wy]=P(u,v);
+  const want=Math.min(76,Math.round(48/Math.max(.42,z)));
+  if(dt>0&&this.parts.length<want&&z>.34){for(let k=0;k<3;k++){const u=cu+rrange(-span,span),v=cv+rrange(-span,span);const zid=zoneAt(Math.floor(u),Math.floor(v));if(!zid)continue;const th=THEMES[zid].amb;const[wx,wy]=P(u,v);
     if(wx<x0||wx>x1||wy<y0||wy>y1+40)continue;let p=null;
     if(th==='snow')p={k:'snow',x:wx,y:wy-rrange(40,160),vy:rrange(14,26),vx:rrange(-6,6),life:rrange(5,9),gy:wy};
     else if(th==='ember')p={k:'ember',x:wx,y:wy,vy:-rrange(14,30),vx:rrange(-5,5),life:rrange(2.5,4.5)};

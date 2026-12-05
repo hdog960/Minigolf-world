@@ -236,7 +236,7 @@ function petOk(x,y){if(!isLand(x,y)||!tileUnlocked(x,y))return false;const o=par
 function petTarget(a){const far=Math.hypot(a.x-PET_HOME.x,a.y-PET_HOME.y)>11;for(let tries=0;tries<14;tries++){let nx=a.x+rrange(-4,4),ny=a.y+rrange(-4,4);
   if(far){nx=lerp(a.x,PET_HOME.x,.35)+rrange(-1.5,1.5);ny=lerp(a.y,PET_HOME.y,.35)+rrange(-1.5,1.5);}
   const ix=Math.floor(nx),iy=Math.floor(ny);if(isLand(ix,iy)&&tileUnlocked(ix,iy)&&park.occ[idx(ix,iy)]<0){a.tx=nx;a.ty=ny;return;}}}
-function updatePet(dt){const a=park.pet;a.t+=dt;if(a.cd>0)a.cd-=dt;if(a.hop>0)a.hop=Math.max(0,a.hop-dt);
+function updatePet(dt){if(Owner.walking()&&park.owner.petFollow)return;const a=park.pet;a.t+=dt;if(a.cd>0)a.cd-=dt;if(a.hop>0)a.hop=Math.max(0,a.hop-dt);
  if(a.sit>0){a.sit-=dt;return;}
  const dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy);
  if(d<.05){if(rnd()<.35){a.sit=rrange(2,5);}petTarget(a);return;}

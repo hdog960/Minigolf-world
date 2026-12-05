@@ -18,7 +18,7 @@ const Terrain={CH:8,low:new Map(),hi:new Map(),lowQ:[],stamp:0,maxHi:34,PADX:6,P
  // pumps the low-res queue; returns true while work remains
  pump(ms){const t0=nowMs();while(this.lowQ.length&&nowMs()-t0<ms){const[cx,cy]=this.lowQ.shift();const k=this.key(cx,cy);if(!this.low.has(k))this.low.set(k,this.build(cx,cy,.5));}return this.lowQ.length>0;},
  draw(c,x0,x1,y0,y1,k){
-  this.stamp++;const n=this.n(),sc=k<=.62?0:k<=1.15?1:2;let built=0;const t0=nowMs();
+  this.stamp++;const n=this.n(),sc=k<=.62?0:k<=1.26?1:2;let built=0;const t0=nowMs();
   const list=[];for(let cy=0;cy<n;cy++)for(let cx=0;cx<n;cx++){const b=this.bbox(cx,cy);if(b.x>x1||b.x+b.w<x0||b.y>y1||b.y+b.h<y0)continue;list.push([cx,cy,b]);}
   list.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
   for(const[cx,cy,b]of list){const k0=this.key(cx,cy);let lo=this.low.get(k0);
@@ -30,7 +30,9 @@ const Terrain={CH:8,low:new Map(),hi:new Map(),lowQ:[],stamp:0,maxHi:34,PADX:6,P
  diamond(c,u,v,e=.7){const[x,y]=P(u,v);c.moveTo(x,y-e);c.lineTo(x+HW+e*2,y+HH);c.lineTo(x,y+TH+e);c.lineTo(x-HW-e*2,y+HH);c.closePath();},
  zoneOf(u,v){if(!inMap(u,v))return null;const z=park.zone[idx(u,v)];return z===OCEAN?null:ZONE_IDS[z];},
  isPath(u,v){return inMap(u,v)&&park.path[idx(u,v)]===1;},
- groundCol(z,u,v){const g=THEMES[z].ground,n=fbm(u*.13,v*.13,ZONE_IDS.indexOf(z)*31+5);return n<.42?mix(g[3],g[0],n/.42):mix(g[0],g[2],Math.min(1,(n-.42)/.5));},
+ groundCol(z,u,v){const g=THEMES[z].ground,n=fbm(u*.13,v*.13,ZONE_IDS.indexOf(z)*31+5);
+  const base=n<.42?mix(g[3],g[0],n/.42):mix(g[0],g[2],Math.min(1,(n-.42)/.5));
+  return mix(base,TOYBOX[z].floor,z==='classic'||z==='pirate'?.30:.23);},
  paint(c,cx,cy){
   const C=this.CH,u0=cx*C,v0=cy*C,u1=u0+C,v1=v0+C;
   // land tiles in this chunk
@@ -42,13 +44,19 @@ const Terrain={CH:8,low:new Map(),hi:new Map(),lowQ:[],stamp:0,maxHi:34,PADX:6,P
    // soft mottling, drawn from a margin so it flows across chunk edges
    for(let v=v0-2;v<v1+2;v++)for(let u=u0-2;u<u1+2;u++){const z=this.zoneOf(u,v);if(!z)continue;const g=THEMES[z].ground;
     for(let k=0;k<2;k++){const h1=hash2(u,v,17+k),h2=hash2(u,v,29+k),h3=hash2(u,v,41+k);const[x,y]=P(u+h1,v+h2);const r=26+h3*30;
-     c.globalAlpha=.16+h3*.12;c.drawImage(this.blob(h1>.5?shade(g[2],.08):shade(g[3],-.08)),x-r,y-r*.5,r*2,r);}
-    if(hash2(u,v,53)<.18){const[x,y]=P(u+.5,v+.5);const r=60+hash2(u,v,59)*40;c.globalAlpha=.12;c.drawImage(this.blob(shade(g[0],hash2(u,v,61)<.5?-.16:.12)),x-r,y-r*.5,r*2,r);}}
+     c.globalAlpha=.12+h3*.09;c.drawImage(this.blob(h1>.5?shade(g[2],.08):shade(g[3],-.08)),x-r,y-r*.5,r*2,r);}
+    if(hash2(u,v,53)<.18){const[x,y]=P(u+.5,v+.5);const r=60+hash2(u,v,59)*40;c.globalAlpha=.09;c.drawImage(this.blob(shade(g[0],hash2(u,v,61)<.5?-.16:.12)),x-r,y-r*.5,r*2,r);}}
    c.globalAlpha=1;
    for(const[u,v,z]of land){if(this.isPath(u,v))continue;this.lotMark(c,u,v,z);this.detail(c,u,v,z);}
    for(const[u,v,z]of land){if(this.isPath(u,v))continue;this.pathAO(c,u,v);}
    for(const[u,v,z]of land)if(this.isPath(u,v))this.path(c,u,v,z);
    for(const[u,v,z]of land)this.beach(c,u,v,z);
+   for(const[u,v,z]of land){
+    if(!this.isPath(u,v)||!isLine(u)||!isLine(v))continue;
+    const [x,y]=P(u+.5,v+.5);
+    ell(c,x,y,9,4,TOYBOX[z].deep,rgba(TOYBOX[z].light,.77),1);
+    sparkle(c,x,y,3.8,TOYBOX[z].light);
+   }
    c.restore();
    for(const[u,v,z]of land)this.cliff(c,u,v,z);
   }

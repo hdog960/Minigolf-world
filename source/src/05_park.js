@@ -16,7 +16,7 @@ function lotFree(l){return canPlace('course',l.cx,l.cy).ok;}
 function newFinDay(){return{inc:{entry:0,course:0,food:0,drink:0,treat:0,gift:0,golf:0,quest:0,refund:0},exp:{build:0,wages:0,upkeep:0,marketing:0},guests:0};}
 function blankPark(o){
  const pet=o.pet||{};
- return{v:2,name:o.name||'Minigolf World',player:o.player||'Hunter',avatar:o.avatar||'av_7',diff:o.diff??1,money:[60000,40000,28000][o.diff??1],day:1,minute:540,weather:'sunny',
+ return{v:2,name:o.name||'Minigolf World',player:o.player||'Hunter',avatar:o.avatar||'av_7',owner:Owner.new(o.avatar||'av_7',o.owner),diff:o.diff??1,money:[60000,40000,28000][o.diff??1],day:1,minute:540,weather:'sunny',
   zone:new Uint8Array(MAP*MAP),tvar:new Uint8Array(MAP*MAP),path:new Uint8Array(MAP*MAP),litter:new Uint8Array(MAP*MAP),traffic:new Uint8Array(MAP*MAP),occ:new Int32Array(MAP*MAP).fill(-1),appeal:new Float32Array(MAP*MAP),binNear:new Uint8Array(MAP*MAP),
   objects:new Map(),courses:new Map(),round:null,guests:[],staff:[],nextId:1,unlocked:new Set(['classic','pirate']),entryFee:10,xp:0,level:1,rating:{sum:0,n:0},
   stats:{totalGuests:0,reviews:0,maxGuests:0,bestDayIncome:0,holesDesigned:0,golfPar:{},golfBirdie:{},hio:0,turnedAway:0,thoughts:{}},

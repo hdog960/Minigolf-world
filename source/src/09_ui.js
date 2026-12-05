@@ -61,18 +61,41 @@ const UI={sel:null,sheet:null,sheetOpen:false,lastRefresh:0,lastSheet:0,questHTM
   document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.getAttribute('aria-disabled')==='true'&&el.dataset.act!=='edTool')return;const f=Actions[el.dataset.act];if(f){e.preventDefault();Snd.unlock();try{f(el,e);}catch(err){console.error(err);UI.toast('Something went wrong. Try that again.','warn');}}});
   $('#toolbar').innerHTML=[['openBuild','build','Build'],['openDecor','decor','Decor'],['toolPath','path','Paths'],['openCourses','flag','Courses'],['openStaff','staff','Staff'],['openPark','park','Park']].map(([a,i,l])=>`<button data-act="${a}" class="tb" id="tb_${a}">${ICON[i]}<span>${l}</span></button>`).join('');
   $('#hudSpeed').innerHTML=[[0,'pause','Pause'],[1,'play','Normal speed'],[2,'fast','Fast'],[3,'faster','Fastest']].map(([v,i,l])=>`<button data-act="speed" data-v="${v}" aria-label="${l}">${ICON[i]}</button>`).join('');
+  document.addEventListener('keydown',e=>{
+   const modal=$('#modal');
+   if(modal.hidden)return;
+   if(e.key==='Escape'){
+    const close=$('[data-act="modalCancel"],[data-act="wizBack"]',modal);
+    if(close){e.preventDefault();close.click();}
+    return;
+   }
+   if(e.key!=='Tab')return;
+   const items=$$('button,input,select,[tabindex="0"]',modal).filter(el=>el.offsetParent&&!el.disabled&&el.getAttribute('aria-disabled')!=='true');
+   const first=items[0],last=items.at(-1),active=document.activeElement;
+   if(first&&(!modal.contains(active)||e.shiftKey&&active===first||!e.shiftKey&&active===last)){
+    e.preventDefault();(e.shiftKey?last:first).focus();
+   }
+  });
   const sheet=$('#sheet');let sy=null,dy=0;const head=$('.sheet-grab',sheet);
   head.addEventListener('pointerdown',e=>{sy=e.clientY;dy=0;try{head.setPointerCapture(e.pointerId);}catch(_){}});
   head.addEventListener('pointermove',e=>{if(sy===null)return;dy=Math.max(0,e.clientY-sy);sheet.style.transform=`translateY(${dy}px)`;});
   const end=()=>{if(sy===null)return;sy=null;sheet.style.transform='';if(dy>70)UI.closeSheet();};head.addEventListener('pointerup',end);head.addEventListener('pointercancel',end);
  },
- show(on){for(const id of['hud','toolbar','quest'])$('#'+id).hidden=!on;if(!on){this.closeSheet();$('#strip').hidden=true;}},
+ show(on){for(const id of['hud','toolbar','quest'])$('#'+id).hidden=!on;if(!on){this.closeSheet();$('#strip').hidden=true;$('#ownerTools').hidden=true;}},
  refresh(force){if(!park)return;const t=nowMs();if(!force&&t-this.lastRefresh<200)return;this.lastRefresh=t;
   if(this.mShow===undefined||force)this.mShow=park.money;const pr=todayIncome()-todayExpense();const pe=$('#hudProfit');pe.textContent=(pr>=0?'+':'')+fmt$(pr)+' today';pe.className=pr>=0?'up':'down';
   $('#hudRating').textContent=ratingVal().toFixed(1);$('#hudGuests').textContent=park.guests.length.toLocaleString('en-US');
   $('#hudDay').textContent='Day '+park.day;$('#hudTime').textContent=park.minute>=CLOSE?'Closed':fmtClock(park.minute);
   const wx=park.minute>=1200?'moon':WX_ICON[park.weather];const we=$('#hudWx');if(we.dataset.k!==wx){we.dataset.k=wx;we.innerHTML=ICON[wx];we.setAttribute('aria-label',park.minute>=1200?'Night':park.weather);}
-  $('#hudLv').textContent=park.level;const av=iconURL(park.avatar);const ha=$('#hudAv');if(ha.dataset.k!==park.avatar+(park.avatar==='pet'?park.pet.breed+park.pet.collar:'')){ha.dataset.k=park.avatar+(park.avatar==='pet'?park.pet.breed+park.pet.collar:'');ha.src=av;}$('#hudXp').style.width=Math.round(park.xp/xpNeed(park.level)*100)+'%';
+  $('#hudLv').textContent=park.level;
+  const a=park.owner,walking=a.mode==='walk',novelty=['ball','flag','pet'].includes(park.avatar);
+  const key=novelty?park.avatar+(park.avatar==='pet'?park.pet.breed+park.pet.collar:''):Owner.lookKey(a.appearance);
+  const ha=$('#hudAv');
+  if(ha.dataset.k!==key){ha.dataset.k=key;ha.src=novelty?iconURL(park.avatar):Owner.portrait(a.appearance);}
+  $('#hudXp').style.width=Math.round(park.xp/xpNeed(park.level)*100)+'%';
+  const toggle=$('#ownerMode');toggle.textContent=walking?'Manage':'Walk park';
+  toggle.setAttribute('aria-pressed',String(walking));toggle.classList.toggle('on',walking);
+  $('#ownerTools').hidden=!walking||App.mode!=='park';
   $$('#hudSpeed button').forEach(b=>b.classList.toggle('on',(App.paused?0:App.speedIdx)===+b.dataset.v));
   if(this.sheetOpen&&this.sheet&&SHEETS[this.sheet.kind].live&&(force||t-this.lastSheet>900))this.renderSheet(true);
  },
@@ -92,9 +115,9 @@ const UI={sel:null,sheet:null,sheetOpen:false,lastRefresh:0,lastSheet:0,questHTM
  openSheet(kind,opts={}){this.sheet={kind,opts};this.sheetOpen=true;document.documentElement.classList.add('sheet-on');const el=$('#sheet');el.hidden=false;el.dataset.kind=kind;this.renderSheet(false);requestAnimationFrame(()=>el.classList.add('open'));Snd.play('pop');Tutor.event('open',kind);Tutor.place();},
  renderSheet(live){const s=this.sheet;if(!s)return;const def=SHEETS[s.kind];let r;try{r=def.render(s.opts);}catch(e){console.error(e);r=null;}if(!r){this.closeSheet();return;}
   const body=$('#sheetBody'),st=body.scrollTop;$('#sheetTitle').innerHTML=r.title;body.innerHTML=r.html;if(live)body.scrollTop=st;else body.scrollTop=0;this.lastSheet=nowMs();if(r.after)r.after(body);Tutor.mark();},
- closeSheet(){if(!this.sheetOpen)return;this.sheetOpen=false;this.sheet=null;document.documentElement.classList.remove('sheet-on');const el=$('#sheet');el.classList.remove('open');setTimeout(()=>{if(!this.sheetOpen)el.hidden=true;},260);Tutor.place();if(Input.tool&&Input.tool.kind==='bulldoze'){}else this.sel=null;Cam.follow=null;},
+ closeSheet(){if(!this.sheetOpen)return;this.sheetOpen=false;this.sheet=null;document.documentElement.classList.remove('sheet-on');const el=$('#sheet');el.classList.remove('open');setTimeout(()=>{if(!this.sheetOpen)el.hidden=true;},260);Tutor.place();if(Input.tool&&Input.tool.kind==='bulldoze'){}else this.sel=null;if(Cam.follow!==park?.owner)Cam.follow=null;},
  select(sel,quiet){this.sel=sel;if(quiet){this.toolStrip();return;}
-  if(sel.g)this.openSheet('guest');else if(sel.s)this.openSheet('staffer');else if(sel.pet)this.openSheet('pet');else if(sel.guide)this.openSheet('guide');
+  if(sel.owner)this.openSheet('profile');else if(sel.g)this.openSheet('guest');else if(sel.s)this.openSheet('staffer');else if(sel.pet)this.openSheet('pet');else if(sel.guide)this.openSheet('guide');
   else if(sel.o){const o=sel.o;if(o.type==='course')this.openSheet('course',{id:courseOf(o)?.id});else if(o.type==='gate')this.openSheet('gate');else if(ITEMS[o.type].cat==='shops')this.openSheet('shop');else this.openSheet('item');}},
  zoneTap(zid){const cur=Quests.current();if(cur.kind==='expand'&&cur.zone===zid){this.openSheet('quests');return;}
   const nxt=UNLOCK_ORDER.find(z=>!park.unlocked.has(z));if(zid===nxt)this.toast(`Finish the ${THEMES[park.quest.chapter].name} quests to unlock ${THEMES[zid].name}`,'info');else this.toast(`Unlock ${THEMES[nxt].name} first`,'info');},
@@ -111,8 +134,24 @@ const UI={sel:null,sheet:null,sheetOpen:false,lastRefresh:0,lastSheet:0,questHTM
   el.innerHTML=h;Tutor.place();},
  toolbarState(){const t=Input.tool;$('#tb_toolPath').classList.toggle('on',!!t&&t.kind==='path');$('#tb_openBuild').classList.toggle('on',!!t&&(t.kind==='bulldoze'||t.kind==='place'&&ITEMS[t.type].cat!=='decor'));$('#tb_openDecor').classList.toggle('on',!!t&&t.kind==='place'&&ITEMS[t.type].cat==='decor');},
  /* ---- modals ---- */
- modal(html,cls=''){const m=$('#modal');m.className='modal '+cls;m.innerHTML=`<div class="mcard" role="dialog" aria-modal="true">${html}</div>`;m.hidden=false;requestAnimationFrame(()=>m.classList.add('open'));App.modalOpen=true;const f=cls==='wizm'?null:$('input',m);if(f)setTimeout(()=>{try{f.focus();f.select();}catch(_){}},60);},
- closeModal(){const m=$('#modal');m.classList.remove('open');m.hidden=true;m.innerHTML='';m.className='modal';App.modalOpen=false;this.modalCb=null;this.petEdit=null;},
+ modal(html,cls=''){
+  const m=$('#modal');
+  if(m.hidden)this.modalFocus=document.activeElement;
+  m.className='modal '+cls;m.innerHTML='<div class="mcard" role="dialog" aria-modal="true" tabindex="-1">'+html+'</div>';
+  const box=$('.mcard',m),title=$('h2',box);
+  if(title){title.id='dialogHeading';box.setAttribute('aria-labelledby',title.id);}
+  m.hidden=false;App.modalOpen=true;
+  requestAnimationFrame(()=>{if(m.hidden||!box.isConnected)return;m.classList.add('open');
+   const input=cls==='wizm'?null:$('input:not([type=file])',box);
+   (input||box).focus({preventScroll:true});if(input)input.select();
+  });
+ },
+ closeModal(){
+  const m=$('#modal');m.classList.remove('open');m.hidden=true;m.innerHTML='';m.className='modal';
+  App.modalOpen=false;this.modalCb=null;this.petEdit=null;
+  if(this.modalFocus?.isConnected)this.modalFocus.focus({preventScroll:true});
+  this.modalFocus=null;
+ },
  ask(title,value,cb,max=28){this.modalCb=cb;this.modal(`<h2>${esc(title)}</h2><form id="askForm"><label class="vh" for="askInput">${esc(title)}</label><input id="askInput" maxlength="${max}" autocomplete="off" value="${esc(value)}"><div class="mbtns"><button type="button" class="btn ghost" data-act="modalCancel">Cancel</button><button type="submit" class="btn green">Save</button></div></form>`);
   $('#askForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#askInput').value.trim();const f=this.modalCb;this.closeModal();if(v&&f)f(v);});},
  confirm(title,body,label,cb){this.modalCb=cb;this.modal(`<h2>${esc(title)}</h2><p>${esc(body)}</p><div class="mbtns"><button class="btn ghost" data-act="modalCancel">Keep it</button><button class="btn red" data-act="modalOk">${esc(label)}</button></div>`);},
@@ -143,6 +182,7 @@ const UI={sel:null,sheet:null,sheetOpen:false,lastRefresh:0,lastSheet:0,questHTM
  },
  /* ---- new park wizard ---- */
  readWiz(){const w=this.wiz||this.petEdit;if(!w)return;const v=id=>{const e=$('#'+id);return e?e.value:null;};
+  if(this.wiz?.ownerChanged&&$('#ownerPreview'))w.appearance=this.readAppearance($('#wzForm'),w.avatar);
   const pn=v('wzPlayer');if(pn!==null)w.player=pn;const pt=v('wzPet');if(pt!==null){if(pt!==w.petName)w.nameTouched=true;w.petName=pt;}const pk=v('wzPark');if(pk!==null)w.parkName=pk;},
  petFields(w){const breeds=PET_BREEDS[w.kind];
   return`<div class="seg kind" role="radiogroup" aria-label="Dog or cat">${[['dog','Dog'],['cat','Cat']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${w.kind===k}" class="${w.kind===k?'on':''}" data-act="pickKind" data-v="${k}">${l}</button>`).join('')}</div>
@@ -150,20 +190,51 @@ const UI={sel:null,sheet:null,sheetOpen:false,lastRefresh:0,lastSheet:0,questHTM
    <label for="wzPet">Name</label><div class="namerow"><input id="wzPet" maxlength="16" autocomplete="off" value="${esc(w.petName)}"><button type="button" class="btn ghost sq" data-act="dicePet" aria-label="Suggest a name">${ICON.dice}</button></div>
    <span class="lbl" id="wzColL">Collar</span><div class="swatches" role="radiogroup" aria-labelledby="wzColL">${COLLARS.map(c2=>`<button type="button" role="radio" aria-checked="${w.collar===c2}" aria-label="Collar color" class="sw ${w.collar===c2?'on':''}" style="--c:${c2}" data-act="pickCollar" data-c="${c2}"></button>`).join('')}</div>`;},
  iconGrid(sel,petObj){return`<div class="pickgrid icons" role="radiogroup" aria-label="Player icon">${AVATARS.map(id=>`<button type="button" role="radio" aria-checked="${sel===id}" class="pick round ${sel===id?'on':''}" data-act="pickIcon" data-id="${id}"><img alt="" src="${iconURL(id,petObj)}"></button>`).join('')}</div>`;},
+ ownerFields(avatar,appearance){
+  const a=ownerAppearance(avatar,appearance);
+  const fields=Object.entries(OWNER_OPTIONS).map(([key,o])=>
+   '<label>'+o.label+'<select data-owner-style="'+key+'">'+o.names.map((name,i)=>
+    '<option value="'+i+'" '+(a[key]===i?'selected':'')+'>'+name+'</option>').join('')+'</select></label>').join('');
+  return '<div class="owner-creator"><img id="ownerPreview" src="'+Owner.portrait(a)+
+   '" alt="Park owner preview"><div class="owner-fields">'+fields+'</div></div>';
+ },
+ readAppearance(form,avatar){
+  const values=Object.fromEntries($$('[data-owner-style]',form).map(el=>[el.dataset.ownerStyle,+el.value]));
+  return ownerAppearance(avatar,values);
+ },
+ bindAppearance(form,avatar){
+  form.addEventListener('change',e=>{
+   if(!e.target.hasAttribute('data-owner-style'))return;
+   if(this.wiz)this.wiz.ownerChanged=true;
+   const img=$('#ownerPreview',form);
+   if(img)img.src=Owner.portrait(this.readAppearance(form,avatar()));
+  });
+ },
+ editAppearance(){
+  this.modal('<h2>Customize your owner</h2><form id="ownerForm">'+this.ownerFields(park.avatar,park.owner.appearance)+
+   '<div class="mbtns"><button type="button" class="btn ghost" data-act="modalCancel">Cancel</button>'+
+   '<button class="btn green" type="submit">Save appearance</button></div></form>','wizm');
+  const form=$('#ownerForm');
+  this.bindAppearance(form,()=>park.avatar);
+  form.addEventListener('submit',e=>{
+   e.preventDefault();park.owner.appearance=this.readAppearance(form,park.avatar);
+   this.closeModal();this.refresh(true);Save.now(false);
+  });
+ },
  renderWiz(){const w=this.wiz;if(!w)return;const dots=`<div class="wdots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i===w.step?'on':i<w.step?'done':''}"></i>`).join('')}</div>`;
   const petObj={kind:w.kind,breed:w.breed,collar:w.collar};let say,body;
   if(w.step===0){say=`Welcome to Minigolf World! I'm ${GUIDE.name}. Let's build the greatest mini golf island anywhere. First, who's the new boss?`;
-   body=`<label for="wzPlayer">Your name</label><input id="wzPlayer" maxlength="20" autocomplete="off" value="${esc(w.player)}"><span class="lbl">Pick your icon</span>${this.iconGrid(w.avatar,petObj)}`;}
+   body=`<label for="wzPlayer">Your name</label><input id="wzPlayer" maxlength="20" autocomplete="off" value="${esc(w.player)}">${this.ownerFields(w.avatar,w.appearance)}<span class="lbl">Profile icon</span>${this.iconGrid(w.avatar,petObj)}`;}
   else if(w.step===1){say='Every great park needs a buddy. Pick a dog or a cat, then give them a name. Guests love a good pat.';body=this.petFields(w);}
   else{const diffs=[['Relaxed','$60,000 to start'],['Classic','$40,000 to start'],['Tycoon','$28,000 to start']];
    say=`Last step! Name your park and pick how tough the money should be. ${esc(w.petName)} and I will meet you at the gate.`;
-   body=`<div class="wsum"><img alt="" src="${iconURL(w.avatar,petObj)}"><img alt="" src="${petURL(petObj)}"><span><b>${esc(w.player)}</b><small>with ${esc(w.petName)} the ${esc(petBreed(petObj).name.toLowerCase())}</small></span></div>
+   body=`<div class="wsum"><img alt="" src="${Owner.portrait(ownerAppearance(w.avatar,w.appearance))}"><img alt="" src="${petURL(petObj)}"><span><b>${esc(w.player)}</b><small>with ${esc(w.petName)} the ${esc(petBreed(petObj).name.toLowerCase())}</small></span></div>
     <label for="wzPark">Park name</label><input id="wzPark" maxlength="28" autocomplete="off" value="${esc(w.parkName)}">
     <span class="lbl" id="npDiffL">Difficulty</span><div class="seg wide" role="radiogroup" aria-labelledby="npDiffL">${diffs.map(([n,d],i)=>`<button type="button" role="radio" aria-checked="${i===w.diff}" class="${i===w.diff?'on':''}" data-act="pickDiff" data-v="${i}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;}
   const html=`<div class="wiz">${dots}<div class="wsay"><img alt="" src="${lionURL()}"><p>${say}</p></div><form id="wzForm" class="wbody">${body}</form>
    <div class="mbtns"><button type="button" class="btn ghost" data-act="wizBack">${w.step?'Back':'Cancel'}</button><button type="button" class="btn green" data-act="wizNext">${w.step<2?'Next':'Open the park'}</button></div></div>`;
   const m=$('#modal');if(m.hidden||!m.classList.contains('wizm'))this.modal(html,'wizm');else{$('.mcard',m).innerHTML=html;$('.mcard',m).scrollTop=0;}
-  const f=$('#wzForm');if(f)f.addEventListener('submit',e=>{e.preventDefault();Actions.wizNext();});},
+  const f=$('#wzForm');if(f){this.bindAppearance(f,()=>w.avatar);f.addEventListener('submit',e=>{e.preventDefault();Actions.wizNext();});}},
  iconPicker(){this.modal(`<h2>Pick your icon</h2>${this.iconGrid(park.avatar,park.pet)}<div class="mbtns"><button class="btn ghost" data-act="modalCancel">Close</button></div>`,'wizm');},
  petPicker(keep){if(!keep)this.petEdit={kind:park.pet.kind,breed:park.pet.breed,petName:park.pet.name,collar:park.pet.collar,nameTouched:true};const w=this.petEdit;
   const html=`<h2>Your pet</h2><form id="wzForm" class="wbody">${this.petFields(w)}</form><div class="mbtns"><button type="button" class="btn ghost" data-act="modalCancel">Cancel</button><button type="button" class="btn green" data-act="savePet">Save</button></div>`;
@@ -185,6 +256,22 @@ const Actions={
  openStaff(){UI.openSheet('staff');},
  openPark(el){UI.openSheet('park',{tab:el&&el.dataset.tab||UI.parkTab||'money'});},
  openProfile(){UI.openSheet('profile');},
+ toggleOwner(){Owner.toggle();},
+ focusOwner(){UI.closeSheet();Owner.focus();},
+ ownerOverview(){UI.closeSheet();Owner.overview();},
+ editOwner(){UI.editAppearance();},
+ petFollow(){
+  park.owner.petFollow=!park.owner.petFollow;Owner.petTrail=[];
+  UI.renderSheet(true);Save.now(false);
+ },
+ ownerTaste(){
+  const o=UI.sel?.o;
+  const item={snack:'a warm snack',drinks:'a cold drink',icecream:'a scoop of ice cream'}[o?.type];
+  if(!item||!Owner.walking()||!Owner.nearObject(o))return;
+  park.owner.state='interact';Snd.play('chime');UI.toast('You sampled '+item+'.','good');
+ },
+ ownerMarker(){park.settings.ownerMarker=park.settings.ownerMarker===false;UI.renderSheet(true);Save.now(false);},
+
  openQuests(){UI.openSheet('quests');},
  speed(el){const v=+el.dataset.v;if(v===0){App.paused=true;}else{App.paused=false;App.speedIdx=v;App.speed=[0,1,2,4][v];}UI.refresh(true);Snd.play('click');},
  pickItem(el){const type=el.dataset.type;UI.closeSheet();Tutor.event('tool',type);Input.setTool({kind:'place',type});Snd.play('click');},
@@ -196,8 +283,13 @@ const Actions={
  pathMode(el){Input.tool.erase=el.dataset.v==='erase';UI.toolStrip();Snd.play('click');},
  parkTab(el){UI.parkTab=el.dataset.tab;UI.sheet.opts.tab=el.dataset.tab;UI.renderSheet(false);Snd.play('click');},
  // course
- courseOpen(el){const c=park.courses.get(+el.dataset.id);if(!c)return;const o=objOfCourse(c);UI.sel={o};Cam.flyTo(o.x+2,o.y+2,Math.max(Cam.z,.8));UI.openSheet('course',{id:c.id});},
- courseRound(el){CourseRound.start(park.courses.get(+el.dataset.id));},
+ courseOpen(el){const c=park.courses.get(+el.dataset.id);if(!c)return;const o=objOfCourse(c);if(Owner.walking()){UI.closeSheet();Owner.approach({o});return;}UI.sel={o};Cam.flyTo(o.x+2,o.y+2,Math.max(Cam.z,.8));UI.openSheet('course',{id:c.id});},
+ courseRound(el){
+  const c=park.courses.get(+el.dataset.id);
+  if(Owner.walking()&&c){UI.closeSheet();Owner.approach({o:objOfCourse(c)},true);}
+  else CourseRound.start(c);
+ },
+
  holePlay(el){
   const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;
   if(c?.holes[i]&&!Golf.on)Golf.open({course:c,idx:i,mode:'practice'});
@@ -244,7 +336,7 @@ const Actions={
  savePet(){const st=UI.petEdit;if(!st)return;UI.readWiz();const p=park.pet;p.kind=st.kind;p.breed=st.breed;p.collar=st.collar;p.name=(st.petName||'').trim().slice(0,16)||(st.kind==='cat'?'Whiskers':'Buddy');UI.petEdit=null;UI.closeModal();Spr.clear('pet:');UI.refresh(true);if(UI.sheetOpen)UI.renderSheet(true);Snd.play('fanfare');UI.toast(`Say hi to ${p.name}!`,'good');},
  wizNext(){UI.readWiz();const w=UI.wiz;if(!w)return;if(w.step===0&&!w.player.trim()){UI.toast('Type your name first','warn');return;}if(w.step===1&&!w.petName.trim()){UI.toast('Give your pet a name','warn');return;}
   if(w.step<2){w.step++;UI.renderWiz();Snd.play('pop');return;}
-  const o={name:w.parkName.trim()||'Minigolf World',player:w.player.trim().slice(0,20)||'Player',avatar:w.avatar,diff:w.diff,pet:{kind:w.kind,breed:w.breed,name:w.petName.trim().slice(0,16),collar:w.collar}};UI.wiz=null;UI.closeModal();App.startNew(o);},
+  const o={name:w.parkName.trim()||'Minigolf World',player:w.player.trim().slice(0,20)||'Player',avatar:w.avatar,owner:{appearance:ownerAppearance(w.avatar,w.appearance)},diff:w.diff,pet:{kind:w.kind,breed:w.breed,name:w.petName.trim().slice(0,16),collar:w.collar}};UI.wiz=null;UI.closeModal();App.startNew(o);},
  wizBack(){UI.readWiz();const w=UI.wiz;if(!w)return;if(w.step===0){UI.wiz=null;UI.closeModal();Snd.play('close');return;}w.step--;UI.renderWiz();Snd.play('click');},
  practice(){const th=park?rpick([...park.unlocked]):rpick(['classic','pirate']);UI.closeSheet();Golf.open({mode:'practice',hole:genHole(th,Date.now()>>>0,rint(2,4))});},
  toggleSound(){park.settings.sound=!park.settings.sound;Snd.setOn(park.settings.sound);UI.renderSheet(true);},
@@ -252,6 +344,40 @@ const Actions={
  toggleGuideP(){park.settings.guide=!park.settings.guide;UI.renderSheet(true);},
  renamePark(){UI.ask('Name your park',park.name,v=>{park.name=v;UI.renderSheet(true);});},
  renamePlayer(){UI.ask('Your name',park.player,v=>{park.player=v;UI.renderSheet(true);});},
+ saveTools(){
+  const raw=Save.invalidLocal||lsGet(SAVE_RECOVERY_KEY),previous=lsGet(SAVE_BACKUP_KEY);
+  const available=App.hasPark()||Save.best();
+  UI.modal('<h2>Save and recovery</h2>'+
+   (Save.invalidLocal!==null?'<p>The saved park could not be read. Download the original file or restore a backup.</p>':'')+
+   (available?'<button class="btn blue wide" data-act="exportSave">Download current park</button>':'')+
+   (raw?'<button class="btn ghost wide" data-act="exportRejected">Download original unreadable save</button>':'')+
+   (previous?'<button class="btn ghost wide" data-act="exportPrevious">Download previous park</button>':'')+
+   '<label for="saveFile">Restore from a Minigolf World save file</label><input id="saveFile" type="file" accept=".json,application/json">'+
+   '<p>A successful restore replaces the active park and backs up its previous save.</p><p id="saveError" role="status"></p>'+
+   '<div class="mbtns"><button class="btn ghost" data-act="modalCancel">Close</button>'+
+   '<button class="btn green" data-act="importSave">Restore park</button></div>','save-tools');
+ },
+ exportSave(){
+  const data=App.hasPark()?Save.serialize():Save.best();
+  if(data)Save.download(JSON.stringify(data),'minigolf-world-save.json');
+ },
+ exportRejected(){Save.download(Save.invalidLocal||lsGet(SAVE_RECOVERY_KEY),'minigolf-world-unreadable.json');},
+ exportPrevious(){Save.download(lsGet(SAVE_BACKUP_KEY),'minigolf-world-previous.json');},
+ async importSave(el){
+  const file=$('#saveFile').files[0],message=$('#saveError');
+  if(!file){message.textContent='Select a save file first.';return;}
+  if(file.size>MAX_SAVE_BYTES){message.textContent='This save file is too large.';return;}
+  el.disabled=true;
+  try{
+   const raw=await file.text();
+   if(!el.isConnected)return;
+   Save.recover(raw);UI.closeModal();UI.closeSheet();App.enterPark(false);
+   UI.toast('Your park was restored.','good');
+  }catch(error){
+   message.textContent=error.message==='This browser could not store the restored save'?error.message:'This file is not a readable Minigolf World save.';
+   el.disabled=false;
+  }
+ },
  saveNow(){Save.now(true);},
  resetTips(){park.tutorial={step:0,done:false};Tutor.start();UI.closeSheet();},
  newGameAsk(){UI.confirm('Start a new park?','Your current park will be replaced. This cannot be undone.','Start over',()=>{UI.closeSheet();App.toTitle();setTimeout(()=>Actions.newPark(),50);});},
@@ -267,7 +393,12 @@ const Actions={
   Golf.loadHole(genHole(rpick(choices),Date.now()>>>0,rint(2,4)));Golf.hud();Snd.play('whoosh');
  },
  roundMenu(){CourseRound.choose();},
- roundResume(){CourseRound.resume();},
+ roundResume(){
+  const c=CourseRound.course;
+  if(Owner.walking()&&c){UI.closeModal();UI.closeSheet();Owner.approach({o:objOfCourse(c)},true);}
+  else CourseRound.resume();
+ },
+
  roundManage(){CourseRound.choose(true);},
  roundPauseNow(){CourseRound.pause();},
  roundAskAbandon(){
@@ -277,6 +408,16 @@ const Actions={
  scorecard(){UI.scorecard();},
  scoreOk(){CourseRound.leaveScorecard();},
  scoreAgain(){CourseRound.replay();},
+ toggleGolfView(){
+  if(!park||Editor.on)return;
+  park.settings.golfOverhead=!park.settings.golfOverhead;Golf.hud();Golf.resize();
+  if(App.hasPark())Save.now(false);
+ },
+ toggleMotion(){
+  park.settings.motion=park.settings.motion===false;
+  document.documentElement.classList.toggle('reduced-motion',park.settings.motion===false);
+  UI.renderSheet(true);Save.now(false);
+ },
  toggleGuide(){if(park)park.settings.guide=!park.settings.guide;Golf.hud();Snd.play('click');},
  edTool(el){Editor.pick(el.dataset.id);},edUndo(){Editor.doUndo();},edRandom(){Editor.random();},edTest(){Editor.test();},edSave(){Editor.save();},edCancel(){Editor.cancel();},edRename(){Editor.rename();},
  // modals

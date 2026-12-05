@@ -29,7 +29,7 @@ const App={mode:'title',speed:1,speedIdx:1,paused:false,modalOpen:false,last:0,t
  boot(hot){
   for(const k in ASSETS){const im=new Image();im.decoding='async';im.src=ASSETS[k];IMG[k]=im;}
   IMG.logo_classic.onload=()=>Spr.clear('o:gate');
-  Render.init();Input.init();UI.init();Golf.init();
+  Render.init();Input.init();UI.init();Golf.init();Owner.init();
   const setLogo=f=>{const u=titleLogoURL(f);$('#tLogo').src=u;$('#tSheen').style.setProperty('--logo',`url(${u})`);};setLogo();
   $('#tWorlds').innerHTML=UNLOCK_ORDER.map(z=>`<img alt="${esc(THEMES[z].name)}" src="${imgUrl('logo_'+z)}">`).join('');
   const onResize=()=>{Render.resize();if(Golf.on)Golf.resize();Tutor.place();};window.addEventListener('resize',onResize);if(window.visualViewport)window.visualViewport.addEventListener('resize',onResize);
@@ -44,10 +44,17 @@ const App={mode:'title',speed:1,speedIdx:1,paused:false,modalOpen:false,last:0,t
   if(!entered){this.makeDemo();this.setMode('title');}
   requestAnimationFrame(t=>{this.last=t;this.loop(t);});
  },
- loop(t){const dt=Math.min(.05,Math.max(0,(t-this.last)/1000));this.last=t;
+ loop(t){const elapsed=Math.max(0,(t-this.last)/1000),dt=Math.min(.05,elapsed);this.last=t;
   try{
-   if(this.mode==='park'&&park){if(dt>1/26)this.slow+=dt;else this.slow=Math.max(0,this.slow-dt*.5);if(this.slow>3&&Render.dprCap>1.25&&!document.hidden){Render.dprCap-=.25;Render.resize();this.slow=0;}
-   if(!this.paused&&!this.modalOpen){Sim.update(dt);park.playMs+=dt*1000;}Cam.update(dt);Render.frame(dt);Terrain.pump(2);UI.refresh();UI.tickMoney(dt);this.tick+=dt;if(this.tick>20){this.tick=0;Save.auto();}}
+   if(this.mode==='park'&&park){
+    if(!document.hidden&&elapsed<.3){
+     this.slow=elapsed>1/28?this.slow+elapsed:Math.max(0,this.slow-elapsed*2);
+     if(this.slow>.78&&Render.dpr>1){
+      Render.dprCap=Math.max(1,Math.min(Render.dprCap,Render.dpr)-.25);
+      Render.resize();this.slow=0;
+     }
+    }
+   if(!this.paused&&!this.modalOpen){Sim.update(dt);park.playMs+=dt*1000;}Owner.update(dt);Cam.update(dt);Render.frame(dt);Terrain.pump(2);UI.refresh();UI.tickMoney(dt);this.tick+=dt;if(this.tick>20){this.tick=0;Save.auto();}}
    else if(this.mode==='title'&&park&&this.demo){this.demoStep(dt);Cam.update(dt);Render.frame(dt);Terrain.pump(3);}
    else if(this.mode==='golf'&&!this.modalOpen)Golf.frame(dt);
   }catch(e){console.error(e);}
@@ -70,20 +77,21 @@ const App={mode:'title',speed:1,speedIdx:1,paused:false,modalOpen:false,last:0,t
   _rng=keep;this.demoLeg=0;this.demoT=0;const w=this.DEMO_ROUTE[0];Cam.z=w[2];Cam.centerTile(w[0],w[1]);},
  demoStep(dt){const p=park;p.minute+=dt*MIN_PER_SEC*.25*this.demoDir;if(p.minute>1175)this.demoDir=-1;if(p.minute<960)this.demoDir=1;
   const m=p.minute;Sim.step(Math.min(dt,.05));p.minute=m;p.hourMark=Math.floor(m/60);
-  this.demoT+=dt;if(!Cam.fly&&this.demoT>4){this.demoT=0;this.demoLeg=(this.demoLeg+1)%this.DEMO_ROUTE.length;const w=this.DEMO_ROUTE[this.demoLeg];Cam.flyTo(w[0],w[1],w[2]*Math.max(.8,Math.min(1.2,Cam.W/430)),11);}},
+  this.demoT+=dt;if(motionEnabled()&&!Cam.fly&&this.demoT>4){this.demoT=0;this.demoLeg=(this.demoLeg+1)%this.DEMO_ROUTE.length;const w=this.DEMO_ROUTE[this.demoLeg];Cam.flyTo(w[0],w[1],w[2]*Math.max(.8,Math.min(1.2,Cam.W/430)),11);}},
  hasPark(){return!!park&&!this.demo;},
  setMode(m){this.mode=m;$('#title').hidden=m!=='title';UI.show(m==='park');
-  if(m==='park'){Render.resize();UI.refresh(true);UI.questCard();UI.toolStrip();Tutor.place();}else{$('#strip').hidden=true;$('#tutor').hidden=true;}
+  if(m==='park'){Render.resize();UI.refresh(true);UI.questCard();UI.toolStrip();Tutor.place();}else{$('#strip').hidden=true;$('#tutor').hidden=true;Owner.keys.clear();Owner.cancelWalk();}
   if(m==='park'&&park&&!park.tutorial.done&&Tutor.i>=0)$('#tutor').hidden=false;
   if(m==='title')this.titleState();},
  titleState(){const d=Save.localData||Save.cloudData?Save.best():null;const b=$('#tContinue');if(!b)return;
   if(d){b.hidden=false;$('#tCont').textContent=`${d.name}, day ${d.day}, ${fmt$(d.money)}`;}else b.hidden=true;},
  enterPark(fresh){this.demo=false;Snd.setOn(park.settings.sound!==false);Snd.setMusic(park.settings.music!==false);Spr.clear('c:');Spr.clear('cs:');Spr.clear('pet:');
+  document.documentElement.classList.toggle('reduced-motion',park.settings.motion===false);
   if(fresh){Cam.z=.84;Cam.centerTile(TUTOR_LOT.cx+2.5,TUTOR_LOT.cy+5);}else{Cam.z=.72;Cam.centerTile(57,58);}Cam.fly=null;Cam.follow=null;
-  this.paused=false;this.speedIdx=1;this.speed=1;this.setMode('park');Quests.check();Tutor.start();},
+  this.paused=false;this.speedIdx=1;this.speed=1;Owner.reset();this.setMode('park');if(Owner.walking())Owner.focus();Quests.check();Tutor.start();},
  startNew(o){this.demo=false;newPark(o);Render.prepare();this.enterPark(true);Save.now(false);Snd.play('fanfare');setTimeout(()=>UI.toast(`Welcome to ${park.name}, ${park.player}! ${park.pet.name} already loves it here.`,'lion'),900);},
  continueGame(){const d=Save.best();if(!d)return;try{this.demo=false;Save.restore(d);}catch(e){console.error(e);UI.toast('That save could not be opened. Start a new park instead.','warn');this.makeDemo();return;}this.enterPark(false);Snd.play('pop');UI.toast(`Welcome back to ${park.name}!`,'lion');},
- toTitle(){if(park&&!this.demo)Save.now(false);Input.setTool(null);UI.closeSheet();this.makeDemo();this.setMode('title');},
+ toTitle(){if(park&&!this.demo)Save.now(false);Owner.reset();Input.setTool(null);UI.closeSheet();this.makeDemo();this.setMode('title');},
 };
 
 /* ============================== BOOT ============================== */

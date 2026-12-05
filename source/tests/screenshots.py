@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
 """Take a tour of Minigolf World and save iPhone-sized screenshots.
 
-    python3 tests/screenshots.py [OUT_DIR]     (default: ../screenshots)
+    python3 tests/screenshots.py [OUT_DIR]     (default: ../screenshots/playtest)
 
 It walks through the opening (title, the three wizard steps, day one, the
-Build sheet, a hole of golf), then lets the soak-test bot run a park for about
-six weeks of game time so every world is open, and photographs the island:
+Build sheet, a hole of golf), then loads a mature park from the original six-week soak
+so every world is open, and photographs the island:
 the overview, each world up close, golden hour, night, Lion Oaks' tips, the
 pet sheet and a landscape view. Saves JPEGs at 2x (780 x 1688).
 """
-import asyncio, os, subprocess, sys
+import asyncio, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import soak_test  # noqa: E402  (reuses the bot)
 
 PAGE = os.path.join(SOURCE, 'dist', 'standalone.html')
-OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(SOURCE), 'screenshots')
+OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(SOURCE), 'screenshots', 'playtest')
 UA = ('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 '
       '(KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')
 
@@ -85,26 +84,19 @@ async def main():
         await page.wait_for_timeout(500)
         await page.click('[data-act="stripPlace"]')
         await shot(page, '08-first-course', 2200, quiet=False)
-        await page.evaluate("Golf.open({course:[...park.courses.values()][0],idx:0})")
-        await shot(page, '09-golf', 3000)
-        await page.evaluate("Golf.close()")
+        await page.evaluate("CourseRound.start([...park.courses.values()][0])")
+        await shot(page, '09-golf', 2600)
+        await page.evaluate("Golf.strokes=2;Golf.finish(false)")
+        await shot(page, '25-first-hole-result', 550)
+        await page.evaluate("CourseRound.next();Golf.strokes=3;Golf.finish(false);CourseRound.next();Golf.strokes=3;Golf.finish(false);UI.scorecard()")
+        await shot(page, '26-scorecard', 550)
+        await page.evaluate("CourseRound.leaveScorecard()")
 
-        # ---- let the bot grow the park until every world is open
-        await page.evaluate("park.tutorial.done=true;Tutor.hide();")
-        for day in range(70):
-            await page.evaluate(soak_test.BOT_JS)
-            stats = await page.evaluate(soak_test.DAY_JS)
-            if stats['worlds'] >= 8 and day > 40:
-                break
-        for _ in range(3):                      # a few more days so the newest world fills in
-            await page.evaluate(soak_test.BOT_JS)
-            stats = await page.evaluate(soak_test.DAY_JS)
-        print('   (bot park: day %(day)s, %(courses)s courses, %(worlds)s worlds, rating %(rating)s)' % stats)
-        for _ in range(4):                      # dismiss any "new world unlocked" cards and their follow-up toasts
-            await page.evaluate("if(!document.querySelector('#celebrate').hidden)Actions.celebrateOk();")
-            await page.wait_for_timeout(450)
-        await page.evaluate("UI.closeModal&&UI.closeModal();UI.closeSheet&&UI.closeSheet();App.paused=false;App.speed=1;"
-                            "park.weather='sunny';for(let i=0;i<300;i++)Sim.step(.1);park.minute=780;")
+        # ---- switch to a bustling park captured from the original 45-day soak
+        fixture = os.path.join(HERE, 'fixtures', 'v2-late.json')
+        with open(fixture, encoding='utf-8') as stream:
+            late = json.load(stream)
+        await page.evaluate("d=>{Save.restore(d);App.enterPark(false);Tutor.finish();park.weather='sunny';}", late)
 
         await page.evaluate("Cam.fly=null;Cam.z=Math.max(Cam.zMin(),.11);Cam.centerTile(MAP/2,MAP/2);park.minute=840;")
         await shot(page, '10-island-overview', 3500)
@@ -113,6 +105,16 @@ async def main():
             await view(page, c['x'], c['y'], .78, 800 + i * 25)
             slug = name.lower().replace(' ', '-')
             await shot(page, f'{11 + i:02d}-{slug}', 3000)
+        for i, (z, name, _) in enumerate(worlds):
+            await page.evaluate('z=>Golf.open({mode:"practice",hole:genHole(z,1400,3)})',z)
+            await shot(page, f'{27+i:02d}-golf-{name.lower().replace(" ","-")}', 2450)
+            await page.evaluate('Golf.close()')
+        await page.evaluate("Owner.toggle();Owner.focus();park.minute=800;App.paused=true;")
+        await shot(page, '35-owner-at-the-gate', 900)
+        await page.evaluate("Owner.approach({pet:true})")
+        await page.wait_for_function("UI.sheet?.kind==='pet'",timeout=18000)
+        await shot(page, '36-owner-pet-interaction', 700)
+        await page.evaluate("UI.closeSheet();Owner.toggle();App.paused=false")
         await view(page, 52, 60, .9, 1150)
         await shot(page, '19-golden-hour', 3200)
         await view(page, 52, 60, .9, 1235)
@@ -129,7 +131,10 @@ async def main():
         await page.set_viewport_size({'width': 844, 'height': 390})
         await page.wait_for_timeout(600)
         await view(page, 50, 52, .7, 900)
-        await shot(page, '24-landscape', 3000)
+        await shot(page, '24-landscape', 1600)
+        await page.set_viewport_size({'width':1200,'height':800})
+        await view(page, 50, 56, .84, 790)
+        await shot(page, '37-desktop', 1600)
         await browser.close()
     if errors:
         print('page errors:', *errors[:5], sep='\n  ')

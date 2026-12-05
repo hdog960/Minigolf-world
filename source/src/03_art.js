@@ -1,7 +1,7 @@
 /* ============================== ISO KIT ============================== */
 const TW=64,TH=32,HW=32,HH=16,SQ2=Math.SQRT2;
 function P(u,v,z=0){return[(u-v)*HW,(u+v)*HH-z];}
-const OUT='rgba(32,18,30,.62)';
+const OUT='rgba(37,44,42,.58)';
 function tracePts(c,pts){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.closePath();}
 function poly(c,pts,fill,stroke=OUT,lw=1){tracePts(c,pts);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.lineJoin='round';c.stroke();}}
 function quad(c,u,v,du,dv,z,fill,stroke=OUT){poly(c,[P(u,v,z),P(u+du,v,z),P(u+du,v+dv,z),P(u,v+dv,z)],fill,stroke);}
@@ -9,9 +9,18 @@ function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.a
 function fillStroke(c,fill,stroke=OUT,lw=1){if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.lineJoin='round';c.stroke();}}
 function box(c,u,v,du,dv,z0,h,base,o={}){
  const s=o.stroke===undefined?OUT:o.stroke,L=o.left||base,R=o.right||shade(base,-.24),T=o.top||shade(base,.16);
- poly(c,[P(u,v+dv,z0+h),P(u+du,v+dv,z0+h),P(u+du,v+dv,z0),P(u,v+dv,z0)],L,s);
- poly(c,[P(u+du,v,z0+h),P(u+du,v+dv,z0+h),P(u+du,v+dv,z0),P(u+du,v,z0)],R,s);
- if(!o.noTop)poly(c,[P(u,v,z0+h),P(u+du,v,z0+h),P(u+du,v+dv,z0+h),P(u,v+dv,z0+h)],T,s);
+ const left=[P(u,v+dv,z0+h),P(u+du,v+dv,z0+h),P(u+du,v+dv,z0),P(u,v+dv,z0)];
+ const right=[P(u+du,v,z0+h),P(u+du,v+dv,z0+h),P(u+du,v+dv,z0),P(u+du,v,z0)];
+ const top=[P(u,v,z0+h),P(u+du,v,z0+h),P(u+du,v+dv,z0+h),P(u,v+dv,z0+h)];
+ const face=(pts,color,amt)=>typeof color==='string'&&/^#[0-9a-f]{3,6}$/i.test(color)?
+  toyboxFace(c,pts[0],pts[2],color,amt):color;
+ poly(c,left,face(left,L,.11),s);
+ poly(c,right,face(right,R,.13),s);
+ if(!o.noTop)poly(c,top,face(top,T,.17),s);
+ if(h>9&&s&&typeof T==='string'&&T.startsWith('#')){
+  c.beginPath();c.moveTo(...left[0]);c.lineTo(...left[1]);c.lineTo(...right[0]);
+  c.strokeStyle=rgba(shade(T,.5),.71);c.lineWidth=1;c.stroke();
+ }
 }
 function prism(c,pts,z0,h,base,o={}){
  const n=pts.length;let cu=0,cv=0;for(const p of pts){cu+=p[0];cv+=p[1];}cu/=n;cv/=n;

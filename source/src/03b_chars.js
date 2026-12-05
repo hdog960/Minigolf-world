@@ -54,6 +54,8 @@ function drawPerson(c,L,frame,dir){
  const arm=(side,hx,hy,item)=>{const sx=side*4,sy=top+1;limb(c,sx,sy,hx,hy,2.3,sk);limb(c,sx,sy,lerp(sx,hx,.36),lerp(sy,hy,.36),2.55,sleeve);c.fillStyle=sk;c.beginPath();c.arc(hx,hy,1.25,0,TAU);c.fill();};
  if(putt){const f=frame===6;arm(-1,-.4,hipY+.4);arm(1,.6,hipY+.6);const hx=.2,hy=hipY+.6,ex=f?5.4:-2.2,ey=-.6;c.strokeStyle='#c9d0dc';c.lineWidth=.9;c.lineCap='round';c.beginPath();c.moveTo(hx,hy);c.lineTo(ex,ey);c.stroke();c.strokeStyle='#5a6070';c.lineWidth=1.6;c.beginPath();c.moveTo(ex-1.2,ey+.2);c.lineTo(ex+1.2,ey+.2);c.stroke();}
  else if(sweep||L.tool==='broom'&&!walk&&!sit){arm(-1,1.6,hipY-1);arm(1,3.2,hipY+1.2);const sw=sweep?Math.sin(frame)*1.2:0;c.strokeStyle='#8a5a2a';c.lineWidth=1.2;c.beginPath();c.moveTo(1,top+1);c.lineTo(6+sw,-1);c.stroke();rr(c,4+sw,-2.2,5.2,2.4,.8);personShape(c,'#e3bd55',OUTP,.6);}
+ else if(frame===9){arm(-1,-5.1,hipY);arm(1,6.6,top-4.5);}
+ else if(frame===10){arm(-1,-7.3,top-6);arm(1,7.3,top-6);}
  else if(sit){arm(-1,-2.6,hipY+.4);arm(1,2.6,hipY+.4);}
  else{const sw=walk?ph*1.25:0;arm(-1,-5.1-sw*.6,hipY-.2+(walk?Math.abs(sw)*.2:0));
   if(L.acc==='balloon'){arm(1,4.6,top-2.4);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=.45;c.beginPath();c.moveTo(4.6,top-2.6);c.quadraticCurveTo(7.4,top-9,6.6,top-15.2);c.stroke();c.fillStyle=L.bal;c.beginPath();c.ellipse(6.6,top-19.4,3.6,4.3,0,0,TAU);personShape(c,L.bal,OUTP,.6);c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(5.4,top-20.8,.9,1.4,-.4,0,TAU);c.fill();}

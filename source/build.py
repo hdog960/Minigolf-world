@@ -19,7 +19,7 @@ order), and writes three pages into dist/:
 
 Only the Python standard library is needed.
 """
-import base64, json, os, shutil, sys
+import base64, hashlib, json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, ASSETS, DIST = (os.path.join(HERE, d) for d in ('src', 'assets', 'dist'))
@@ -33,7 +33,7 @@ RESET = (':root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-ar
 
 HEAD_STANDALONE = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                    '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-                   '<meta name="theme-color" content="#0b2a4a">'
+                   '<meta name="theme-color" content="#113f47">'
                    '<meta name="description" content="Build mini golf courses across eight themed worlds, then putt them yourself.">'
                    '<!--extra--><style>' + RESET + '</style>\n')
 
@@ -91,13 +91,27 @@ def main():
         shutil.rmtree(DIST)
     write(os.path.join(DIST, 'minigolf-world.html'), page)
     write(os.path.join(DIST, 'standalone.html'), as_document(page))
-    write(os.path.join(DIST, 'web', 'index.html'), as_document(page, HEAD_WEB_EXTRA + SW_REGISTER))
+    web = os.path.join(DIST, 'web')
+    document = as_document(page, HEAD_WEB_EXTRA + SW_REGISTER)
+    write(os.path.join(web, 'index.html'), document)
     pwa = os.path.join(HERE, 'pwa')
     if os.path.isdir(pwa):
-        for root, _, files in os.walk(pwa):
-            for f in files:
-                src = os.path.join(root, f)
-                write(os.path.join(DIST, 'web', os.path.relpath(src, pwa)), read(src, 'rb'))
+        digest = hashlib.sha256(document.encode('utf-8'))
+        worker = None
+        for root, directories, files in os.walk(pwa):
+            directories.sort()
+            for filename in sorted(files):
+                source = os.path.join(root, filename)
+                rel = os.path.relpath(source, pwa)
+                data = read(source, 'rb')
+                digest.update(rel.replace(os.sep, '/').encode('utf-8') + b'\0' + data)
+                if rel == 'sw.js':
+                    worker = data.decode('utf-8')
+                else:
+                    write(os.path.join(web, rel), data)
+        if worker is not None:
+            write(os.path.join(web, 'sw.js'),
+                  worker.replace('__MINIGOLF_BUILD__', digest.hexdigest()[:16]))
     print(f'modules {n_modules}  assets {n_assets}  js {js_bytes:,} bytes')
     for rel in ('minigolf-world.html', 'standalone.html', 'web/index.html'):
         print(f'  dist/{rel:22s} {os.path.getsize(os.path.join(DIST, rel)):,} bytes')

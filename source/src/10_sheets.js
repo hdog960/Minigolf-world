@@ -49,6 +49,7 @@ const SHEETS={
    ${statHTML([['Sold today',o.data.sales],['Earned today',fmt$(o.data.rev),'up'],['Upkeep',fmt$(it.upkeep)+'/day']])}
    ${o.type==='restroom'?'<p class="hint">Restrooms are free. Guests who can find one stay happier.</p>':stepperHTML('Price',o.data.price||0,'shopPrice',null,0,40)}
    ${hasPathAccess(o.x,o.y,o.w,o.h)?'':'<p class="warnbox">This shop is not next to a path, so guests cannot reach it.</p>'}
+   ${Owner.walking()&&Owner.nearObject(o)&&['snack','drinks','icecream'].includes(o.type)?'<button class="btn green" data-act="ownerTaste">Sample the menu</button>':''}
    <button class="link danger" data-act="objRemove">Remove and get ${fmt$(Math.round(it.cost*.5))} back</button>`};}},
  item:{render(){const o=UI.sel&&UI.sel.o;if(!o||!park.objects.has(o.id))return null;const it=ITEMS[o.type];
   const what=o.type==='bench'?'Tired guests sit and rest here.':o.type==='bin'?'Guests near a trash can drop less litter.':it.appeal?`Makes the area around it nicer. Appeal +${it.appeal}${o.nat?' (wild plants count half)':''}.`:'';
@@ -59,7 +60,7 @@ const SHEETS={
    ${statHTML([['In the park',park.guests.length],['Visitors today',park.fin.today.guests],['Turned back',park.stats.turnedAway]])}`};}},
  guest:{live:true,render(){const g=UI.sel&&UI.sel.g;if(!g||!park.guests.includes(g))return null;const m=mood(g.hap);
   const needs=[['Hunger',g.hunger],['Thirst',g.thirst],['Restroom',g.bladder],['Energy',g.energy]];
-  return{title:esc(g.name),html:`<div class="person"><img alt="" src="${portraitFor(g)}"><div><b class="mood">${m[1]} ${m[2]}</b>${barHTML(g.hap,g.hap<35?'bad':g.hap<55?'warn':'good')}<small>${STATE_TEXT[g.state]||''}</small>${g.th?`<p class="thought">“${esc(THOUGHTS[g.th][1])}”</p>`:''}</div></div>
+  return{title:esc(g.name),html:`<div class="person"><img alt="" src="${portraitFor(g)}"><div><b class="mood">${m[1]} ${m[2]}</b>${barHTML(g.hap,g.hap<35?'bad':g.hap<55?'warn':'good')}<small>${STATE_TEXT[g.state]||''}</small>${g.th?`<p class="thought">“${esc(THOUGHTS[g.th][1])}”</p>`:Owner.walking()?'<p class="thought">'+(g.hunger<45?'I could use a snack nearby.':g.thirst<45?'I could use a drink nearby.':g.energy<40?'A bench would be lovely right now.':'I’m looking for my next round.')+'</p>':''}</div></div>
    <div class="needs">${needs.map(([k,v])=>`<div><span>${k}</span>${barHTML(v,v<25?'bad':v<50?'warn':'good')}</div>`).join('')}</div>
    ${statHTML([['Money left',fmt$(g.money)],['Courses played',g.played.length],['Visit length',Math.max(0,Math.round((park.minute-g.enter)/60*10)/10)+' h']])}
    <button class="btn blue wide" data-act="follow">${ICON.target}<span>Follow ${esc(g.name)}</span></button>`};}},
@@ -80,7 +81,9 @@ const SHEETS={
   let wage=0;for(const s of park.staff)wage+=STAFF[s.role].wage;
   return{title:'Staff',html:`<div class="hire">${hire}</div><h3>Your crew <small>${park.staff.length} people, ${fmt$(wage)} an hour</small></h3>${crew?`<ul class="crew">${crew}</ul>`:'<p class="hint">Nobody hired yet. Janitors keep paths clean and mechanics keep courses running.</p>'}`};}},
  profile:{live:true,render(){const st=park.stats,a=park.pet;
-  return{title:`<span class="ttl">${esc(park.player)}</span><button class="ibtn sm" data-act="renamePlayer" aria-label="Change your name">${ICON.edit}</button>`,html:`<div class="person"><button class="avbtn" data-act="changeIcon" aria-label="Change your icon"><img class="round" alt="" src="${iconURL(park.avatar)}"><span>${ICON.edit}</span></button><div><b>Level ${park.level} park builder</b>${barHTML(park.xp/xpNeed(park.level)*100,'xp')}<small>${Math.floor(park.xp)} of ${xpNeed(park.level)} XP to level ${park.level+1}</small></div></div>
+  return{title:`<span class="ttl">${esc(park.player)}</span><button class="ibtn sm" data-act="renamePlayer" aria-label="Change your name">${ICON.edit}</button>`,html:`<div class="person"><button class="avbtn" data-act="changeIcon" aria-label="Change your icon"><img class="round" alt="" src="${Owner.portrait(park.owner.appearance)}"><span>${ICON.edit}</span></button><div><b>Level ${park.level} park builder</b>${barHTML(park.xp/xpNeed(park.level)*100,'xp')}<small>${Math.floor(park.xp)} of ${xpNeed(park.level)} XP to level ${park.level+1}</small></div></div>
+   <div class="btnrow"><button class="btn green" data-act="editOwner">Customize owner</button><button class="btn ghost" data-act="focusOwner">Find owner</button></div>
+   <p class="hint">${Owner.walking()?'Tap the ground to walk. Use arrows or WASD on desktop. Hold Shift to run.':'Switch to Walk park to meet guests, visit shops and play your courses on foot.'}</p>
    ${statHTML([['Days open',park.day],['Visitors',st.totalGuests.toLocaleString('en-US')],['Best day',fmt$(st.bestDayIncome)],['Courses',park.courses.size],['Holes designed',st.holesDesigned],['Holes in one',st.hio||0]])}
    <button class="ccard" data-act="findPet"><img class="cl round" alt="" src="${petURL(a)}"><span class="cm"><b>${esc(a.name)}, level ${a.lv||1}</b><small>${a.hearts} of 5 hearts. Tap to find ${esc(a.name)}.</small></span></button>
    <button class="ccard" data-act="findGuide"><img class="cl round" alt="" src="${lionURL()}"><span class="cm"><b>${GUIDE.name}</b><small>Your guide. Tap to find him on the plaza.</small></span></button>`};}},
@@ -111,13 +114,14 @@ const SHEETS={
    h+=mk?`<p class="okbox">${esc(mk.n)} is running. ${mk.days} day${mk.days>1?'s':''} left.</p>`:'<p class="hint">Advertising brings more guests for a few days. You can run one campaign at a time.</p>';
    h+=`<div class="list">${CAMPAIGNS.map(c=>`<div class="hcard"><span class="ri big">${ICON.megaphone}</span><span class="hm"><b>${c.n}</b><small>${Math.round((c.mult-1)*100)}% more guests for ${c.days} days</small></span><button class="btn green sm" data-act="campaign" data-id="${c.id}" ${mk||park.money<c.cost?'aria-disabled="true"':''}>${fmt$(c.cost)}</button></div>`).join('')}</div>`;}
   if(tab==='map'){const nextZ=UNLOCK_ORDER.find(z=>!park.unlocked.has(z));
-   h+=`<div class="mmwrap"><canvas id="minimap" width="640" height="340" aria-label="Island map. Tap a spot to go there."></canvas><small>Tap the map to jump there</small></div><div class="worlds">${['classic',...UNLOCK_ORDER].map(z=>{const ok=park.unlocked.has(z),th=THEMES[z];const status=ok?'Open':z===nextZ?fmt$(th.unlock):'Locked';
+   h+=`<button class="btn green" data-act="focusOwner">Find owner on the island</button><div class="mmwrap"><canvas id="minimap" width="640" height="340" aria-label="Island map. Tap a spot to go there."></canvas><small>Tap the map to jump there</small></div><div class="worlds">${['classic',...UNLOCK_ORDER].map(z=>{const ok=park.unlocked.has(z),th=THEMES[z];const status=ok?'Open':z===nextZ?fmt$(th.unlock):'Locked';
     return`<button class="world ${ok?'':'locked'}" data-act="flyZone" data-zone="${z}" style="${z!=='classic'?`--bg:url('${imgUrl('bg_'+z)}')`:''}"><img alt="${esc(th.name)}" src="${imgUrl('logo_'+z)}"><span class="chip ${ok?'open':'closed'}">${ok?'':ICON.lock}${status}</span></button>`;}).join('')}</div>`;}
   if(tab==='settings'){const S=park.settings;const tg=(act,on,label)=>`<button class="toggle" role="switch" aria-checked="${on}" data-act="${act}"><span>${label}</span><i></i></button>`;
-   h+=`${tg('toggleSound',S.sound,'Sound effects')}${tg('toggleMusic',S.music,'Music')}${tg('toggleGuideP',S.guide,'Aim guide when putting')}
+   h+=`${tg('toggleSound',S.sound,'Sound effects')}${tg('toggleMusic',S.music,'Music')}${tg('toggleGuideP',S.guide,'Aim guide when putting')}${tg('toggleMotion',S.motion!==false,'Visual motion and celebrations')}${tg('ownerMarker',S.ownerMarker!==false,'Show owner marker')}${tg('petFollow',park.owner.petFollow,'Pet follows in owner mode')}
    <button class="rowbtn" data-act="renamePark"><span class="ri">${ICON.edit}</span><span><b>Park name</b><small>${esc(park.name)}</small></span></button>
    <button class="rowbtn" data-act="renamePlayer"><span class="ri">${ICON.staff}</span><span><b>Your name</b><small>${esc(park.player)}</small></span></button>
    <button class="rowbtn" data-act="saveNow"><span class="ri">${ICON.save}</span><span><b>Save now</b><small>${Save.status()}</small></span></button>
+   <button class="rowbtn" data-act="saveTools"><span class="ri">${ICON.save}</span><span><b>Save and recovery</b><small>Download or restore a park</small></span></button>
    <button class="rowbtn" data-act="changeIcon"><span class="ri"><img class="mini" alt="" src="${iconURL(park.avatar)}"></span><span><b>Your icon</b><small>Pick a new face for your profile</small></span></button>
    <button class="rowbtn" data-act="changePet"><span class="ri"><img class="mini" alt="" src="${petURL(park.pet)}"></span><span><b>Your pet</b><small>${esc(park.pet.name)}, ${esc(petBreed(park.pet).name)}</small></span></button>
    <button class="rowbtn" data-act="resetTips"><span class="ri"><img class="mini" alt="" src="${lionURL()}"></span><span><b>Show ${GUIDE.name}'s tips again</b><small>Replay the starter guide</small></span></button>
@@ -132,5 +136,6 @@ const MiniMap={cv:null,
   for(const o of park.objects.values()){if(o.type!=='course'&&ITEMS[o.type].cat!=='shops')continue;const[px,py]=this.pos(o.x+o.w/2,o.y+o.h/2);c.fillStyle=o.type==='course'?'#ffffff':'#ffcf3a';c.beginPath();c.arc(px,py,o.type==='course'?5:3.5,0,TAU);c.fill();}
   c.fillStyle='#ff6fae';for(const g of park.guests){const[px,py]=this.pos(g.x,g.y);c.fillRect(px-1,py-1,2.2,2.2);}
   for(const z of UNLOCK_ORDER){if(park.unlocked.has(z))continue;const cc=zoneCenter(z);const[px,py]=this.pos(cc.x,cc.y);Render.lock(c,px,py+6,14,'#cfe6ff');}
-  const[a,b]=[Cam.tileAt(0,0),Cam.tileAt(Cam.W,Cam.H)];const p1=this.pos(...Cam.tileAt(0,0)),p2=this.pos(...Cam.tileAt(Cam.W,0)),p3=this.pos(...Cam.tileAt(Cam.W,Cam.H)),p4=this.pos(...Cam.tileAt(0,Cam.H));
+  const [ownerX,ownerY]=this.pos(park.owner.x,park.owner.y);ell(c,ownerX,ownerY,6,6,'#07846e','#e3fff4',2);
+  const p1=this.pos(...Cam.tileAt(0,0)),p2=this.pos(...Cam.tileAt(Cam.W,0)),p3=this.pos(...Cam.tileAt(Cam.W,Cam.H)),p4=this.pos(...Cam.tileAt(0,Cam.H));
   c.strokeStyle='#ffffff';c.lineWidth=3;c.setLineDash([8,6]);tracePts(c,[p1,p2,p3,p4]);c.stroke();c.setLineDash([]);}};

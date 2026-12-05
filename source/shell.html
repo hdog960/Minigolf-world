@@ -56,6 +56,16 @@ h2,h3,h4,b,.num{font-family:var(--font-display);font-weight:400;letter-spacing:.
 #hud{position:absolute;left:0;right:0;top:0;z-index:12;padding:calc(var(--sat) + 8px) calc(var(--sar) + 10px) 0 calc(var(--sal) + 10px);display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .hud-row{display:flex;align-items:center;gap:6px;pointer-events:none}
 .hud-row>*{pointer-events:auto}
+.owner-mode{flex:none;min-height:38px;padding:0 9px;border-radius:13px;background:#124455;color:#fff;font-size:12px;font-weight:900;border:1px solid rgba(176,242,231,.4)}
+.owner-mode.on{background:#0b765f}.owner-tools{position:absolute;right:calc(var(--sar) + 10px);bottom:calc(var(--sab) + 77px);z-index:16;display:flex;gap:6px}
+.owner-tools .btn{min-height:44px;background:#143b49;color:#fff}.sheet-on .owner-tools{display:none}
+.owner-creator{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:10px;margin-top:12px}
+.owner-creator>img{width:90px;height:106px;object-fit:contain;border-radius:18px;background:#0e3c50;border:1px solid rgba(117,209,203,.38)}
+.owner-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+.owner-fields label{margin:3px 0}.owner-fields select{display:block;width:100%;min-height:39px;color:#fff;background:#113246;border:1px solid #49807e;border-radius:9px;font:inherit;padding:4px}
+.g-owner{width:34px;height:40px;object-fit:contain;border-radius:11px;background:#164151;flex:none}
+@media(max-width:360px){.owner-mode{font-size:11px;padding:0 6px}.owner-creator{grid-template-columns:68px minmax(0,1fr)}.owner-creator>img{width:68px}}
+@media(orientation:landscape) and (max-height:540px){.owner-tools{bottom:calc(var(--sab) + 8px);right:calc(var(--sar) + 78px)}}
 .pill{display:flex;align-items:center;gap:6px;height:42px;padding:0 11px;border-radius:14px;background:var(--panel-bg);box-shadow:var(--panel-line);white-space:nowrap;min-width:0}
 .pill b{font-size:18px;line-height:1}
 .money{flex:1 1 auto;min-width:0}
@@ -377,6 +387,91 @@ table.score{width:100%;border-collapse:collapse;font-variant-numeric:tabular-num
 @media (prefers-reduced-motion:reduce){
  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* Toybox materials. Cream information surfaces, jade controls and warm brass accents. */
+:root{
+ --ink:#0b2932;--navy:#14434b;--navy-2:#1e5760;--navy-3:#26717a;
+ --edge:#87c8b7;--edge-soft:rgba(166,232,211,.36);--muted:#c7e5dc;--gold:#ffda7b;
+ --green:#0f765d;--green-hi:#19866c;--green-lo:#0b4e42;
+ --blue:#285976;--blue-hi:#346d89;--blue-lo:#163f54;
+ --orange:#aa532c;--orange-hi:#b7653d;--orange-lo:#71331c;
+ --purple:#634889;--purple-hi:#785aa0;--purple-lo:#44325f;
+ --red:#a23c3c;--red-hi:#b94e4d;--red-lo:#712526;
+ --good:#9feeb5;--warn:#fada87;--bad:#ffb7a3;
+ --panel-bg:linear-gradient(145deg,#164a52,#103840);
+ --panel-line:inset 0 0 0 1px var(--edge-soft),0 6px 14px rgba(11,41,50,.25);
+ --cream:#fffcf0;--paper:#f2efe0;--jade:#126453;--pine:#163b3a;
+}
+.btn{border-radius:13px;font:900 15px var(--font-body);text-shadow:none;box-shadow:inset 0 -2px 0 var(--lo),0 2px 3px rgba(9,33,36,.19)}
+.btn.big{font:900 19px var(--font-body);border-radius:16px}.btn.ghost{--b:#24545e;--hi:#2a616a;--lo:#193e46}
+.t-shade{background:linear-gradient(180deg,#173d456b 0%,transparent 37%,transparent 54%,#10384055 78%,#103840 100%)}
+.t-logo{width:min(345px,76vw);filter:drop-shadow(0 18px 18px #173b3d74)}
+.t-main{width:min(420px,calc(100% - 28px));padding:18px 19px;margin-bottom:calc(var(--sab) + 16px);
+ background:#fffcf4;border:1px solid #ffffff;border-radius:24px;color:var(--pine);box-shadow:0 16px 42px #102c3d55}
+.t-sub{font-size:14px;color:#345c58;text-shadow:none;max-width:30ch}
+.t-worlds{border-top:1px solid #c9ded4;padding-top:11px;gap:4px;margin-top:1px}
+.t-worlds img{filter:none}.t-btns .btn.ghost{background:#e3eee5;color:#1a5449;--lo:#d0ddd3}
+.pill,.mapbtn,.speed{border-radius:12px}.pill b,.clock b{font-family:var(--font-body);font-weight:900}
+.pill .ico,#hudWx svg{color:var(--gold)}.avatar{box-shadow:0 0 0 2px #a1d5c3,0 3px 9px #173b3d55}
+.speed button{color:#c2ded6}.speed button.on{background:#267565;box-shadow:none}
+.quest{background:var(--cream);color:#163b3a;--muted:#46635c;box-shadow:0 4px 13px #163b3a55}
+.quest .qk,.quest .qk.gold{color:#70511f}.quest .qbar{background:#dae5d7}
+.quest .qbar i{background:#2f8c70}
+#toolbar{background:#113f47;box-shadow:0 -1px 0 #416a64,0 -5px 15px #153b3c52}
+.tb{font:900 11px var(--font-body);color:#e2f1e9}
+.tb svg{width:22px;height:22px}.tb.on{background:#256759;box-shadow:inset 0 0 0 1px #aaddc8}
+.sheet,.modal .mcard,.gb-card,.gintro{
+ --muted:#42645e;--good:#116348;--bad:#8e3630;--warn:#79521b;--gold:#805413;
+ --panel-bg:#fffcf0;--panel-line:0 0 0 1px #dce8db,0 14px 32px #132d3855;--edge:#377e70;
+ --edge-soft:#b6d0c6;color:#173e3d;background:var(--panel-bg);box-shadow:var(--panel-line);color-scheme:light
+}
+.sheet .btn.ghost,.mcard .btn.ghost,.gb-card .btn.ghost{background:#e2eee4;color:#1e554c;--lo:#c6dacc}
+.sheet .ibtn,.mcard .ibtn{background:#e1ede2;color:#24534c;box-shadow:none}
+.sheet-grab::after{background:#a8c0b5}.sheet-head h2{font-size:23px;font-family:var(--font-display)}
+.sheet .rowbtn,.sheet .ccard,.sheet .hcard,.sheet .crew li,.sheet .hole,.sheet .tips li,.sheet .stat,.sheet .ledger,.sheet .feed li,.sheet .toggle,.sheet .qlist li,.sheet .reviews li{
+ background:#eef3e7;box-shadow:inset 0 0 0 1px #dee8d9
+}
+.sheet .card,.sheet .pick,.sheet .person,.sheet .hero,.mcard .score tr:nth-child(even){background:#edf2e8}
+.sheet .round-summary{background:#dbebe0;color:#173e3d}
+.sheet .tabs button,.mcard .seg button{background:#e5eee3;color:#285b50;min-height:44px}
+.sheet .tabs button.on,.mcard .seg button.on{background:#23765e;color:#fff;box-shadow:none}
+.sheet .chip{background:#dae9dc;color:#29574b}.sheet .chip.closed,.sheet .chip.repair{background:#f4e1cc;color:#793e20}
+.sheet .link.danger,.mcard .link.danger{color:#8a3532}.sheet .bar{background:#cfe0d8}
+.sheet .qlist .now{border-color:#9dc9ae}.sheet .qlist .qi{background:#dfebde;color:#365f54}
+.sheet .world{color:#173e3d}.sheet .world.locked{color:#173e3d}
+.sheet :is(.wsum,.stepper,.btnrow) small,.mcard .wsum small{color:#41665c}
+.mcard input,.owner-fields select{background:#eaf2e9;color:#193f37;box-shadow:none;border:1px solid #a9c7b6}
+.owner-fields select{min-height:44px}.owner-creator>img{background:#daeee2;border-color:#bdd7c7;object-fit:cover}
+.mcard .pick{background:#e9f1e7;color:#173e3d}
+.mcard .pick.on{box-shadow:inset 0 0 0 2px #2f846b;background:#d9ede0;color:#173e3d}
+.mcard .wsum,.mcard .wsay{background:#e7efe3}.wsay p{color:#264f46}
+.save-tools .mcard>.btn{margin:6px 0}.t-main .link{color:#2e6154;min-height:27px;padding:2px}.mcard .mbtns{flex-wrap:wrap}.mcard .mbtns .btn{flex:1 1 auto}.mcard .score th,.mcard .score td{border-color:#d2e2d6}
+.mcard .round-score{width:100%;border-collapse:collapse}
+.mcard .round-score th,.mcard .round-score td{padding:7px 5px}
+:is(.mcard,.sheet,.gb-card,.t-main) :is(button,input,select):focus-visible{outline:3px solid #215f58;outline-offset:2px}
+.gtop{background:linear-gradient(180deg,#113e47f2,#113e47ae 76%,transparent)}
+.gt-score{background:#fffcf0;color:#193f38;--muted:#446457;box-shadow:0 3px 9px #163b3a37}
+.gbot{background:linear-gradient(0deg,#103841eb,#10384170 70%,transparent)}
+.g-hint{color:#e1f4ed;font-size:12px}.gb-row .btn{min-height:40px}
+.gb-card h2{font-size:32px;color:#285749;-webkit-text-stroke:0;text-shadow:none}
+.gb-card.gold{box-shadow:0 0 0 2px #d6ad5e,0 18px 38px #182e364d}
+.gintro{max-width:calc(100vw - 36px);white-space:normal;text-align:center}.gintro b{font-size:22px}
+.gpal{background:#174d54;box-shadow:0 -1px 0 #87c8b7}
+@media(max-width:430px){
+ #hud{gap:5px}.hud-row{gap:5px}.owner-mode{padding:0 7px;min-height:42px}.clock{padding:0 8px;gap:5px}
+ .clock b{font-size:13px}.clock span{font-size:12px}.speed button{width:27px;height:35px}.speed button svg{width:16px;height:16px}
+ .mapbtn{width:37px;height:41px}
+}
+@media(max-width:350px){.g-owner{display:none}.speed button{width:23px}.clock{padding-inline:6px}.owner-mode{font-size:10.5px}}
+@media(orientation:landscape) and (max-height:540px){
+ .t-main{width:min(340px,44vw);margin:0 10px;padding:14px}.t-logo{width:min(330px,38vw)}
+ .t-shade{background:linear-gradient(90deg,#173d4555,transparent 45%,#113f4777 82%,#113f47)}
+ .gtop{background:linear-gradient(90deg,#123b45ab,transparent)}
+ .gbot{background:none}.gtop .gt-mid{flex-basis:100%}.owner-tools{right:calc(var(--sar) + 14px);bottom:calc(var(--sab) + 69px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+.reduced-motion *,.reduced-motion *::before,.reduced-motion *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 </style>
 <div id="app">
  <canvas id="cv" aria-label="Your mini golf park"></canvas>
@@ -391,11 +486,13 @@ table.score{width:100%;border-collapse:collapse;font-variant-numeric:tabular-num
    <div class="pill clock"><b id="hudDay">Day 1</b><span id="hudTime">9:00 AM</span><span id="hudWx" role="img"></span></div>
    <button class="mapbtn" data-act="openPark" data-tab="map" aria-label="Island map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button>
    <div class="speed" id="hudSpeed" role="group" aria-label="Game speed"></div>
+   <button id="ownerMode" class="owner-mode" data-act="toggleOwner" aria-pressed="false">Walk park</button>
   </div>
  </header>
  <button id="quest" class="quest" data-act="openQuests" hidden></button>
  <div id="strip" hidden></div>
  <nav id="toolbar" aria-label="Tools" hidden></nav>
+ <div id="ownerTools" class="owner-tools" hidden><button class="btn ghost xs" data-act="ownerOverview">Overview</button><button class="btn ghost xs" data-act="focusOwner">Find me</button></div>
  <section id="sheet" class="sheet" hidden aria-labelledby="sheetTitle">
   <div class="sheet-head"><div class="sheet-grab" aria-hidden="true"></div><h2 id="sheetTitle"></h2><button class="ibtn" data-act="closeSheet" aria-label="Close panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sheet-body" id="sheetBody"></div>
@@ -415,6 +512,7 @@ table.score{width:100%;border-collapse:collapse;font-variant-numeric:tabular-num
     <button class="btn blue big" data-act="newPark">New park</button>
     <button class="btn purple big" data-act="titlePractice">Practice green</button>
    </div>
+   <button class="link" data-act="saveTools">Save and recovery</button>
    <div class="t-worlds" id="tWorlds" aria-label="Seven worlds to unlock"></div>
   </div>
  </div>

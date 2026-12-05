@@ -39,6 +39,7 @@ const Input={ptrs:new Map(),dragging:false,tool:null,ghost:null,pinch:null,moved
     if(setPath(x,y,true)){spend(ITEMS.path.cost,'build');this.painted++;Snd.play('path');}}}
   this.warned=false;},
  tap(sx,sy){
+  if(Owner.walking()){Owner.tap(sx,sy);return;}
   for(const h of Render.hot)if(sx>=h.x0&&sx<=h.x1&&sy>=h.y0&&sy<=h.y1){Snd.play('click');UI.zoneTap(h.zone);return;}
   const tool=this.tool;
   if(tool&&tool.kind==='place'){const it=ITEMS[tool.type];const[tx,ty]=this.tileAt(sx,sy);let gx=tx-Math.floor((it.w-1)/2),gy=ty-Math.floor((it.h-1)/2);
@@ -54,7 +55,7 @@ const Input={ptrs:new Map(),dragging:false,tool:null,ghost:null,pinch:null,moved
  setGhost(x,y){const t=this.tool;const it=ITEMS[t.type];const r=canPlace(t.type,x,y);let why=r.why||'';
   if(r.ok&&t.type!=='course'&&it.cat==='decor'&&!hasPathAccess(x,y,it.w,it.h))why='';
   this.ghost={x,y,ok:r.ok,why,v:rint(0,3)};UI.toolStrip();},
- setTool(t){this.tool=t;this.ghost=null;UI.sel=null;
+ setTool(t){if(t&&Owner.walking())Owner.toggle();this.tool=t;this.ghost=null;UI.sel=null;
   if(t&&t.kind==='place'){const it=ITEMS[t.type];const sp=Tutor.spot;const[cu,cv]=Cam.tileAt(Cam.W/2,Cam.H*.48);
    if(sp&&t.type==='course'&&canPlace('course',sp.x,sp.y).ok)this.setGhost(sp.x,sp.y);
    else if(t.type==='course'){let best=null,bd=1e9;for(const z of park.unlocked)for(const l of zoneLots(z)){if(!lotFree(l))continue;const d=Math.hypot(l.cx+2-cu,l.cy+2-cv);if(d<bd){bd=d;best=l;}}
