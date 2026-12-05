@@ -68,6 +68,14 @@ than the last one.
 - **Open for guests** lets you close a course while you redesign it.
 - Courses cost upkeep of about $30 per hole per day.
 
+### Course Architect
+
+Open **Courses → Course Architect** to combine built holes into a 3-, 6-, 9- or 18-hole route. Search the hole library by name or world and arrange the route in playing order. A hole can serve several routes at once.
+
+Choose **Test full route** to play it without changing your park’s scores or earnings. To admit paying guests, pick an existing entrance and publish the route. Guests share capacity across all the courses that use a hole. **Records & guests** shows scorecards by revision, completion rates, ratings and revenue.
+
+A route that visits every unlocked world can earn a World Tour trophy. Published routes can also host tournaments against simulated competitors and qualify as the park’s featured attraction. [Course Architect guide](COURSE_ARCHITECT.md)
+
 ### The hole editor
 
 Tap the pencil on any hole. The hole is a 12 x 12 grid. You can paint:

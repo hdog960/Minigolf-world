@@ -1,10 +1,12 @@
 # Minigolf World
 
-**[Play the Park Owner build](https://hdog960.github.io/Minigolf-world/)** · [Playtest checklist and screenshots](docs/PLAYTEST.md)
+**[Play Minigolf World](https://hdog960.github.io/Minigolf-world/)** · [Course Architect guide](docs/COURSE_ARCHITECT.md) · [Park owner playtest](docs/PLAYTEST.md)
 
 Build in **Manage**, then choose **Walk park** to explore as your custom owner. Start with **Play course**
 to putt every hole in order. The **Courses** panel can resume a paused round. The current release uses the
 existing v2 park save and adds owner appearance, course records and the active round.
+
+Open **Courses → Course Architect** to build a 3-, 6-, 9- or 18-hole route from your park’s hole library. You can mix worlds, test the entire route, and then publish it for guests at an existing course entrance.
 
 
 A mini golf park tycoon made for iPhone that also runs in any web browser. You build courses across
@@ -83,6 +85,7 @@ To run the tests, the screenshot tour or the exporter, first install
 python3 tests/smoke_test.py        # the opening as a player would play it, 12 checks
 python3 tests/soak_test.py 45      # a bot runs the park for 45 days and opens every world
 python3 tests/course_round_test.py
+python3 tests/architect_test.py
 python3 tests/owner_test.py
 python3 tests/release_test.py
 python3 tests/browser_layout_test.py

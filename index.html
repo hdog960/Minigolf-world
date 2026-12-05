@@ -464,6 +464,79 @@ table.score{width:100%;border-collapse:collapse;font-variant-numeric:tabular-num
 .gb-card.gold{box-shadow:0 0 0 2px #d6ad5e,0 18px 38px #182e364d}
 .gintro{max-width:calc(100vw - 36px);white-space:normal;text-align:center}.gintro b{font-size:22px}
 .gpal{background:#174d54;box-shadow:0 -1px 0 #87c8b7}
+/* Course Architect */
+.sheet[data-kind="architect"]{max-height:min(86%,850px)}
+.arch-entry,.arch-course-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 13px;border:1px solid #c4d8c5;border-radius:14px;background:#e9f1e4;color:#1e4639}
+.arch-entry{margin-bottom:10px;background:#dcebd9}
+.arch-entry span:nth-child(2),.arch-course-card span:nth-child(2){min-width:0;flex:1}
+.arch-entry b,.arch-course-card b,.arch-slot b,.arch-hole-text b{display:block;overflow-wrap:anywhere}
+.arch-entry small,.arch-course-card small,.arch-slot small,.arch-hole-text small,.arch-awards small{display:block;color:#42685a}
+.arch-entry-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#2d6854;color:#fff8df}
+.arch-entry-icon svg{width:21px;height:21px}
+.arch-nav,.arch-actions,.arch-worlds,.arch-heading,.arch-pages{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.arch-nav{margin:0 0 12px;padding:3px 0}
+.arch-heading{justify-content:space-between;margin:8px 0}
+.arch-heading h3,.arch-cover h3{margin:0;line-height:1.2}
+.arch-cover{display:flex;gap:14px;align-items:center;padding:14px;margin:3px 0 15px;border-radius:16px;background:linear-gradient(120deg,#cfe5d0,#eaf1db);color:#214a3c}
+.arch-cover img{width:62px;height:62px;object-fit:cover;border-radius:16px;background:#4b8c6d}
+.arch-cover p,.arch-overview p{margin:5px 0;font-size:13px;color:#355e51}
+.arch-courses,.arch-slots{display:grid;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.arch-course-card .arch-emblem{width:43px;height:39px;object-fit:contain;flex:none}
+.arch-course-card .arch-status{font-weight:900;color:#31564b;font-size:12px;text-align:right}
+.arch-overview{border:1px solid #ccddc7;border-radius:15px;padding:10px 11px;margin:0 0 11px;background:#edf3e8}
+.arch-overview small,.arch-count{color:#3d6458}
+.arch-overview .stats,.arch-history .stats{margin:7px 0}
+.arch-actions{margin:8px 0 12px}
+.arch-controls,.arch-filters{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 10px}
+.arch-controls label,.arch-filters label{display:grid;gap:3px;min-width:0;flex:1 1 107px;font-size:12px;font-weight:900;color:#274f43}
+.arch-filters .arch-search{flex-basis:100%}
+.arch-controls select,.arch-filters :is(input,select){min-width:0;width:100%;padding:7px 8px;border:1px solid #9eb9ac;border-radius:8px;background:#fffff3;color:#234c40;min-height:42px;font:700 14px var(--font-body)}
+.arch-worlds{margin:4px 0 10px}
+.arch-world{display:inline-flex;gap:3px;align-items:center;padding:3px 7px;border:1px solid var(--world);border-radius:10px;background:#fcfff3;font-size:12px;font-weight:800;color:#284f43}
+.arch-world img{width:24px;height:20px;object-fit:contain}
+.arch-medal{display:inline-block;font-weight:900;color:#674712;background:#f4e7b7;border:1px solid #d6b56b;border-radius:8px;padding:5px 8px;font-size:12px}
+.arch-slot{display:grid;grid-template-columns:26px 49px 1fr;gap:7px;align-items:center;padding:6px 8px;border:1px solid #d0dfcc;border-inline-start:4px solid var(--world);border-radius:12px;background:#f8fbf0}
+.arch-slot.unavailable{background:#f7eddb}
+.arch-slot>img{width:49px;height:49px;border-radius:7px}
+.arch-slot:not(:has(>img))>div:nth-child(2){grid-column:2/-1}
+.arch-order{font-weight:900;text-align:center}
+.arch-slot-tools{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap}
+.arch-slot-tools .btn{flex:1 0 auto}
+.arch-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.arch-hole-card{min-width:0;border-radius:13px;overflow:hidden;background:#f6f8ec;border:1px solid #ccdecb}
+.arch-preview{position:relative;background:linear-gradient(130deg,#e1ecd7,#d2e5d6);border-top:4px solid var(--world);height:80px;display:grid;place-items:center}
+.arch-preview .arch-green{width:73px;height:73px;object-fit:contain;border-radius:6px}
+.arch-preview .arch-emblem{position:absolute;right:5px;bottom:4px;width:37px;height:30px;object-fit:contain;filter:drop-shadow(0 1px 1px #20352c88)}
+.arch-hole-text{padding:6px 7px 4px}
+.arch-hole-text b,.arch-slot b{font-size:14px;line-height:1.2}
+.arch-hole-text small,.arch-slot small{font-size:12px}
+.arch-hole-actions{display:flex;gap:4px;flex-wrap:wrap;padding:0 5px 5px}
+.arch-hole-actions .btn{flex:1}
+.arch-pages{justify-content:space-between;margin-top:8px}
+.arch-empty{padding:11px;border:1px dashed #90ac9a;border-radius:10px;color:#3a6255;margin:7px 0}
+.arch-count{font-size:12px;margin:0 0 6px}
+.arch-history,.arch-standings{margin:8px 0;padding:8px 9px;border:1px solid #c8dac7;border-radius:10px;background:#f3f7eb}
+.arch-history summary{cursor:pointer;font-weight:900;color:#244d3f;padding:4px 0}
+.arch-standings ol,.arch-awards{list-style:none;margin:5px 0;padding:0}
+.arch-standings li,.arch-awards li{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;border-bottom:1px solid #dce5d8}
+.arch-standings li.owner{background:#dbebd6;border-radius:6px}
+.arch-awards li{justify-content:flex-start;gap:10px;padding:8px}
+.arch-awards li>span{color:#835516;font-size:24px}
+.arch-inspect-head{display:flex;align-items:center;gap:10px}
+.arch-inspect-head>img{width:96px;height:96px;border-radius:10px}
+.arch-world-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.arch-world-choice{display:grid;place-items:center;padding:8px 4px;background:#e8f0e3;color:#254b40;border-radius:10px;font-weight:900}
+.arch-world-choice img{width:65px;height:43px;object-fit:contain}
+.editor-draft{display:block;margin:4px auto;color:#f4f2dc}
+.gintro.world-arrival{gap:3px;min-width:178px;animation-duration:1.55s}
+.world-arrival>img{width:90px;height:58px;object-fit:contain}
+.world-arrival button{pointer-events:auto;min-height:30px}
+@media (orientation:landscape){
+ .sheet[data-kind="architect"]{width:min(620px,64vw);max-height:none}
+ .arch-slot{grid-template-columns:25px 49px 1fr auto}
+ .arch-slot-tools{grid-column:auto}
+ .arch-filters .arch-search{flex:2 1 160px}
+}
 @media(max-width:430px){
  #hud{gap:5px}.hud-row{gap:5px}.owner-mode{padding:0 7px;min-height:42px}.clock{padding:0 8px;gap:5px}
  .clock b{font-size:13px}.clock span{font-size:12px}.speed button{width:27px;height:35px}.speed button svg{width:16px;height:16px}
@@ -778,6 +851,13 @@ const Snd={ctx:null,master:null,sfx:null,mus:null,on:true,musicOn:true,unlocked:
  setOn(v){this.on=v;if(this.master)this.master.gain.value=v?.9:0;if(v)this.unlock();},
  setMusic(v){this.musicOn=v;if(this.mus&&this.ctx)this.mus.gain.setTargetAtTime(v?.3:0,this.ctx.currentTime,.3);},
  ok(){return this.on&&this.ctx&&this.ctx.state==='running';},
+ worldArrival(theme){
+  if(!this.ok())return;
+  const notes={classic:[392,523,659],pirate:[330,440,587],volcano:[196,233,294],space:[392,587,784],
+   west:[294,392,494],arctic:[523,659,880],fantasy:[440,659,988],dino:[262,392,523]}[theme];
+  const sound=theme==='pirate'||theme==='volcano'?'triangle':'sine';
+  notes?.forEach((f,i)=>this.tone(f,.22,sound,.077,i*.069));
+ },
  tone(f,dur,type='sine',vol=.2,when=0,f2=null,dest=null,attack=.005){
   const c=this.ctx,t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
@@ -2136,7 +2216,8 @@ const Golf={on:false,mode:'practice',W:null,ball:null,hole:null,course:null,idx:
   this.course=o.course||null;this.idx=o.idx||0;this.mode=o.mode||'practice';this.round=o.round||null;
   const h=o.hole||(this.course?this.course.holes[this.idx]:genHole('classic',Date.now(),2));this.loadHole(h);if(o.checkpoint)this.restoreShot(o.checkpoint);
   UI.closeSheet();App.setMode('golf');this.on=true;$('#golf').hidden=false;this.resize();
-  if(this.mode==='edit')Editor.start(h,this.course,this.idx);else{Editor.stop();this.hud();this.resize();this.intro();}
+  this.returnSheet=o.returnSheet||null;
+  if(this.mode==='edit')Editor.start(h,this.course,this.idx,o.library);else{Editor.stop();this.hud();this.resize();this.intro();}
   Snd.play('pop');
  },
  loadHole(h){this.hole=h;this.W=makeWorld(h);this.amb=[];this.rings=[];this.works=[];this.ball={x:h.tee[0]+.5,y:h.tee[1]+.5,vx:0,vy:0,sink:0,lip:false,pcd:0};this.shotFrom=[this.ball.x,this.ball.y];this.strokes=0;this.penalties=0;this.still=0;this.hazT=0;this.swingUntil=0;this.state='aim';this.sunk=false;this.parts=[];this.floats=[];this.trail=[];this.stat=null;this.aim=null;this.hideBanner();if(this.on){this.resize();this.intro();}},
@@ -2145,9 +2226,18 @@ const Golf={on:false,mode:'practice',W:null,ball:null,hole:null,course:null,idx:
   this.penalties=s.penalties;this.W.t=s.worldTime;this.still=s.still;this.hazT=s.hazT;
  },
  intro(){if(Editor.on)return;const el=$('#gIntro');if(!el)return;const h=this.hole,c=this.mode==='round';
+  el.classList.remove('world-arrival');
   el.innerHTML=`<small>${c?`Hole ${this.idx+1} of ${this.course.holes.length}`:this.mode==='practice'?'Practice green':'Test play'}</small><b>${esc(h.name||'Custom hole')}</b><span>Par ${h.par}</span>`;
   el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(this._it);this._it=setTimeout(()=>{el.hidden=true;},2300);},
- close(){this.on=false;$('#golf').hidden=true;Editor.stop();this.hideBanner();App.setMode(App.hasPark()?'park':'title');if(App.hasPark()){UI.refresh(true);Save.auto();}Snd.play('close');},
+ worldArrival(){
+  const h=this.hole,el=$('#gIntro'),theme=THEMES[h.theme];
+  if(!motionEnabled()){el.hidden=true;return;}
+  el.classList.add('world-arrival');
+  el.innerHTML=`<img alt="" src="${imgUrl('logo_'+h.theme)}"><small>${esc(theme.name)} · Hole ${this.idx+1}</small><b>${esc(h.name)}</b><button class="btn ghost xs" data-act="skipWorld">Skip</button>`;
+  clearTimeout(this._it);this._it=setTimeout(()=>{el.hidden=true;},1550);
+  Snd.worldArrival(h.theme);
+ },
+ close(){const back=this.returnSheet;this.returnSheet=null;this.on=false;$('#golf').hidden=true;Editor.stop();this.hideBanner();App.setMode(App.hasPark()?'park':'title');if(App.hasPark()){UI.refresh(true);Save.auto();if(back)UI.openSheet('architect',back);}Snd.play('close');},
  resize(){
   if(!this.on)return;
   const width=innerWidth,height=innerHeight;
@@ -2421,13 +2511,14 @@ const Golf={on:false,mode:'practice',W:null,ball:null,hole:null,course:null,idx:
 /* ============================== GOLF: EDITOR ============================== */
 const EDIT_TOOLS=[{id:'g',n:'Green'},{id:'.',n:'Erase'},{id:'s',n:'Sand'},{id:'h',n:'Hazard'},{id:'#',n:'Wall'},{id:'slope',n:'Slope'},{id:'i',n:'Ice',f:'ice'},{id:'tee',n:'Tee'},{id:'cup',n:'Cup'},{id:'bump',n:'Bumper'},{id:'post',n:'Post'},{id:'mill',n:'Windmill'},{id:'move',n:'Mover',f:'move'},{id:'boost',n:'Booster',f:'boost'},{id:'well',n:'Gravity well',f:'well'},{id:'port',n:'Portal',f:'port'}];
 const Editor={on:false,h:null,course:null,idx:0,tool:'g',dir:1,undo:[],painting:false,lastCell:-1,dirty:false,
- start(h,course,idx){this.on=true;this.h=cloneHole(h);this.course=course;this.idx=idx;this.undo=[];this.dirty=false;Golf.loadHole(this.h);this.palette();this.top();Golf.resize();},
+ start(h,course,idx,library){this.on=true;this.h=cloneHole(h);this.course=course;this.idx=idx;this.source=library||course?.holes[idx];this.undo=[];this.dirty=false;Golf.loadHole(this.h);this.palette();this.top();Golf.resize();},
  stop(){if(!this.on)return;this.on=false;$('#gPal').hidden=true;},
  avail(t){return!t.f||park.unlocked.has(FEATURE_UNLOCK[t.f]);},
  palette(){const pal=$('#gPal');const th=THEMES[this.h.theme];pal.hidden=false;const oldPT=$('.pal-tools',pal),sl=oldPT?oldPT.scrollLeft:0;
   pal.innerHTML=`<div class="pal-tools">${EDIT_TOOLS.map(t=>{const ok=this.avail(t);const name=t.id==='h'?HAZ_NAMES[th.golf.haz]:t.id==='slope'?'Slope '+DIR_ARROW[this.dir]:t.id==='boost'?'Booster '+DIR_ARROW[this.dir]:t.n;
    return`<button class="tool ${this.tool===t.id?'sel':''} ${ok?'':'locked'}" data-act="edTool" data-id="${t.id}" ${ok?'':'aria-disabled="true"'}><canvas width="56" height="56" data-sw="${t.id}"></canvas><span>${esc(name)}</span>${ok?'':`<i>${esc(THEMES[FEATURE_UNLOCK[t.f]].name)}</i>`}</button>`;}).join('')}</div>
-  <div class="pal-actions"><button class="btn ghost" data-act="edUndo">${ICON.undo}<span>Undo</span></button><button class="btn ghost" data-act="edRandom">${ICON.dice}<span>Random</span></button><button class="btn blue" data-act="edTest">${ICON.play}<span>Test hole</span></button><button class="btn green" data-act="edSave">${ICON.check}<span>Save</span></button></div>`;
+  <div class="pal-actions"><button class="btn ghost" data-act="edUndo">${ICON.undo}<span>Undo</span></button><button class="btn ghost" data-act="edRandom">${ICON.dice}<span>Random</span></button><button class="btn blue" data-act="edTest">${ICON.play}<span>Test hole</span></button><button class="btn green" data-act="edSave">${ICON.check}<span>${this.source?.draft?'Build':'Save'}</span></button></div>
+  ${Golf.returnSheet?'<button class="link editor-draft" data-act="archSaveHoleDraft">Save as draft</button>':''}`;
   $$('canvas[data-sw]',pal).forEach(cv=>this.swatch(cv,cv.dataset.sw));const pt=$('.pal-tools',pal),sel=$('.tool.sel',pal);if(pt){pt.scrollLeft=sl;if(sel){const l=sel.offsetLeft-pt.offsetLeft,r=l+sel.offsetWidth;if(l<pt.scrollLeft)pt.scrollLeft=l-8;else if(r>pt.scrollLeft+pt.clientWidth)pt.scrollLeft=r-pt.clientWidth+8;}}},
  pick(id){const t=EDIT_TOOLS.find(x=>x.id===id);if(!t)return;if(!this.avail(t)){UI.toast(`Unlock ${THEMES[FEATURE_UNLOCK[t.f]].name} to use the ${t.n.toLowerCase()}`,'warn');return Snd.play('error');}
   if(this.tool===id&&(id==='slope'||id==='boost'))this.dir=(this.dir+1)%4;this.tool=id;Snd.play('click');this.palette();},
@@ -2469,20 +2560,23 @@ const Editor={on:false,h:null,course:null,idx:0,tool:'g',dir:1,undo:[],painting:
   for(const o of this.h.o){if(o.k==='port')txt(c,o.id?'B':'A',(o.x+.5)*cs,(o.y+.5)*cs,cs*.4,'#fff','rgba(0,0,0,.6)');if(o.k==='move')txt(c,o.d==='x'?'↔':'↕',(o.x+.5)*cs,(o.y-.1)*cs,cs*.4,'#fff','rgba(0,0,0,.6)');}},
  doUndo(){const s=this.undo.pop();if(!s)return Snd.play('error');Object.assign(this.h,{t:s.t,o:s.o,tee:s.tee,cup:s.cup});Golf.loadHole(this.h);this.top();Snd.play('click');},
  random(){this.snap();const g=genHole(this.h.theme,(Date.now()&0xffffff)^rint(0,1e6),rint(2,4));this.h.t=g.t;this.h.o=g.o;this.h.tee=g.tee;this.h.cup=g.cup;this.dirty=true;Golf.loadHole(this.h);this.top();Snd.play('whoosh');},
- test(){const a=analyzeHole(this.h);if(!a.ok){UI.toast('Connect the tee to the cup first','warn');return Snd.play('error');}$('#gPal').hidden=true;Golf.mode='test';this.on=false;Golf.loadHole(cloneHole(this.h));Golf.hud();Golf.resize();},
+ test(){const issue=Architect.issue(this.h);if(issue){UI.toast(issue,'warn');return Snd.play('error');}$('#gPal').hidden=true;Golf.mode='test';this.on=false;Golf.loadHole(cloneHole(this.h));Golf.hud();Golf.resize();},
  back(){this.on=true;Golf.mode='edit';Golf.loadHole(this.h);this.palette();this.top();Golf.resize();},
  rename(){UI.ask('Name this hole',this.h.name||'',v=>{this.h.name=v.slice(0,28);this.dirty=true;this.top();});},
  cancel(){if(this.dirty)UI.confirm('Leave without saving?','Your changes to this hole will be lost.','Discard changes',()=>Golf.close());else Golf.close();},
- save(){const a=analyzeHole(this.h);if(!a.ok){UI.toast('Connect the tee to the cup first','warn');return Snd.play('error');}
-  const draft=cloneHole(this.h);delete draft.id;const h=finishHole(draft);h.custom=true;h.best=null;h.ach={};if(!h.name)h.name='Custom hole';
-  if(this.course){if(!CourseRound.checkEdit(this.course))return;this.course.holes[this.idx]=h;courseLayoutChanged(this.course);}
-  park.stats.holesDesigned=(park.stats.holesDesigned||0)+1;addXP(15);Snd.play('fanfare');UI.toast(`Saved ${h.name}, par ${h.par}`,'good');this.dirty=false;Golf.close();Quests.check();},
+ save(build=true){
+  if(this.course&&!CourseRound.checkEdit(this.course))return;
+  const h=Architect.writeHole(this.source,cloneHole(this.h),build);
+  if(!h)return Snd.play('error');
+  Snd.play('fanfare');UI.toast(build?`Saved ${h.name}, par ${h.par}`:`Saved ${h.name} as a draft`,'good');
+  this.dirty=false;Golf.close();Quests.check();
+ },
 };
 
 /* ============================== COURSE ROUNDS ============================== */
 const CourseRound={
  get current(){return park?.round||null;},
- get course(){const r=this.current;return r?park.courses.get(r.courseId):null;},
+ get course(){const r=this.current;return r?(Architect.get(r.courseId)||park.courses.get(r.courseId)):null;},
  ownsGolf(){return Golf.on&&Golf.mode==='round'&&Golf.round===this.current;},
  locked(course){return !!course&&this.current?.courseId===course.id;},
  checkEdit(course){
@@ -2490,17 +2584,20 @@ const CourseRound={
   UI.toast('Finish or abandon the round before changing its course.','warn');
   return false;
  },
- start(course){
-  if(!course?.holes.length||Golf.on)return;
+ start(course,kind='play'){
+  if(!course?.holes.length||Golf.on||course.architect&&!Architect.playable(course))return;
   if(this.current){
    if(this.locked(course))this.resume();
    else this.choose(true);
    return;
   }
-  this.begin(course);
+  this.begin(course,kind);
  },
- begin(course){
+ begin(course,kind='play'){
+  if(course.architect&&!Architect.canBegin(course,kind))return;
   park.round={v:1,courseId:course.id,holeIds:course.holes.map(h=>h.id),index:0,phase:'playing',results:[],checkpoint:null};
+  if(course.architect)Object.assign(park.round,{kind,key:course.key,eventDay:kind==='tournament'?park.day:undefined,
+   tourKey:kind==='test'?'':Architect.tour(course)});
   this.resume();
   Tutor.event('golf');
   Save.now(false);
@@ -2545,7 +2642,7 @@ const CourseRound={
  },
  leaveScorecard(){
   if(!this.ownsGolf()||this.current.phase!=='complete')return;
-  if(!this.totals().pickups){park.owner.state='celebrate';park.owner.pose=.8;}
+  if(this.current.kind!=='test'&&!this.totals().pickups){park.owner.state='celebrate';park.owner.pose=.8;}
   park.round=null;
   UI.closeModal();
   Golf.close();
@@ -2554,9 +2651,10 @@ const CourseRound={
  replay(){
   if(!this.ownsGolf()||this.current.phase!=='complete')return;
   const course=this.course;
+  const kind=this.current.kind==='test'?'test':'play';
   UI.closeModal();
   Golf.close();
-  this.begin(course);
+  this.begin(course,kind);
  },
  capture(){
   const r=this.current;
@@ -2576,7 +2674,9 @@ const CourseRound={
   r.index++;
   r.phase='playing';
   Golf.idx=r.index;
+  const previous=Golf.hole.theme;
   Golf.loadHole(this.course.holes[r.index]);
+  if(Golf.hole.theme!==previous)Golf.worldArrival();
   Golf.hud();
   Snd.play('pop');
   Save.now(false);
@@ -2585,15 +2685,18 @@ const CourseRound={
   const r=this.current,c=this.course,h=Golf.hole;
   if(!this.ownsGolf()||r.phase!=='playing'||r.index!==Golf.idx||r.holeIds[r.index]!==h.id)return null;
   const rel=strokes-h.par,ach=h.ach,stats=park.stats;
-  let cash=0,xp=5;
-  if(!picked){
+  const test=r.kind==='test';
+  let cash=0,xp=test?0:5;
+  if(!picked&&!test){
+   const bonus=h.independent?.23:1;
    if(!h.best||strokes<h.best)h.best=strokes;
    if(rel<=0)stats.golfPar[h.theme]=true;
    if(rel<=-1)stats.golfBirdie[h.theme]=true;
    if(strokes===1)stats.hio=(stats.hio||0)+1;
-   if(rel<=0&&!ach.par){ach.par=1;cash+=300;xp+=20;}
-   if(rel<=-1&&!ach.bird){ach.bird=1;cash+=700;xp+=30;}
-   if(strokes===1&&!ach.hio){ach.hio=1;cash+=2500;xp+=80;}
+   if(rel<=0&&!ach.par){ach.par=1;cash+=Math.round(300*bonus);xp+=Math.round(20*bonus);}
+   if(rel<=-1&&!ach.bird){ach.bird=1;cash+=Math.round(700*bonus);xp+=Math.round(30*bonus);}
+   if(strokes===1&&!ach.hio){ach.hio=1;cash+=Math.round(2500*bonus);xp+=Math.round(80*bonus);}
+   h.rounds=(h.rounds||0)+1;h.strokes=(h.strokes||0)+strokes;if(strokes===1)h.aces=(h.aces||0)+1;
   }
   const result={strokes,penalties,picked,cash,xp};
   r.results.push(result);
@@ -2601,16 +2704,17 @@ const CourseRound={
   r.phase=r.results.length===r.holeIds.length?'complete':'between';
   if(cash)earn(cash,'golf');
   addXP(xp);
-  if(r.phase==='complete'){
-   r.completionXP=25;
+  if(r.phase==='complete'&&!test){
+   r.completionXP=c.architect?Math.min(50,10+c.holes.length*2):25;
    addXP(r.completionXP);
    const total=this.totals(r);
-   if(!total.pickups&&(!c.record||total.strokes<c.record.strokes)){
+   if(c.architect)Architect.completed(c,r,total);
+   else if(!total.pickups&&(!c.record||total.strokes<c.record.strokes)){
     c.record={strokes:total.strokes,penalties:total.penalties,playedAt:Date.now()};
     r.personalBest=true;
    }
   }
-  Quests.check();
+  if(!test)Quests.check();
   Save.now(false);
   return result;
  },
@@ -2622,10 +2726,13 @@ const CourseRound={
  },
  signed(score){return score===0?'Even par':Math.abs(score)+(score<0?' under par':' over par');},
  restore(r){
-  const c=park.courses.get(r?.courseId);
+  const c=Architect.get(r?.courseId)||park.courses.get(r?.courseId);
   if(!c||r.v!==1||!Array.isArray(r.holeIds)||!Array.isArray(r.results)||
    r.holeIds.length!==c.holes.length||r.holeIds.some((id,i)=>id!==c.holes[i].id)||
    !Number.isInteger(r.index)||r.index<0||r.index>=c.holes.length)return null;
+  if(c.architect&&(!Architect.playable(c)||r.key!==c.key||!['play','test','tournament'].includes(r.kind)||
+   r.kind==='tournament'&&(!Number.isInteger(r.eventDay)||r.eventDay<1||r.eventDay>park.day)))return null;
+  if(c.architect&&r.tourKey&&!String(r.tourKey).split('/').every(z=>c.worlds.includes(z)))r.tourKey='';
   const length=r.results.length,complete=r.index===c.holes.length-1;
   if(!(r.phase==='playing'&&length===r.index||
    r.phase===(complete?'complete':'between')&&length===r.index+1))return null;
@@ -2661,7 +2768,7 @@ function blankPark(o){
  const pet=o.pet||{};
  return{v:2,name:o.name||'Minigolf World',player:o.player||'Hunter',avatar:o.avatar||'av_7',owner:Owner.new(o.avatar||'av_7',o.owner),diff:o.diff??1,money:[60000,40000,28000][o.diff??1],day:1,minute:540,weather:'sunny',
   zone:new Uint8Array(MAP*MAP),tvar:new Uint8Array(MAP*MAP),path:new Uint8Array(MAP*MAP),litter:new Uint8Array(MAP*MAP),traffic:new Uint8Array(MAP*MAP),occ:new Int32Array(MAP*MAP).fill(-1),appeal:new Float32Array(MAP*MAP),binNear:new Uint8Array(MAP*MAP),
-  objects:new Map(),courses:new Map(),round:null,guests:[],staff:[],nextId:1,unlocked:new Set(['classic','pirate']),entryFee:10,xp:0,level:1,rating:{sum:0,n:0},
+  objects:new Map(),courses:new Map(),architect:Architect.blank(),round:null,guests:[],staff:[],nextId:1,unlocked:new Set(['classic','pirate']),entryFee:10,xp:0,level:1,rating:{sum:0,n:0},
   stats:{totalGuests:0,reviews:0,maxGuests:0,bestDayIncome:0,holesDesigned:0,golfPar:{},golfBirdie:{},hio:0,turnedAway:0,thoughts:{}},
   fin:{today:newFinDay(),hist:[],last:null},quest:{chapter:'pirate',idx:0,done:{},victory:false},marketing:null,
   pet:{kind:pet.kind==='cat'?'cat':'dog',breed:pet.breed||'golden',name:pet.name||'Buddy',collar:pet.collar||COLLARS[0],x:57.5,y:60.6,tx:57.5,ty:60.6,hearts:0,lv:1,cd:0,t:0,sit:0,fr:0,flip:false,hop:0},
@@ -2713,10 +2820,11 @@ function placeObject(type,x,y,o={}){
  Nav.dirty=true;return obj;
 }
 function removeObject(obj,refund=true){
- if(obj.type==='gate'||(obj.type==='course'&&CourseRound.locked(courseOf(obj))))return false;
+ const site=obj.type==='course'?courseOf(obj):null;
+ if(obj.type==='gate'||site&&!Architect.canRemoveSite(site))return false;
  for(let j=0;j<obj.h;j++)for(let i=0;i<obj.w;i++){const k=idx(obj.x+i,obj.y+j);if(park.occ[k]===obj.id)park.occ[k]=-1;}
  park.objects.delete(obj.id);Nav.fields.delete(obj.id);
- if(obj.type==='course'){const c=courseOf(obj);if(c){for(const g of park.guests)if(g.course===c.id){g.course=null;if(g.state==='play'||g.state==='queue'){g.state='idle';g.timer=.3;}}for(const s of park.staff)if(s.target===c.id)s.target=0;park.courses.delete(c.id);}}
+ if(site){Architect.removeSite(site);for(const g of park.guests)if(g.course===site.id){Architect.release(g);g.course=null;if(g.state==='play'||g.state==='queue'){g.state='idle';g.timer=.3;}}for(const s of park.staff)if(s.target===site.id)s.target=0;park.courses.delete(site.id);}
  for(const g of park.guests)if(g.target===obj.id&&g.state!=='leave'&&g.state!=='arrive'){g.target=0;if(g.bench===obj.id)g.bench=null;g.state='idle';g.timer=.2;}
  let val=0;if(refund&&!obj.nat){val=obj.type==='course'?Math.round(itemCost('course',obj.theme)*.5):Math.round((ITEMS[obj.type].cost||0)*.5);if(val>0)earn(val,'refund');}
  Nav.dirty=true;return val;
@@ -2730,12 +2838,12 @@ function createCourse(x,y,theme){
  if(first)holes=[holeFromRows(TPL[0].r,TPL[0].n,theme),holeFromRows(TPL[3].r,TPL[3].n,theme),holeFromRows(TPL[2].r,TPL[2].n,theme)];
  else{const r=mulberry32(seed);const t=TPL[1+Math.floor(r()*(TPL.length-1))];holes=[holeFromRows(t.r,t.n,theme),genHole(theme,seed+1,2),genHole(theme,seed+2,3)];}
  const c={id:park.nextId++,objId:obj.id,name:nextCourseName(theme),theme,holes,fee:5,open:true,cond:100,broken:false,ver:1,plays:0,playsToday:0,revToday:0,revTotal:0,playingN:0,mech:null,q:50};
- obj.data.course=c.id;park.courses.set(c.id,c);recalcCourse(c);c.fee=Math.max(4,Math.round(courseValue(c)*.75));return c;
+ obj.data.course=c.id;park.courses.set(c.id,c);holes.forEach(h=>Architect.register(h,c.id));recalcCourse(c);c.fee=Math.max(4,Math.round(courseValue(c)*.75));return c;
 }
 function restoreCourse(d){
- const holes=d.holes.map(h=>finishHole({name:h.n,t:h.t,o:h.o,tee:h.tee,cup:h.cup,theme:d.theme,id:h.id,best:h.best,ach:h.ach||{},custom:h.custom}));
+ const holes=d.holes.map(h=>finishHole({...h,name:h.n,theme:d.theme}));
  const c={id:d.id,objId:d.objId,name:d.name,theme:d.theme,holes,fee:d.fee,open:d.open,cond:d.cond,broken:d.broken,record:Number.isInteger(d.record?.strokes)&&d.record.strokes>0?d.record:null,ver:1,plays:d.plays||0,playsToday:d.playsToday||0,revToday:d.revToday||0,revTotal:d.revTotal||0,playingN:0,mech:null,q:50};
- if(c.id>=park.nextId)park.nextId=c.id+1;const o=park.objects.get(c.objId);if(o)o.data.course=c.id;park.courses.set(c.id,c);recalcCourse(c);return c;}
+ if(c.id>=park.nextId)park.nextId=c.id+1;const o=park.objects.get(c.objId);if(o)o.data.course=c.id;park.courses.set(c.id,c);holes.forEach(h=>Architect.register(h,c.id));recalcCourse(c);return c;}
 function courseLayoutChanged(c){c.ver++;c.record=null;recalcCourse(c);}
 function recalcCourse(c){
  const avg=c.holes.reduce((s,h)=>s+(h.q||0),0)/Math.max(1,c.holes.length);const o=objOfCourse(c);let bonus=0;
@@ -2745,7 +2853,7 @@ function recalcCourse(c){
  if(c.route.length<2)c.route=[[1,3],[3,1]];
 }
 function courseCap(c){return c.holes.length*2;}
-function courseValue(c){return c.holes.length*(1.1+c.q/45)*THEMES[c.theme].mult;}
+function courseValue(c){return c.holes.length*(1.1+c.q/45)*(c.architect?c.mult:THEMES[c.theme].mult);}
 function courseStars(c){return clamp(Math.round(c.q/20),1,5);}
 /* ---- paths ---- */
 function setPath(x,y,on){if(!inMap(x,y))return false;const k=idx(x,y);
@@ -2935,8 +3043,10 @@ const Owner={
   const a=park.owner,o=ref.o;
   a.state=o?.type==='bench'?'sit':'interact';a.pose=.75;
   if(o?.type==='course'&&playCourse){
-   const course=courseOf(o);
-   if(course)CourseRound.start(course);
+   const course=typeof playCourse==='object'?Architect.get(playCourse.id):courseOf(o);
+   if(course?.architect&&playCourse.resume&&CourseRound.locked(course))CourseRound.resume();
+   else if(course?.architect)Architect.begin(course,playCourse.kind);
+   else if(course)CourseRound.start(course);
    return;
   }
   if(ref.pet)patPet();
@@ -3033,6 +3143,312 @@ const Owner={
 
 };
 
+/* ============================== COURSE ARCHITECT ============================== */
+const ARCHITECT_LENGTHS={3:'Mini',6:'Short',9:'Standard',18:'Championship'};
+const ARCHITECT_HOLE_CAP=4;
+const architectGuestRoutes=new WeakMap();
+const architectName=(value,fallback,limit=36)=>typeof value==='string'&&value.trim()?value.trim().slice(0,limit):fallback;
+const architectCount=(n,max=1e9)=>Number.isFinite(n)?clamp(Math.floor(n),0,max):0;
+const architectReference=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(id)&&id!=='__proto__';
+const architectStats=()=>({starts:0,finished:0,repeat:0,returned:0,rating:0,price:0,difficulty:0,variety:0,favorite:null,days:[]});
+const Architect={
+ blank(){return{holes:new Map(),courses:new Map(),featured:null,awards:{},returns:[],occupancy:new Map()};},
+ get(id){return park.architect.courses.get(id);},
+ hole(id){return park.architect.holes.get(id);},
+ register(h,site=null){
+  while(this.hole(h.id)&&this.hole(h.id)!==h)h.id='hole-'+park.nextId++;
+  h.site=site;h.rev=h.rev||1;h.ok=!this.issue(h);park.architect.holes.set(h.id,h);return h;
+ },
+ eligible(h){return !!h&&h.ok&&!h.draft&&!h.retired&&park.unlocked.has(h.theme);},
+ problem(h){
+  if(!h||h.retired)return 'Hole unavailable';
+  if(!park.unlocked.has(h.theme))return 'World locked';
+  if(!h.ok)return 'Connect the tee and cup';
+  return h.draft?'Construction pending':'';
+ },
+ issue(h){
+  const analysis=analyzeHole(h);
+  if(!analysis.ok||h.tee.every((n,i)=>n===h.cup[i]))return 'Connect the tee and cup';
+  const portals=h.o.filter(o=>o.k==='port');
+  if(portals.length&&!(portals.length===2&&new Set(portals.map(o=>o.id)).size===2))return 'Place both portals';
+  return '';
+ },
+ physical(id){const c=park.courses.get(id);return c&&!c.architect?c:null;},
+ host(c){return this.physical(c.host);},
+ hosts(){return [...park.courses.values()].filter(c=>!c.architect&&objOfCourse(c)&&park.unlocked.has(c.theme));},
+ hosted(site){return [...park.architect.courses.values()].filter(c=>c.host===site.id&&c.status==='published');},
+ referenceCount(id){return [...park.architect.courses.values()].filter(c=>c.slots.includes(id)).length;},
+ dependencies(id){return [...park.architect.courses.values()].filter(c=>c.slots.includes(id));},
+ lockedHole(h){
+  if(CourseRound.current?.holeIds.includes(h.id)){UI.toast('Finish or abandon the round using this hole first.','warn');return true;}
+  if(park.architect.occupancy.has(h.id)||this.dependencies(h.id).some(c=>c.playingN>0)||
+   (this.physical(h.site)?.playingN||0)>0){
+   UI.toast('Guests are playing this hole. Let their rounds finish first.','warn');return true;
+  }
+  return false;
+ },
+ detach(h,c){
+  if(h.site===c.id)h.site=null;
+ },
+ canRemoveSite(c){
+  if(CourseRound.locked(c))return false;
+  const r=CourseRound.course;
+  if(r?.architect&&(r.host===c.id||r.holes.some(h=>h.site===c.id)))return false;
+  if(c.holes.some(h=>this.dependencies(h.id).some(course=>course.playingN>0)))return false;
+  return !this.hosted(c).some(x=>x.playingN>0);
+ },
+ removeSite(c){
+  c.holes.forEach(h=>this.detach(h,c));
+  for(const x of this.hosted(c)){
+   this.clearQueues(x);x.host=null;this.sync(x);
+  }
+ },
+ createHole(theme){
+  if(!park.unlocked.has(theme)||!Object.hasOwn(THEMES,theme))return null;
+  const h=holeFromRows(TPL[0].r,THEMES[theme].short+' design',theme);
+  h.draft=true;h.custom=true;h.independent=true;h.updated=Date.now();
+  this.register(h);Save.now(false);return h;
+ },
+ writeHole(old,draft,build){
+  if(!old||old.retired||!park.unlocked.has(old.theme)||this.lockedHole(old))return null;
+  const error=this.issue(draft);
+  if(build&&error){UI.toast(error,'warn');return null;}
+  const changed=this.holeKey(old)!==this.holeKey(draft);
+  const cost=build&&old.draft?Math.round(ITEMS.course.perHole*THEMES[old.theme].mult):0;
+  if(cost&&!spend(cost,'build'))return null;
+  if(!build&&!old.draft){
+   const copy=finishHole({...draft,id:undefined,best:null,ach:{},draft:true,custom:true,independent:true,updated:Date.now()});
+   this.register(copy);Save.now(false);return copy;
+  }
+  const wasDraft=old.draft;
+  Object.assign(old,{name:architectName(draft.name,'Custom hole',28),t:draft.t,o:draft.o,tee:draft.tee,cup:draft.cup,
+   draft:!build,updated:Date.now(),custom:true});
+  if(changed){old.rev++;old.best=null;}
+  finishHole(old);old.ok=!error;
+  if(changed&&old.site!==null){const c=this.physical(old.site);if(c)courseLayoutChanged(c);}
+  for(const c of this.dependencies(old.id))this.sync(c);
+  if(build&&(wasDraft||changed)){park.stats.holesDesigned++;addXP(15);}
+  Save.now(false);
+  return old;
+ },
+ holeKey(h){return JSON.stringify([h.t,h.tee,h.cup,h.o.map(o=>[o.k,o.x,o.y,o.d??o.id??null]).sort((a,b)=>a[2]-b[2]||a[1]-b[1])]);},
+ retire(h){
+  if(!h||h.site!==null||h.retired||this.lockedHole(h))return false;
+  h.retired=true;
+  for(const c of this.dependencies(h.id))this.sync(c);
+  Save.now(false);return true;
+ },
+ makeCourse(name='Custom course',size=3){
+  const c={id:park.nextId++,architect:true,name:architectName(name,'Custom course'),size:Object.hasOwn(ARCHITECT_LENGTHS,size)?Number(size):3,
+   status:'draft',slots:[],host:null,open:false,fee:10,plays:0,playsToday:0,revToday:0,revTotal:0,playingN:0,
+   lastEventDay:0,revisions:[],visitors:architectStats(),cond:100,broken:false};
+  park.architect.courses.set(c.id,c);this.sync(c);return c;
+ },
+ duplicate(c){
+  const copy=this.makeCourse(c.name.slice(0,30)+' copy',c.size);
+  copy.slots=c.slots.slice();copy.fee=c.fee;copy.host=c.host;this.sync(copy);
+  Save.now(false);return copy;
+ },
+ editable(c){
+  if(!c||!CourseRound.checkEdit(c))return false;
+  if(c.playingN){UI.toast('Wait for guests to finish their rounds.','warn');return false;}
+  return true;
+ },
+ setSlots(c,slots,size=c.size){
+  if(!this.editable(c)||!Object.hasOwn(ARCHITECT_LENGTHS,size)||slots.length>size||
+   slots.some(id=>!architectReference(id))||new Set(slots).size!==slots.length)return false;
+  c.slots=slots;c.size=size;this.sync(c);Save.now(false);return true;
+ },
+ sync(c){
+  c.holes=c.slots.map(id=>this.hole(id)).filter(h=>this.eligible(h));
+  c.ready=c.slots.length===c.size&&c.holes.length===c.size&&new Set(c.slots).size===c.size;
+  c.worlds=[...new Set(c.holes.map(h=>h.theme))];
+  c.sites=[...new Set(c.holes.map(h=>h.site).filter(id=>id!==null))];
+  c.par=c.holes.reduce((total,h)=>total+h.par,0);
+  c.variety=new Set(c.holes.flatMap(h=>[...h.t,...h.o.map(o=>o.k)])).size;
+  c.q=Math.round(c.holes.reduce((total,h)=>total+h.q,0)/Math.max(1,c.holes.length));
+  c.mult=c.holes.reduce((total,h)=>total+THEMES[h.theme].mult,0)/Math.max(1,c.holes.length);
+  c.minutes=Math.max(1,Math.ceil((c.par*.45+c.holes.length*.7)));
+  c.theme=c.holes[0]?.theme||'classic';
+  c.key=c.ready?c.holes.map(h=>h.id+'@'+h.rev).join('|'):null;
+  c.record=c.revisions.find(r=>r.key===c.key)?.best||null;
+  c.objId=this.host(c)?.objId??null;
+  if(c.status==='published'&&c.ready&&c.objId!==null){park.courses.set(c.id,c);}
+  else{
+   this.clearQueues(c);park.courses.delete(c.id);
+   if(park.architect.featured===c.id)park.architect.featured=null;
+  }
+ },
+ playable(c){return c?.ready&&c.status!=='archived';},
+ available(c){
+  if(!c.open||c.broken)return false;
+  if(!c.architect)return true;
+  const site=this.host(c);
+  return c.status==='published'&&!!site&&!site.broken&&c.ready&&c.sites.every(id=>!this.physical(id)?.broken);
+ },
+ clearQueues(c){
+  for(const g of park.guests)if(g.course===c.id&&g.state==='queue'){g.course=null;g.state='idle';g.timer=.2;}
+ },
+ publish(c){
+  if(!this.editable(c)||!c.ready){UI.toast('Fill every slot with a playable hole first.','warn');return false;}
+  const site=this.host(c);
+  if(!site||!objOfCourse(site)||!hasPathAccess(objOfCourse(site).x,objOfCourse(site).y,4,4)){
+   UI.toast('Choose a course entrance beside a path.','warn');return false;
+  }
+  c.status='published';c.open=true;this.sync(c);this.revision(c);
+  this.award('published','Course Architect');if(c.size===18)this.award('championship','Championship designer');
+  if(c.worlds.length>=4)this.award('diverse','World explorer');
+  const o=objOfCourse(c);park.owner.state='celebrate';park.owner.pose=1.4;
+  if(o)Fx.sparks(o.x+2,o.y+2,'#ffdf91');
+  feed('🎉',park.player+' opened '+c.name+' at '+site.name);
+  Snd.play('fanfare');Save.now(false);return true;
+ },
+ setHost(c,id){
+  if(!this.editable(c)||!this.physical(id))return false;
+  c.host=id;this.sync(c);Save.now(false);return true;
+ },
+ archive(c){
+  if(!this.editable(c))return false;
+  c.status='archived';c.open=false;this.sync(c);Save.now(false);return true;
+ },
+ delete(c){
+  if(!this.editable(c))return false;
+  this.archive(c);park.architect.courses.delete(c.id);Save.now(false);return true;
+ },
+ award(id,name){
+  const awards=park.architect.awards;
+  if(Object.hasOwn(awards,id))return false;
+  awards[id]={day:park.day,name};UI.toast(name,'gold');return true;
+ },
+ tour(c){
+  const worlds=ZONE_IDS.filter(theme=>park.unlocked.has(theme));
+  return worlds.length&&worlds.every(theme=>c.worlds.includes(theme))?worlds.join('/'):'';
+ },
+ revision(c){
+  let rec=c.revisions.find(r=>r.key===c.key);
+  if(!rec){
+   rec={key:c.key,n:(c.revisions.at(-1)?.n||0)+1,par:c.par,holes:c.holes.map(h=>[h.name,h.theme,h.par]),
+    played:0,ranked:0,strokes:0,aces:0,best:null,last:0,recent:[],events:[],tournaments:0,lastEventDay:0,
+    perHole:c.holes.map(()=>[0,0,0,0])};
+   c.revisions.push(rec);
+  }
+  return rec;
+ },
+ completed(c,r,total){
+  const rec=this.revision(c),ranked=!total.pickups,now=Date.now();
+  rec.played++;rec.last=now;
+  rec.recent.push([now,...r.results.map(h=>h.picked?-h.strokes:h.strokes)]);if(rec.recent.length>10)rec.recent.shift();
+  r.results.forEach((h,i)=>{
+   if(h.picked)return;
+   const row=rec.perHole[i];row[0]++;row[1]+=h.strokes;row[2]=row[2]?Math.min(row[2],h.strokes):h.strokes;
+   if(h.strokes===1)row[3]++;
+  });
+  if(ranked){
+   rec.ranked++;rec.strokes+=total.strokes;
+   rec.aces+=r.results.filter(h=>h.strokes===1).length;
+   if(!rec.best||total.strokes<rec.best.strokes){rec.best={strokes:total.strokes,penalties:total.penalties,playedAt:now};r.personalBest=true;}
+   if(total.strokes<=c.par)this.award('under-par','Architect at par');
+   const tour=r.tourKey;
+   if(tour){r.tour=tour;this.award('tour:'+tour,'World Tour · '+tour.split('/').length+' worlds');}
+  }
+  c.record=rec.best;
+  if(r.kind==='tournament')this.finishTournament(c,r,rec,total);
+ },
+ tournamentReady(c){
+  return c.status==='published'&&c.ready&&!!this.host(c)&&c.lastEventDay!==park.day;
+ },
+ finishTournament(c,r,rec,total){
+  const day=r.eventDay;
+  if(rec.lastEventDay===day)return;
+  const seed=mulberry32(hashStr(c.key+'|'+c.id+'|'+day));
+  const names=['Nora Reed','Kai Brooks','Maya Green','Avery Banks','Sam Woods','Riley Shaw'];
+  const standings=names.map((name,i)=>({name,strokes:Math.max(c.size,c.par+Math.round((seed()-.36)*c.size+i*.34))}));
+  if(!total.pickups)standings.push({name:park.player,strokes:total.strokes,owner:true});
+  standings.sort((a,b)=>a.strokes-b.strokes);
+  const rank=total.pickups?null:1+standings.filter(row=>row.strokes<total.strokes).length;
+  const event={day,rank,standings};rec.lastEventDay=day;c.lastEventDay=day;rec.tournaments++;
+  rec.events.push(event);if(rec.events.length>5)rec.events.shift();
+  r.event=event;
+  if(rank===1&&this.award('winner:'+c.size,ARCHITECT_LENGTHS[c.size]+' champion')){
+   r.completionXP+=35;addXP(35);
+  }
+ },
+ begin(c,kind='play'){
+  if(!this.canBegin(c,kind))return false;
+  const site=objOfCourse(c);
+  if(kind!=='test'&&Owner.walking()&&site&&!Owner.nearObject(site)){
+   UI.closeSheet();Owner.approach({o:site},{id:c.id,kind});return true;
+  }
+  CourseRound.start(c,kind);return true;
+ },
+ canBegin(c,kind){
+  return this.playable(c)&&(kind==='test'||c.status==='published'&&!!this.host(c)&&
+   (kind==='play'||kind==='tournament'&&this.tournamentReady(c)));
+ },
+ reserve(g,h){
+  const counts=park.architect.occupancy,count=counts.get(h.id)||0;
+  if(g.golfHole||count>=ARCHITECT_HOLE_CAP)return false;
+  counts.set(h.id,count+1);g.golfHole=h.id;return true;
+ },
+ release(g){
+  if(!g.golfHole)return;
+  const counts=park.architect.occupancy,n=counts.get(g.golfHole)||0;
+  if(n>1)counts.set(g.golfHole,n-1);else counts.delete(g.golfHole);
+  g.golfHole=null;
+ },
+ usable(h){return !this.physical(h.site)?.broken;},
+ guestRoute(h){
+  const cached=architectGuestRoutes.get(h);
+  if(cached?.rev===h.rev)return cached.points;
+  const a=analyzeHole(h);
+  const points=(a.path||[]).filter((_,i,list)=>i%2===0||i===list.length-1)
+   .map(i=>[((i%GW)+.5)/3,((i/GW|0)+.5)/3]);
+  const route=points.length>1?points:[[1,3],[3,1]];
+  architectGuestRoutes.set(h,{rev:h.rev,points:route});return route;
+ },
+ canAdmit(c,g){
+  const h=c.holes[0];
+  return this.available(c)&&h&&g.money>=c.fee&&c.playingN<courseCap(c)&&this.usable(h)&&
+   (park.architect.occupancy.get(h.id)||0)<ARCHITECT_HOLE_CAP;
+ },
+ upkeep(){
+  let holes=0;const detached=new Set();
+  for(const c of park.courses.values()){
+   if(!c.architect)holes+=c.holes.length;
+   else if(c.open)for(const h of c.holes)if(h.site===null)detached.add(h.id);
+  }
+  return (holes+detached.size)*30/12;
+ },
+ inviteReturn(g){
+  const backlog=park.architect.returns,c=this.get(g.archFavorite);
+  if(!c||c.status!=='published'||g.hap<52||backlog.length>=40||rnd()>.27)return;
+  backlog.push([park.day+rint(1,3),c.id,g.look,g.pref,g.name]);
+ },
+ takeReturn(){
+  const backlog=park.architect.returns;
+  if(!backlog.length||rnd()>.15)return null;
+  const i=backlog.findIndex(([day])=>day<=park.day);
+  return i<0?null:backlog.splice(i,1)[0];
+ },
+ guestFeedback(c,g,enjoy){
+  if(!c.architect)return;
+  const s=c.visitors;
+  const rating=clamp(Math.round(enjoy/20),1,5);
+  s.finished++;s.rating+=rating;s.price+=c.fee>courseValue(c)?1:0;
+  if(enjoy>=56)g.archFavorite=c.id;
+  s.difficulty+=c.par/c.size>g.pref+.5?1:0;s.variety+=c.worlds.length>1?1:0;
+  const favorite=c.holes.reduce((a,h)=>Math.abs(h.par-g.pref)<Math.abs(a.par-g.pref)?h:a);
+  const votes=c.favorites||(c.favorites=Object.create(null));
+  votes[favorite.id]=(Object.hasOwn(votes,favorite.id)?votes[favorite.id]:0)+1;
+  if(!s.favorite||(votes[s.favorite]||0)<votes[favorite.id])s.favorite=favorite.id;
+  let day=s.days.at(-1);
+  if(!day||day[0]!==park.day){day=[park.day,0,0];s.days.push(day);if(s.days.length>14)s.days.shift();}
+  day[1]++;day[2]+=rating;
+  if(s.finished>=100)this.award('popular','A hundred guest rounds');
+  if(s.finished>=20&&s.rating/s.finished>=4)this.award('rated','Guest favorite');
+ }
+};
+
 /* ============================== ECONOMY ============================== */
 const DIFF={wear:[.75,1,1.35],price:[1.15,1,.88]};
 const MIN_PER_SEC=3,OPEN=540,CLOSE=1260,GATES_CLOSE=1200,MAX_GUESTS=650;
@@ -3052,12 +3468,13 @@ const THOUGHTS={food:['🍔','I’m hungry'],drink:['🥤','I’m so thirsty'],t
 function think(g,k){g.th=k;g.tht=3.2;const s=park.stats.thoughts;s[k]=(s[k]||0)+1;}
 
 /* ============================== QUESTS ============================== */
-const cIn=z=>{let n=0;for(const c of park.courses.values())if(c.theme===z)n++;return n;};
+const physicalCourses=()=>[...park.courses.values()].filter(c=>!c.architect);
+const cIn=z=>physicalCourses().filter(c=>c.theme===z).length;
 const nObj=t=>{let n=0;for(const o of park.objects.values())if(o.type===t&&!o.nat)n++;return n;};
 const nDecor=z=>{let n=0;for(const o of park.objects.values()){const it=ITEMS[o.type];if(it.cat==='decor'&&it.theme===z&&!o.nat)n++;}return n;};
 const nStaff=r=>park.staff.filter(s=>!r||s.role===r).length;
-const hasFeat=(z,f)=>[...park.courses.values()].some(c=>c.theme===z&&c.holes.some(h=>holeHas(h,f)))?1:0;
-const maxHoles=()=>Math.max(0,...[...park.courses.values()].map(c=>c.holes.length));
+const hasFeat=(z,f)=>physicalCourses().some(c=>c.theme===z&&c.holes.some(h=>holeHas(h,f)))?1:0;
+const maxHoles=()=>Math.max(0,...physicalCourses().map(c=>c.holes.length));
 const ST=()=>park.stats;
 const Q=(t,d,goal,val,money)=>({t,d,goal,val,money});
 const nineLots=z=>Q('Nine lots',`Build a course on all nine ${THEMES[z].name} lots.`,9,()=>cIn(z));
@@ -3104,7 +3521,7 @@ const QUESTS={
   Q('Build the T-Rex statue','Find it in Decor. It needs an open 3×3 patch inside a lot.',1,()=>nObj('trex')),
   Q('Have 260 guests at once','',260,()=>ST().maxGuests),
   Q('Earn $55,000 in one day','',55000,()=>bestDay(),1),
-  Q('Own 24 courses','Fill the island with mini golf.',24,()=>park.courses.size)],
+  Q('Own 24 courses','Fill the island with mini golf.',24,()=>physicalCourses().length)],
   side:[Q('Lost world','Place 10 Dinosaur decorations.',10,()=>nDecor('dino')),Q('Jurassic par','Play a Dinosaur hole at par or better.',1,()=>ST().golfPar.dino?1:0),Q('Millionaire','Have $1,000,000 in the bank.',1e6,()=>park.money,1),Q('Master designer','Save 10 holes in the editor.',10,()=>ST().holesDesigned),nineLots('dino')]},
 };
 const Quests={
@@ -3143,24 +3560,37 @@ const Sim={acc:0,qt:0,spawnT:0,rate:0,ents:[],
  },
  hourly(){const p=park;if(p.minute>CLOSE+30)return;if(Math.floor(p.minute/60)===12&&p.day>1)advise();
   let w=0;for(const s of p.staff)w+=STAFF[s.role].wage;if(w)charge(w,'wages');
-  let up=0;for(const o of p.objects.values()){const it=ITEMS[o.type];if(it.upkeep)up+=it.upkeep/12;}for(const c of p.courses.values())up+=c.holes.length*30/12;if(up)charge(Math.round(up),'upkeep');
+  let up=Architect.upkeep();for(const o of p.objects.values()){const it=ITEMS[o.type];if(it.upkeep)up+=it.upkeep/12;}if(up)charge(Math.round(up),'upkeep');
   const inc=todayIncome();if(inc>p.stats.bestDayIncome)p.stats.bestDayIncome=inc;
   Save.auto();
  },
 };
 function spawnPerHour(){
- let D=0;for(const c of park.courses.values()){const o=objOfCourse(c);if(!c.open||c.broken||!o||!o.acc||!o.acc.length)continue;D+=c.holes.length*(.45+c.q/110)*THEMES[c.theme].mult;}
+ let D=parkDraw(true);
  let shops=0;for(const o of park.objects.values())if(ITEMS[o.type].cat==='shops')shops++;D+=Math.min(shops*.25,D*.5);
  const rf=.45+.22*(ratingVal()-1),wf={sunny:1,cloudy:.85,rain:.55}[park.weather]||1,mf=park.marketing?park.marketing.mult:1,gr=Math.min(1.2,.72+park.day*.06);
  return D*4.6*rf*wf*mf*gr;
 }
-function parkDraw(){let D=0;for(const c of park.courses.values())if(c.open&&!c.broken)D+=c.holes.length*(.45+c.q/110)*THEMES[c.theme].mult;return D;}
-function spawnGuest(){
- const li=rint(0,LOOKS.length-1),L=LOOKS[li];
+function parkDraw(reachable=false){
+ let draw=0;
+ const courses=[...park.courses.values()].filter(c=>Architect.available(c)&&(!reachable||objOfCourse(c)?.acc?.length));
+ const routes=courses.filter(c=>c.architect);
+ const counted=routes.length?new Set():null;
+ for(const c of courses)if(!c.architect){
+  draw+=c.holes.length*(.45+c.q/110)*THEMES[c.theme].mult;
+  if(counted)c.holes.forEach(h=>counted.add(h.id));
+ }
+ for(const c of routes)for(const h of c.holes)if(!counted.has(h.id)&&Architect.usable(h)){
+  counted.add(h.id);draw+=(.45+h.q/110)*THEMES[h.theme].mult;
+ }
+ return draw;
+}
+function spawnGuest(allowReturn=true){
+ const returning=allowReturn?Architect.takeReturn():null,li=returning?.[2]??rint(0,LOOKS.length-1),L=LOOKS[li];
  const g={id:park.nextId++,x:PIER_END.x+.5+rrange(-.2,.2),y:PIER_END.y+.92,ix:PIER_END.x,iy:PIER_END.y,nx:PIER_END.x,ny:PIER_END.y,ox:rrange(-.22,.22),oy:rrange(-.22,.22),look:li,
   spd:(L.kid?1.75:1.5)*rrange(.9,1.1),state:'arrive',target:0,course:null,timer:0,money:Math.round((L.kid?rint(25,60):rint(45,130))*(1+.22*Math.max(0,park.unlocked.size-2))),hap:rint(62,80),
-  hunger:rint(55,100),thirst:rint(50,100),bladder:rint(60,100),energy:rint(70,100),fun:rint(10,40),pref:rint(2,4),patience:rint(8,18),played:[],enter:park.minute,stay:rint(130,300),
-  name:rpick(FIRST_NAMES),trash:0,th:null,tht:0,fr:rnd()*4,dir:0,flip:false,wander:0,prev:-1,portrait:rint(0,6),slot:rnd()};
+  hunger:rint(55,100),thirst:rint(50,100),bladder:rint(60,100),energy:rint(70,100),fun:rint(10,40),pref:returning?.[3]??rint(2,4),patience:rint(8,18),played:[],enter:park.minute,stay:rint(130,300),
+  name:returning?.[4]??rpick(FIRST_NAMES),returnCourse:returning?.[1]??null,trash:0,th:null,tht:0,fr:rnd()*4,dir:0,flip:false,wander:0,prev:-1,portrait:rint(0,6),slot:rnd()};
  park.guests.push(g);
 }
 const fieldOf=g=>g.tmode==='gate'?Nav.gateF:g.tmode==='exit'?Nav.exitF:g.tmode==='obj'?Nav.fields.get(g.target):null;
@@ -3172,30 +3602,38 @@ function nextWander(g){const opts=[];for(const[dx,dy]of DIRS){const x=g.ix+dx,y=
  if(!opts.length)return false;const o=opts[Math.floor(rnd()*opts.length)];g.nx=o[0];g.ny=o[1];return true;}
 function leave(g){g.state='leave';g.tmode='exit';g.target=0;if(!stepToward(g,Nav.exitF)){const f=Nav.exitF;if(!f||f[idx(g.ix,g.iy)]!==0){g.gone=true;review(g);}}}
 function review(g){if(g.reviewed)return;g.reviewed=true;const s=clamp(Math.round(g.hap/20+rrange(-.6,.6)),1,5);park.rating.sum+=s;park.rating.n++;park.stats.reviews=(park.stats.reviews||0)+1;
+ if(g.archFavorite)Architect.inviteReturn(g);
  if(rnd()<.06){const lines={5:['Best mini golf ever!','Amazing park!','We’ll be back!'],4:['Great courses','Really fun day'],3:['Pretty good','Not bad'],2:['Could be cleaner','Too pricey'],1:['Disappointing','Not fun at all']}[s];feed('★'.repeat(s),`${g.name}: “${rpick(lines)}”`);}}
-function goTo(g,o){g.target=o.id;g.tmode='obj';g.state='walk';const f=Nav.fields.get(o.id);if(f&&f[idx(g.ix,g.iy)]===0){act(g);return;}if(!stepToward(g,f)){think(g,'lost');g.state='idle';g.timer=1;}}
+function goTo(g,o,course=null){g.target=o.id;g.targetCourse=course;g.tmode='obj';g.state='walk';const f=Nav.fields.get(o.id);if(f&&f[idx(g.ix,g.iy)]===0){act(g);return;}if(!stepToward(g,f)){think(g,'lost');g.state='idle';g.timer=1;}}
 function nearestSvc(g,svc){let best=null,bd=1e9;const i=idx(g.ix,g.iy);
  for(const o of park.objects.values()){const it=ITEMS[o.type];if(it.svc!==svc)continue;if(o.data.price>g.money)continue;if(svc==='rest'&&(o.data.occ||0)>=2)continue;const f=Nav.fields.get(o.id);if(!f||f[i]<0)continue;if(f[i]<bd){bd=f[i];best=o;}}
  return bd<70?best:null;}
 function pickCourse(g){let best=null,bs=.06;const i=idx(g.ix,g.iy);
- for(const c of park.courses.values()){if(!c.open||c.broken)continue;const o=objOfCourse(c);if(!o)continue;const f=Nav.fields.get(o.id);if(!f||f[i]<0)continue;
+ for(const c of park.courses.values()){if(!Architect.available(c))continue;const o=objOfCourse(c);if(!o)continue;const f=Nav.fields.get(o.id);if(!f||f[i]<0)continue;
   if(c.fee>g.money)continue;const val=courseValue(c)*DIFF.price[park.diff];if(c.fee>val*1.7){continue;}
-  const avgPar=c.par/c.holes.length,dm=1-Math.abs(avgPar-g.pref)*.12,nov=g.played.includes(c.id)?.25:1,qp=1/(1+(c.playingN>=courseCap(c)?2:0));
-  const s=(c.q/100)*nov*dm*qp*(1/(1+f[i]/30))*rrange(.8,1.2);if(s>bs){bs=s;best=c;}}
+  const avgPar=c.par/c.holes.length,dm=1-Math.abs(avgPar-g.pref)*.12;
+  const nov=g.played.includes(c.id)?(g.favorites?.has(c.id)?.48:.25):g.returnCourse===c.id?1.5:1;
+  const qp=Architect.canAdmit(c,g)?1:.33;
+  const ideal=LOOKS[g.look].kid?3:g.pref>=4?12:6;
+  const length=c.architect?1/(1+Math.abs(c.size-ideal)*.048):1;
+  const appeal=c.architect?1+c.worlds.length*.065+(park.architect.featured===c.id?.18:0)+(c.worlds.length===park.unlocked.size?.10:0):1;
+  const price=c.architect?clamp(1.3-c.fee/(Math.max(1,val)*2),.55,1.15):1;
+  const s=(c.q/100)*nov*dm*qp*length*appeal*price*(1/(1+f[i]/30))*rrange(.8,1.2);if(s>bs){bs=s;best=c;}}
  return best;}
 function decide(g){
  if(park.minute>=CLOSE||(park.minute-g.enter)>g.stay||g.money<3||g.hap<18||g.energy<5)return leave(g);
  const needs=[['toilet',100-g.bladder,60],['food',100-g.hunger,56],['drink',100-g.thirst,56],['rest',100-g.energy,62]].sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
  for(const[svc,v,thr]of needs){if(v<thr)continue;const o=nearestSvc(g,svc);if(o){goTo(g,o);return;}if(rnd()<.4){think(g,svc);g.hap-=2;}}
- const c=pickCourse(g);if(c){goTo(g,objOfCourse(c));return;}
+ const c=pickCourse(g);if(c){goTo(g,objOfCourse(c),c.id);return;}
  if(g.money>18&&g.hap>55&&rnd()<.35){const o=nearestSvc(g,rnd()<.55?'treat':'gift');if(o){goTo(g,o);return;}}
  if(park.courses.size===0&&rnd()<.3)think(g,'bored');
  g.state='wander';g.tmode='wander';g.wander=rint(3,9);if(!nextWander(g)){g.state='idle';g.timer=1.5;}
 }
 function act(g){const o=park.objects.get(g.target);if(!o){g.state='idle';g.timer=.3;return;}const it=ITEMS[o.type];
- if(o.type==='course'){const c=courseOf(o);if(!c||!c.open||c.broken){think(g,'closed');g.hap-=3;return decide(g);}
-  const val=courseValue(c)*DIFF.price[park.diff];if(c.fee>val*rrange(.9,1.5)){think(g,'pricey');g.hap-=4;g.played.push(c.id);return decide(g);}
-  if(c.playingN<courseCap(c))startPlay(g,c);else{g.state='queue';g.timer=g.patience;g.course=c.id;}return;}
+ if(o.type==='course'){const c=g.targetCourse?park.courses.get(g.targetCourse):courseOf(o);
+  if(!c||c.objId!==o.id||!Architect.available(c)){think(g,'closed');g.hap-=3;return decide(g);}
+  const val=courseValue(c)*DIFF.price[park.diff];if(c.fee>g.money||c.fee>val*rrange(.9,1.5)){think(g,'pricey');g.hap-=4;g.played.push(c.id);return decide(g);}
+  if(!startPlay(g,c)){g.state='queue';g.timer=g.patience;g.course=c.id;}return;}
  if(it.svc==='rest'){o.data.occ=(o.data.occ||0)+1;g.state='sit';g.timer=rrange(4,8);g.bench=o.id;return;}
  const price=o.data.price||0;if(price>g.money)return decide(g);
  if(price>0){g.money-=price;earn(price,it.svc==='toilet'?'food':it.svc);o.data.sales++;o.data.rev+=price;}
@@ -3204,13 +3642,43 @@ function finishUse(g){const s=g.svc;
  if(s==='food'){g.hunger=100;g.hap+=4;g.trash=6;}else if(s==='drink'){g.thirst=100;g.hap+=3;g.trash=5;}else if(s==='treat'){g.hap+=10;g.thirst=Math.min(100,g.thirst+25);g.trash=4;}
  else if(s==='toilet'){g.bladder=100;g.hap+=2;}else if(s==='gift'){g.hap+=6;}
  g.svc=null;decide(g);}
-function startPlay(g,c){g.state='play';g.course=c.id;g.dur=g.timer=c.holes.length*2.2*rrange(.85,1.2);c.playingN++;g.money-=c.fee;earn(c.fee,'course');c.revToday+=c.fee;c.revTotal+=c.fee;c.playsToday++;c.plays++;
- const o=objOfCourse(c);if(o&&rnd()<.5)Fx.float(o.x+2,o.y+2,'+$'+c.fee,'#ffd84a');Snd.play('coin');}
-function finishPlay(g,c,broke){c.playingN=Math.max(0,c.playingN-1);g.state='idle';g.timer=.2;g.course=null;g.played.push(c.id);
+function startPlay(g,c){
+ if(g.state==='play'||!Architect.canAdmit(c,g)||!Architect.reserve(g,c.holes[0]))return false;
+ g.state='play';g.course=c.id;g.holeIndex=0;g.dur=g.timer=2.2*rrange(.85,1.2);g.golfWait=0;
+ c.playingN++;g.money-=c.fee;earn(c.fee,'course');c.revToday+=c.fee;c.revTotal+=c.fee;c.playsToday++;c.plays++;
+ if(c.architect){
+  c.visitors.starts++;
+  if(g.played.includes(c.id))c.visitors.repeat++;
+  else if(g.returnCourse===c.id)c.visitors.returned++;
+ }
+ const o=objOfCourse(c);if(o&&rnd()<.5)Fx.float(o.x+2,o.y+2,'+$'+c.fee,'#ffd84a');Snd.play('coin');return true;
+}
+function nextGuestHole(g,c){
+ if(g.golfHole){
+  const h=c.holes[g.holeIndex];
+  Architect.release(g);
+  if(c.architect){
+   const site=Architect.physical(h.site);
+   if(site&&!site.broken){site.cond-=.3*rrange(.7,1.3)*DIFF.wear[park.diff];if(site.cond<55&&rnd()<(55-site.cond)/110)breakCourse(site);}
+  }
+  g.holeIndex++;
+ }
+ const next=c.holes[g.holeIndex];
+ if(!next){finishPlay(g,c,false);return;}
+ if(!Architect.usable(next)||c.architect&&!Architect.host(c)||g.golfWait>g.patience){finishPlay(g,c,true);return;}
+ if(Architect.reserve(g,next)){g.dur=g.timer=2.2*rrange(.85,1.2);g.golfWait=0;}
+ else{g.timer=.25;g.golfWait+=.25;}
+}
+function finishPlay(g,c,broke){Architect.release(g);c.playingN=Math.max(0,c.playingN-1);g.state='idle';g.timer=.2;g.course=null;g.played.push(c.id);
  if(broke){g.hap-=12;think(g,'broke');return;}
- c.cond-=.9*(c.holes.length/3)*rrange(.7,1.3)*DIFF.wear[park.diff];const dm=1-Math.abs(c.par/c.holes.length-g.pref)*.12;const enjoy=c.q*(.55+c.cond/220)*dm;
+ if(!c.architect)c.cond-=.9*(c.holes.length/3)*rrange(.7,1.3)*DIFF.wear[park.diff];
+ const dm=1-Math.abs(c.par/c.holes.length-g.pref)*.12;
+ const variety=c.architect?Math.min(8,(c.worlds.length-1)*2):0;
+ const enjoy=c.q*(.55+c.cond/220)*dm+variety;
+ Architect.guestFeedback(c,g,enjoy);
+ if(enjoy>66){g.favorites??=new Set();g.favorites.add(c.id);}
  g.hap+=(enjoy-42)/2.4;g.fun=Math.min(100,g.fun+40);if(enjoy>66&&rnd()<.5)think(g,'love');
- if(c.cond<55&&rnd()<(55-c.cond)/110)breakCourse(c);}
+ if(!c.architect&&c.cond<55&&rnd()<(55-c.cond)/110)breakCourse(c);}
 function breakCourse(c){if(c.broken)return;c.broken=true;Snd.play('break');const t=nowMs();if(!breakCourse.t||t-breakCourse.t>25000){breakCourse.t=t;UI.toast(`${c.name} broke down. ${park.staff.some(s=>s.role==='mechanic')?'Mechanics will fix it.':'Hire a mechanic to fix it.'}`,'warn');}feed('⚠️',c.name+' broke down');
  for(const g of park.guests)if((g.state==='play'||g.state==='queue')&&g.course===c.id){if(g.state==='play')finishPlay(g,c,true);else{g.state='idle';g.timer=.2;g.course=null;}}c.playingN=0;}
 function updateGuest(g,dt){
@@ -3222,8 +3690,8 @@ function updateGuest(g,dt){
  switch(g.state){
   case'arrive':case'walk':case'leave':case'wander':moveGuest(g,dt);break;
   case'idle':g.timer-=dt;if(g.timer<=0)decide(g);break;
-  case'queue':{g.timer-=dt;const c=park.courses.get(g.course);if(!c||c.broken||!c.open){g.state='idle';g.timer=.2;break;}if(c.playingN<courseCap(c))startPlay(g,c);else if(g.timer<=0){think(g,'queue');g.hap-=8;g.played.push(c.id);g.course=null;decide(g);}break;}
-  case'play':{g.timer-=dt;if(g.timer<=0){const c=park.courses.get(g.course);if(c)finishPlay(g,c,false);else{g.state='idle';g.timer=.2;}}break;}
+  case'queue':{g.timer-=dt;const c=park.courses.get(g.course);if(!c||!Architect.available(c)){g.state='idle';g.timer=.2;g.course=null;break;}if(!startPlay(g,c)&&g.timer<=0){think(g,'queue');g.hap-=8;g.played.push(c.id);g.course=null;decide(g);}break;}
+  case'play':{g.timer-=dt;if(g.timer<=0){const c=park.courses.get(g.course);if(c)nextGuestHole(g,c);else{Architect.release(g);g.state='idle';g.timer=.2;g.course=null;}}break;}
   case'use':g.timer-=dt;if(g.timer<=0)finishUse(g);break;
   case'sit':g.timer-=dt;g.energy=Math.min(100,g.energy+9*dt);if(g.timer<=0){const o=park.objects.get(g.bench);if(o)o.data.occ=Math.max(0,(o.data.occ||1)-1);g.bench=null;decide(g);}break;
  }
@@ -3294,7 +3762,7 @@ function updateGuide(dt){let s=park.guide;if(!s)s=park.guide=makeGuide();if(s.wa
 function guideNext(s){const opts=[],home=[];for(const[dx,dy]of DIRS){const x=s.ix+dx,y=s.iy+dy;if(!inMap(x,y)||!park.path[idx(x,y)]||(x===GATE.x&&y>GATE.y))continue;const k=idx(x,y);if(k===s.prev)continue;opts.push([x,y]);if(zoneAt(x,y)==='classic')home.push([x,y]);}
  const pool=home.length?home:opts.length?opts:null;if(!pool){s.state='idle';s.timer=1;s.prev=-1;return;}const o=rpick(pool);s.nx=o[0];s.ny=o[1];}
 /* ---- days ---- */
-function endDay(){const p=park;for(const g of p.guests)review(g);p.guests=[];for(const o of p.objects.values())if(o.data.occ)o.data.occ=0;
+function endDay(){const p=park;for(const g of p.guests)review(g);p.guests=[];p.architect.occupancy.clear();for(const o of p.objects.values())if(o.data.occ)o.data.occ=0;
  const inc=todayIncome(),exp=todayExpense();if(inc>p.stats.bestDayIncome)p.stats.bestDayIncome=inc;
  const rec={day:p.day,inc,exp,guests:p.fin.today.guests,rating:ratingVal()};p.fin.hist.push(rec);if(p.fin.hist.length>14)p.fin.hist.shift();p.fin.last=rec;
  p.fin.today=newFinDay();for(const c of p.courses.values()){c.playsToday=0;c.revToday=0;c.playingN=0;}for(const o of p.objects.values()){o.data.sales=0;o.data.rev=0;}
@@ -3590,6 +4058,8 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
     c.drawImage(sp.cv,wx-sp.ax,wy-sp.ay,sp.w,sp.h);break;
    }
    case 4:{const crs=courseOf(e.o);if(!crs)break;const sp=signSprite(crs);const[wx,wy]=P(e.o.x+3.85,e.o.y+3.85);c.drawImage(sp.cv,wx-sp.ax,wy-sp.ay,sp.w,sp.h);
+    const featured=Architect.get(park.architect.featured);
+    if(featured?.objId===e.o.id){sphere(c,wx+sp.w*.33,wy-29,9,'#efc463',{stroke:'#6f4a21'});sparkle(c,wx+sp.w*.33,wy-29,5,'#fff1b4');}
     if(crs.broken){const[bx,by]=P(e.o.x+2,e.o.y+2,62+Math.sin(t*4)*4);ell(c,bx,by,11,11,'#ff8c1a','rgba(0,0,0,.5)',1.5);txt(c,'!',bx,by+1,15,'#fff');}break;}
    case 5:{const g=THEMES[e.crs.theme].golf;const[bx,by]=P(e.o.x+(e.m.x+.5)/3,e.o.y+(e.m.y+.5)/3,7+13);const a=t*2.2+e.m.x;c.fillStyle=g.mill[0];c.strokeStyle=OUT;c.lineWidth=.8;
     for(let q=0;q<4;q++){const aa=a+q*Math.PI/2;c.save();c.translate(bx,by);c.rotate(aa);c.fillRect(1,-1.7,11.5,3.4);c.strokeRect(1,-1.7,11.5,3.4);c.restore();}ell(c,bx,by,2.3,2.3,g.mill[1]);break;}
@@ -3650,7 +4120,10 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
   for(const zid of UNLOCK_ORDER){if(park.unlocked.has(zid))continue;const r=zoneRect(zid);c.save();tracePts(c,[P(r.x0,r.y0),P(r.x1+1,r.y0),P(r.x1+1,r.y1+1),P(r.x0,r.y1+1)]);c.clip();
    const ox=(t*6)%256,oy=(t*2.5)%256;c.translate(ox,oy);c.globalAlpha=.55;c.fillStyle=this.mistPat;const a=P(r.x0,r.y0),b=P(r.x1+1,r.y1+1);c.fillRect(P(r.x0,r.y1+1)[0]-ox-10,a[1]-oy-160,P(r.x1+1,r.y0)[0]-P(r.x0,r.y1+1)[0]+20,b[1]-a[1]+180);c.restore();}
   c.globalAlpha=1;},
- onCourse(g){const c=park.courses.get(g.course);if(!c)return null;const o=objOfCourse(c);if(!o)return null;const R=c.route,n=R.length;const p=clamp(1-g.timer/(g.dur||1),0,.999);
+ onCourse(g){const c=park.courses.get(g.course);if(!c||!g.golfHole){g._mv=false;g._bf=0;g._o=null;return null;}
+  const h=Architect.hole(g.golfHole),site=Architect.physical(h?.site)||Architect.host(c)||c,o=objOfCourse(site);
+  if(!o)return null;
+  const R=h?.site===site.id?Architect.guestRoute(h):site.route,n=R.length;const p=clamp(1-g.timer/(g.dur||1),0,.999);
   const f=p*(n-1),i=Math.floor(f),fr=f-i;const a=R[i],b=R[Math.min(n-1,i+1)];const mv=clamp((fr-.62)/.38,0,1),e=easeInOut(mv);
   const off=(g.slot-.5)*.45;const x=o.x+lerp(a[0],b[0],e)+off*.5,y=o.y+lerp(a[1],b[1],e)-off*.5;g._mv=mv>0&&mv<1;g._bf=clamp(fr/.62,0,1);g._nb=b;g._o=o;return[x,y];},
  guest(c,g,pos,low,t,z){const x=pos?pos[0]:g.x,y=pos?pos[1]:g.y;const[wx,wy0]=P(x,y);const wy=wy0-(g.state==='play'?7:0);const L=LOOKS[g.look];
@@ -4254,11 +4727,12 @@ const UI={sel:null,sheet:null,sheetOpen:false,lastRefresh:0,lastSheet:0,questHTM
    return '<tr><td>'+(i+1)+'</td><th scope="row">'+esc(h.name)+(a.picked?'<small>Picked up</small>':'')+
     '</th><td>'+h.par+'</td><td>'+a.strokes+'</td><td>'+a.penalties+'</td><td>'+(h.best??'–')+'</td></tr>';
   }).join('');
-  const best=r.personalBest?'New personal best · '+total.strokes+' strokes':
+  const best=r.kind==='test'?'Test round · no records or rewards':r.personalBest?'New personal best · '+total.strokes+' strokes':
    c.record?'Personal best · '+c.record.strokes+' strokes':'Sink every hole to set a course record';
   Golf.hideBanner();
   this.modal('<h2>'+esc(c.name)+' scorecard</h2><p class="big">'+CourseRound.signed(total.strokes-c.par)+
-   '</p><p>'+esc(best)+'</p><div class="scroll"><table class="score round-score"><thead><tr><th>#</th>'+
+   '</p><p>'+esc(best)+'</p>'+(r.tour?'<p class="arch-medal">★ World Tour complete</p>':'')+
+   (r.event?ArchitectUI.standings(r.event):'')+'<div class="scroll"><table class="score round-score"><thead><tr><th>#</th>'+
    '<th>Hole</th><th>Par</th><th>Score</th><th>Penalty</th><th>Best</th></tr></thead><tbody>'+rows+
    '</tbody><tfoot><tr><td></td><th scope="row">Total</th><td>'+c.par+'</td><td>'+total.strokes+'</td><td>'+
    total.penalties+'</td><td></td></tr></tfoot></table></div><p>Golf rewards · '+fmt$(total.cash)+' · '+total.xp+
@@ -4368,9 +4842,10 @@ const Actions={
  pathMode(el){Input.tool.erase=el.dataset.v==='erase';UI.toolStrip();Snd.play('click');},
  parkTab(el){UI.parkTab=el.dataset.tab;UI.sheet.opts.tab=el.dataset.tab;UI.renderSheet(false);Snd.play('click');},
  // course
- courseOpen(el){const c=park.courses.get(+el.dataset.id);if(!c)return;const o=objOfCourse(c);if(Owner.walking()){UI.closeSheet();Owner.approach({o});return;}UI.sel={o};Cam.flyTo(o.x+2,o.y+2,Math.max(Cam.z,.8));UI.openSheet('course',{id:c.id});},
+ courseOpen(el){const c=park.courses.get(+el.dataset.id);if(!c)return;if(c.architect){UI.openSheet('architect',{id:c.id});return;}const o=objOfCourse(c);if(Owner.walking()){UI.closeSheet();Owner.approach({o});return;}UI.sel={o};Cam.flyTo(o.x+2,o.y+2,Math.max(Cam.z,.8));UI.openSheet('course',{id:c.id});},
  courseRound(el){
   const c=park.courses.get(+el.dataset.id);
+  if(c?.architect){Architect.begin(c);return;}
   if(Owner.walking()&&c){UI.closeSheet();Owner.approach({o:objOfCourse(c)},true);}
   else CourseRound.start(c);
  },
@@ -4381,16 +4856,17 @@ const Actions={
  },
  holeEdit(el){
   const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;
-  if(c?.holes[i]&&!Golf.on&&CourseRound.checkEdit(c))Golf.open({course:c,idx:i,mode:'edit'});
+  if(c?.holes[i]&&!c.architect&&!Golf.on&&CourseRound.checkEdit(c)&&!Architect.lockedHole(c.holes[i]))Golf.open({course:c,idx:i,mode:'edit'});
  },
- holeAdd(el){const c=park.courses.get(+el.dataset.id);if(!c||c.holes.length>=9||!CourseRound.checkEdit(c))return;const cost=holeCost(c);if(!spend(cost,'build'))return;
-  const h=genHole(c.theme,(Date.now()^c.id*7919)>>>0,clamp(1+Math.ceil(c.holes.length/2),2,4));c.holes.push(h);courseLayoutChanged(c);Snd.play('place');UI.toast('Added hole '+c.holes.length+': '+h.name,'good');addXP(10);Quests.check();UI.renderSheet(true);},
+ holeAdd(el){const c=park.courses.get(+el.dataset.id);if(!c||c.architect||c.holes.length>=9||!CourseRound.checkEdit(c)||c.playingN)return;const cost=holeCost(c);if(!spend(cost,'build'))return;
+  const h=genHole(c.theme,(Date.now()^c.id*7919)>>>0,clamp(1+Math.ceil(c.holes.length/2),2,4));c.holes.push(h);Architect.register(h,c.id);courseLayoutChanged(c);Snd.play('place');UI.toast('Added hole '+c.holes.length+': '+h.name,'good');addXP(10);Quests.check();UI.renderSheet(true);},
  holeDel(el){
   const c=park.courses.get(+el.dataset.id),i=+el.dataset.i;
-  if(!c?.holes[i]||c.holes.length<=1||!CourseRound.checkEdit(c))return;
-  UI.confirm('Remove hole '+(i+1)+'?',c.holes[i].name+' will be removed from '+c.name+'.','Remove hole',()=>{
-   if(!CourseRound.checkEdit(c))return;
-   c.holes.splice(i,1);courseLayoutChanged(c);Snd.play('remove');UI.renderSheet(true);
+  if(!c?.holes[i]||c.architect||c.holes.length<=1||!CourseRound.checkEdit(c)||Architect.lockedHole(c.holes[i]))return;
+  const hole=c.holes[i];
+  UI.confirm('Remove hole '+(i+1)+'?',hole.name+' will stay in your hole library.','Remove hole',()=>{
+   if(!CourseRound.checkEdit(c)||Architect.lockedHole(hole))return;
+   c.holes.splice(i,1);Architect.detach(hole,c);courseLayoutChanged(c);Snd.play('remove');Save.now(false);UI.renderSheet(true);
   });
  },
  courseFee(el){const c=park.courses.get(+el.dataset.id);if(!c)return;c.fee=stepFee(c.fee,+el.dataset.d,0,60);Snd.play('click');UI.renderSheet(true);},
@@ -4480,7 +4956,7 @@ const Actions={
  roundMenu(){CourseRound.choose();},
  roundResume(){
   const c=CourseRound.course;
-  if(Owner.walking()&&c){UI.closeModal();UI.closeSheet();Owner.approach({o:objOfCourse(c)},true);}
+  if(Owner.walking()&&c&&objOfCourse(c)&&CourseRound.current.kind!=='test'){UI.closeModal();UI.closeSheet();Owner.approach({o:objOfCourse(c)},c.architect?{id:c.id,resume:true}:true);}
   else CourseRound.resume();
  },
 
@@ -4517,7 +4993,7 @@ const Actions={
  titlePractice(){Golf.open({mode:'practice',hole:genHole(rpick(['classic','pirate','volcano','space']),Date.now()>>>0,rint(2,3))});},
  tutorNext(){Tutor.next();},tutorSkip(){Tutor.skip();},
 };
-function doRemove(o){if(o.type==='course'&&!CourseRound.checkEdit(courseOf(o)))return;const nm=o.type==='course'?courseOf(o)?.name:ITEMS[o.type].name;const val=removeObject(o,true);Snd.play('remove');Fx.sparks(o.x+o.w/2,o.y+o.h/2,'#c9a26a');if(val)Fx.float(o.x+o.w/2,o.y+o.h/2,'+'+fmt$(val),'#7dff9a');if(!o.nat)feed('🧹',`Removed ${nm}`);Quests.check();UI.refresh(true);}
+function doRemove(o){if(o.type==='course'&&!CourseRound.checkEdit(courseOf(o)))return;const nm=o.type==='course'?courseOf(o)?.name:ITEMS[o.type].name;const val=removeObject(o,true);if(val===false){UI.toast('Finish any rounds using this entrance first.','warn');return;}Snd.play('remove');Fx.sparks(o.x+o.w/2,o.y+o.h/2,'#c9a26a');if(val)Fx.float(o.x+o.w/2,o.y+o.h/2,'+'+fmt$(val),'#7dff9a');if(!o.nat)feed('🧹',`Removed ${nm}`);Quests.check();UI.refresh(true);}
 
 /* ============================== TITLE LOGO ==============================
  A crisp vector take on the Minigolf World badge (globe, gold frame,
@@ -4588,17 +5064,19 @@ const SHEETS={
   return{title:'Decorations',html:tabs+`<p class="hint">Decorations near a course raise its quality. Matching the course's world counts the most.</p><div class="grid g3">${DECOR_BY_THEME[th].map(t=>itemCard(t,th,true)).join('')}</div>`,
    after(b){const on=$('.tabs .on',b);if(on)on.scrollIntoView({block:'nearest',inline:'center'});}};}},
  courses:{live:true,render(){const list=[...park.courses.values()];
-  const cards=list.map(c=>{const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];
+  const cards=list.map(c=>{if(c.architect)return ArchitectUI.courseCard(c);const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];
    return`<button class="ccard" data-act="courseOpen" data-id="${c.id}"><img class="cl" alt="" src="${imgUrl('logo_'+(c.theme==='classic'?'classic':c.theme))}"><span class="cm"><b>${esc(c.name)}</b>${starsHTML(courseStars(c))}<small>${c.holes.length} holes, ${c.playsToday} plays today, ${fmt$(c.revToday)}</small>${barHTML(c.cond,c.cond<45?'bad':c.cond<70?'warn':'')}</span><span class="chip ${st[0]}">${st[1]}</span></button>`;}).join('');
   const active=CourseRound.course;
   const paused=active?'<div class="round-summary"><span><b>'+esc(active.name)+
    '</b><small>Round paused · Hole '+(CourseRound.current.index+1)+' of '+active.holes.length+'</small></span>'+
    '<button class="btn ghost xs" data-act="roundManage">Options</button>'+
    '<button class="btn green xs" data-act="roundResume">Resume</button></div>':'';
-  return{title:'Courses',html:paused+`<div class="btnrow"><button class="btn green" data-act="pickItem" data-type="course">${ICON.plus}<span>New course</span></button><button class="btn purple" data-act="practice">${ICON.flag}<span>Practice</span></button></div>`+
+  return{title:'Courses',html:paused+`<button class="arch-entry" data-act="openArchitect"><span class="arch-entry-icon">${ICON.flag}</span><span><b>Course Architect</b><small>Hole library and custom courses</small></span><span aria-hidden="true">›</span></button>
+   <div class="btnrow"><button class="btn green" data-act="pickItem" data-type="course">${ICON.plus}<span>New course</span></button><button class="btn purple" data-act="practice">${ICON.flag}<span>Practice</span></button></div>`+
    (list.length?`<div class="list">${cards}</div>`:`<div class="empty"><img alt="" src="${thumb('course','classic',96)}"><p>No courses yet. Build one on a glowing lot and guests will start arriving by ferry.</p></div>`)};}},
  course:{live:true,render(o){const c=park.courses.get(o.id);if(!c)return null;const obj=objOfCourse(c);if(obj&&(!UI.sel||UI.sel.o!==obj))UI.sel={o:obj};const th=THEMES[c.theme];
   const st=c.broken?['repair','Under repair']:!c.open?['closed','Closed']:['open','Open'];const val=courseValue(c);const locked=CourseRound.locked(c),lock=locked?'aria-disabled="true"':'';
+  const hosted=Architect.hosted(c);
   const holes=c.holes.map((h,i)=>`<li class="hole"><img alt="" src="${holeThumb(h,64)}"><span class="hm"><b>${i+1}. ${esc(h.name)}</b><small>Par ${h.par}${h.best?`, your best ${h.best}`:''}${h.ach&&h.ach.hio?' ⛳':''}</small></span><button class="btn ghost xs practice-hole" data-act="holePlay" data-id="${c.id}" data-i="${i}" aria-label="Practice hole ${i+1}">Practice</button><button class="btn blue xs" data-act="holeEdit" data-id="${c.id}" data-i="${i}" aria-label="Edit hole ${i+1}" ${lock}>${ICON.edit}</button>${c.holes.length>1?`<button class="btn ghost xs" data-act="holeDel" data-id="${c.id}" data-i="${i}" aria-label="Remove hole ${i+1}" ${lock}>${ICON.trash}</button>`:''}</li>`).join('');
   return{title:`<span class="ttl">${esc(c.name)}</span><button class="ibtn sm" data-act="courseRename" data-id="${c.id}" aria-label="Rename course" ${lock}>${ICON.edit}</button>`,
    html:`<div class="chips"><span class="chip zc" style="--c:${th.accent}">${esc(th.name)}</span><span class="chip ${st[0]}">${st[1]}</span>${starsHTML(courseStars(c))}</div>
@@ -4609,6 +5087,7 @@ const SHEETS={
    <div class="cond"><span>Condition ${Math.round(c.cond)}%</span>${barHTML(c.cond,c.cond<45?'bad':c.cond<70?'warn':'')}${c.broken||c.cond<90?`<button class="btn orange xs" data-act="courseRepair" data-id="${c.id}">Service ${fmt$(c.broken?600:250)}</button>`:''}</div>
    ${stepperHTML('Price per round',c.fee,'courseFee',c.id,0,60,`Guests think it's worth about ${fmt$(val)}`)}
    <button class="toggle" role="switch" aria-checked="${c.open}" data-act="courseToggle" data-id="${c.id}"><span>Open for guests</span><i></i></button>
+   ${hosted.length?'<h3>Custom routes from this entrance</h3><div class="arch-courses">'+hosted.map(x=>ArchitectUI.courseCard(x)).join('')+'</div>':''}
    <h3>Holes <small>${c.holes.length} of 9, par ${c.par}</small></h3><ol class="holes">${holes}</ol>
    ${c.holes.length<9?`<button class="rowbtn" data-act="holeAdd" data-id="${c.id}" ${lock}><span class="ri">${ICON.plus}</span><span><b>Add a hole</b><small>${fmt$(holeCost(c))}. More holes earn more per round.</small></span></button>`:''}
    <button class="link danger" data-act="objRemove" ${lock}>Remove this course</button>`};}},
@@ -4708,6 +5187,290 @@ const MiniMap={cv:null,
   const p1=this.pos(...Cam.tileAt(0,0)),p2=this.pos(...Cam.tileAt(Cam.W,0)),p3=this.pos(...Cam.tileAt(Cam.W,Cam.H)),p4=this.pos(...Cam.tileAt(0,Cam.H));
   c.strokeStyle='#ffffff';c.lineWidth=3;c.setLineDash([8,6]);tracePts(c,[p1,p2,p3,p4]);c.stroke();c.setLineDash([]);}};
 
+/* ============================== ARCHITECT WORKSHOP ============================== */
+const ArchitectUI={
+ open(opts={}){UI.openSheet('architect',opts);},
+ opts(){return UI.sheet?.kind==='architect'?UI.sheet.opts:{};},
+ change(opts){Object.assign(this.opts(),opts);UI.renderSheet(false);},
+ flag(theme){return '<img class="arch-emblem" alt="" src="'+imgUrl('logo_'+theme)+'">';},
+ action(text,act,attr='',variant='ghost'){return '<button class="btn '+variant+' xs" data-act="'+act+'" '+attr+'>'+text+'</button>';},
+ render(o){
+  const c=Architect.get(o.id);
+  const title=c?'<span class="ttl">'+esc(c.name)+'</span>':'Course Architect';
+  const tools='<div class="arch-nav">'+this.action('Courses','archHome','',!c&&!o.library?'green':'ghost')+
+   this.action('Hole library','archLibrary','',!c&&o.library?'green':'ghost')+
+   this.action('Prestige','archPrestige','',!c&&o.prestige?'green':'ghost')+'</div>';
+  const body=c?this.course(c,o):o.library?this.library(o):o.prestige?this.prestige():this.home();
+  return{title,html:tools+body,after:b=>this.bind(b,o)};
+ },
+ home(){
+  const courses=[...park.architect.courses.values()].sort((a,b)=>(a.status==='archived')-(b.status==='archived')||b.id-a.id);
+  const active=CourseRound.current;
+  const resume=active&&CourseRound.course?.architect?`<div class="round-summary"><span><b>${esc(CourseRound.course.name)}</b><small>Hole ${active.index+1} of ${active.holeIds.length}</small></span>${this.action('Round options','roundManage')}${this.action('Resume','roundResume','','green')}</div>`:'';
+  return `<div class="arch-cover"><img alt="" src="${Owner.portrait(park.owner.appearance)}"><div><h3>${esc(park.player)}’s workshop</h3><p>Build a route from your park’s holes. Open it to guests from an existing course entrance.</p></div></div>`+resume+
+   '<div class="arch-heading"><h3>Your courses</h3>'+this.action('New custom course','archNew','','green')+'</div>'+
+   (courses.length?'<div class="arch-courses">'+courses.map(c=>this.courseCard(c)).join('')+'</div>':
+    '<p class="arch-empty">Create a course, then choose holes from your library.</p>');
+ },
+ courseCard(c){
+  const status=c.status==='archived'?'Archived':c.status==='draft'?'Draft':!c.ready||!Architect.host(c)?'Needs repair':!c.open?'Closed':Architect.available(c)?'Open':'Under repair';
+  return `<button class="arch-course-card" data-act="archCourse" data-id="${c.id}">${this.flag(c.theme)}<span><b>${esc(c.name)}</b><small>${esc(ARCHITECT_LENGTHS[c.size])} · ${c.holes.length} of ${c.size} holes${c.ready?' · Par '+c.par:''}</small></span><span class="arch-status">${park.architect.featured===c.id?'★ Featured':status}</span></button>`;
+ },
+ course(c,o){
+  const published=c.status==='published',archived=c.status==='archived',host=Architect.host(c),tour=c.ready&&Architect.tour(c);
+  const status=archived?'Archived':published&&(!host||!c.ready)?'Needs repair':published?(c.open?'Open to guests':'Closed to guests'):'Draft';
+  const locked=CourseRound.locked(c);
+  const nav='<div class="arch-nav">'+this.action('Route','archView','data-view="route"',o.view!=='records'?'green':'ghost')+
+   this.action('Records & guests','archView','data-view="records"',o.view==='records'?'green':'ghost')+'</div>';
+  if(o.view==='records')return nav+this.records(c);
+  if(o.choose)return this.library(o,c);
+  const slots=c.slots.map((id,i)=>this.slot(c,id,i)).join('');
+  const empty=c.slots.length<c.size?'<li class="arch-empty">Add '+(c.size-c.slots.length)+' more '+(c.size-c.slots.length===1?'hole':'holes')+' to finish this route.</li>':'';
+  const worlds=c.worlds.map(z=>`<span class="arch-world" style="--world:${THEMES[z].accent}">${this.flag(z)}${esc(THEMES[z].short)}</span>`).join('');
+  const design=`<div class="arch-route"><div class="arch-worlds">${worlds}</div><ol class="arch-slots">${slots}${empty}</ol>
+   ${!locked&&c.slots.length<c.size?this.action('Add from hole library','archChoose','', 'green'):''}</div>`;
+  const checked=park.architect.featured===c.id;
+  const tourBadge=tour?'<span class="arch-medal">★ World Tour</span>':'';
+  return nav+`<div class="arch-overview"><div class="arch-heading"><div><small>${status}</small><h3>${esc(ARCHITECT_LENGTHS[c.size])} course</h3></div>${tourBadge}</div>
+   ${statHTML([['Par',c.par||'–'],['Play time',c.holes.length?'~'+c.minutes+' min':'–'],['Worlds',c.worlds.length],['Variety',c.variety]],4)}
+   <p>${c.ready?this.suitability(c):'Select playable holes to calculate visitor suitability.'}</p></div>
+   <div class="arch-actions">${published&&c.ready&&host?this.action(locked?'Resume round':'Play course','archPlay','', 'green'):''}
+   ${c.ready&&!archived?this.action('Test full route','archTest','',published?'ghost':'green'):''}
+   ${published&&Architect.tournamentReady(c)?this.action('Enter tournament','archTournament'):''}${host?this.action('Visit entrance','archVisit'):''}
+   ${this.action('Rename','archRename')}${this.action('Duplicate','archDuplicate')}</div>
+   ${locked?'<p class="warnbox">Finish or abandon the round before editing this route.</p>':''}
+   <div class="arch-controls"><label>Course length<select id="archLength" ${locked?'disabled':''}>
+   ${Object.entries(ARCHITECT_LENGTHS).map(([n,name])=>`<option value="${n}" ${+n===c.size?'selected':''}>${name} · ${n} holes</option>`).join('')}</select></label>
+   <label>Guest entrance<select id="archHost" ${locked?'disabled':''}><option value="" ${host?'':'selected'}>Choose a course entrance</option>
+   ${Architect.hosts().map(x=>`<option value="${x.id}" ${x===host?'selected':''}>${esc(x.name)} · ${esc(THEMES[x.theme].short)}</option>`).join('')}</select></label></div>
+   ${published&&!host?'<p class="warnbox">Choose a new entrance to reopen this attraction.</p>':''}
+   ${stepperHTML('Guest admission',c.fee,'archFee',c.id,0,60,'Estimated value '+fmt$(courseValue(c)))}
+   <div class="arch-actions">${(!published||!c.open)&&!locked&&c.ready?this.action(published?'Open to guests':'Publish course','archPublish','','green'):''}
+   ${published&&c.open?this.action('Close to guests','archClose'):''}
+   ${published&&c.open&&c.ready&&host?this.action(checked?'Unfeature course':'Feature course','archFeature'):''}
+   ${archived?this.action('Restore draft','archUnarchive'):this.action('Archive','archArchive')}
+   ${this.action('Delete course','archDelete','','red')}</div>
+   <h3>Playing order <small>${c.slots.length} / ${c.size}</small></h3>${design}`;
+ },
+ suitability(c){
+  const par=c.par/c.size;
+  const difficulty=par<2.8?'Easy':par<3.7?'Moderate':'Challenging';
+  const visitors=c.size<=6&&par<3.8?'Good for families and quick rounds':c.size>=9||par>=3.7?'Appeals to experienced golfers':'Suited to casual golfers';
+  return difficulty+' · '+visitors;
+ },
+ slot(c,id,i){
+  const h=Architect.hole(id),available=Architect.eligible(h),lock=CourseRound.locked(c);
+  const attr='data-i="'+i+'"';
+  const controls=lock?'':this.action('↑','archMove',attr+' data-d="-1" aria-label="Move hole '+(i+1)+' up" '+(i===0?'disabled':''))+
+   this.action('↓','archMove',attr+' data-d="1" aria-label="Move hole '+(i+1)+' down" '+(i===c.slots.length-1?'disabled':''))+
+   this.action('Replace','archChoose',attr)+this.action('Remove','archRemove',attr);
+  return `<li class="arch-slot ${available?'':'unavailable'}" style="--world:${h?THEMES[h.theme].accent:'#bc694f'}">
+    <span class="arch-order">${i+1}</span>${h?'<img alt="" src="'+holeThumb(h,44)+'">':''}
+    <div><b>${esc(h?.name||'Missing hole')}</b><small>${available?esc(THEMES[h.theme].short)+' · Par '+h.par:esc(Architect.problem(h))}</small></div>
+    <div class="arch-slot-tools">${available?this.action('Preview','archPreview','data-hole="'+esc(id)+'"'):''}${controls}</div></li>`;
+ },
+ library(o,c=null){
+  const worlds=ZONE_IDS.filter(z=>park.unlocked.has(z));
+  const header=c?`<div class="arch-heading"><h3>${o.replace===undefined?'Choose a hole':'Replace hole '+(o.replace+1)}</h3>${this.action('Back to route','archChooseCancel')}</div>`:
+   `<div class="arch-heading"><h3>Hole library</h3>${this.action('Design a hole','archNewHole','','green')}</div>`;
+  return header+`<div class="arch-filters">
+   <label class="arch-search">Search holes<input id="archSearch" type="search" maxlength="40" value="${esc(o.query||'')}" placeholder="Search by name"></label>
+   <label>World<select id="archWorld"><option value="">All worlds</option>${worlds.map(z=>`<option value="${z}" ${o.world===z?'selected':''}>${esc(THEMES[z].name)}</option>`).join('')}</select></label>
+   <label>Sort<select id="archSort">${[['world','World'],['name','Name'],['par','Par'],['recent','Last edited']].map(([v,label])=>`<option value="${v}" ${o.sort===v?'selected':''}>${label}</option>`).join('')}</select></label>
+   ${c?'':'<label>Status<select id="archStatus"><option value="">All holes</option><option value="built" '+(o.status==='built'?'selected':'')+'>Playable</option><option value="draft" '+(o.status==='draft'?'selected':'')+'>Unavailable</option></select></label>'}</div>
+   <div id="archLibraryList">${this.libraryList(o,c)}</div>`;
+ },
+ libraryList(o,c){
+  const q=(o.query||'').toLocaleLowerCase();
+  const rows=[...park.architect.holes.values()].filter(h=>!h.retired&&(!o.world||h.theme===o.world)&&
+   (!q||h.name.toLocaleLowerCase().includes(q))&&(!c||!c.slots.includes(h.id))&&
+   (c||!o.status||Architect.eligible(h)===(o.status==='built')));
+  const name=(a,b)=>a.name.localeCompare(b.name);
+  rows.sort({par:(a,b)=>a.par-b.par||name(a,b),name,recent:(a,b)=>(b.updated||0)-(a.updated||0)||name(a,b)}[o.sort]||
+   ((a,b)=>ZONE_IDS.indexOf(a.theme)-ZONE_IDS.indexOf(b.theme)||name(a,b)));
+  const start=clamp((o.page||0)*18,0,Math.max(0,(Math.ceil(rows.length/18)-1)*18)),end=Math.min(start+18,rows.length);
+  const cards=rows.slice(start,end).map(h=>{
+   const eligible=Architect.eligible(h),theme=THEMES[h.theme],attr='data-hole="'+esc(h.id)+'"';
+   return `<article class="arch-hole-card" style="--world:${theme.accent}"><div class="arch-preview">
+    <img class="arch-green" alt="" src="${holeThumb(h,68)}">${this.flag(h.theme)}</div><div class="arch-hole-text">
+    <b>${esc(h.name)}</b><small>${esc(theme.short)} · ${eligible?'Par '+h.par:esc(Architect.problem(h))}</small></div>
+    <div class="arch-hole-actions">${eligible?this.action('Preview','archPreview',attr):''}
+    ${c?eligible?this.action('Select','archAdd',attr,'green'):'':this.action('Inspect','archInspect',attr)}</div></article>`;
+  }).join('');
+  return `<p class="arch-count" role="status">${rows.length?(start+1)+'–'+end+' of '+rows.length:'No matching holes'}</p><div class="arch-card-grid">${cards}</div>
+   ${rows.length>18?'<div class="arch-pages">'+this.action('Previous','archPage','data-d="-1" '+(start===0?'disabled':''))+
+    this.action('Next','archPage','data-d="1" '+(end===rows.length?'disabled':''))+'</div>':''}`;
+ },
+ setList(o){
+  const list=$('#archLibraryList');
+  if(list)list.innerHTML=this.libraryList(o,Architect.get(o.id));
+ },
+ bind(b,o){
+  const fields={archSearch:'query',archWorld:'world',archSort:'sort',archStatus:'status'};
+  for(const [id,key] of Object.entries(fields)){
+   const field=$('#'+id,b);if(!field)continue;
+   field.addEventListener(id==='archSearch'?'input':'change',()=>{o[key]=field.value;o.page=0;this.setList(o);});
+  }
+  $('#archLength',b)?.addEventListener('change',event=>{
+   const c=Architect.get(o.id),size=Number(event.target.value);
+   if(c.slots.length>size)UI.toast('Remove extra holes before shortening the course.','warn');
+   else Architect.setSlots(c,c.slots,size);
+   UI.renderSheet(true);
+  });
+  $('#archHost',b)?.addEventListener('change',event=>{Architect.setHost(Architect.get(o.id),Number(event.target.value));UI.renderSheet(true);});
+ },
+ standings(event){
+  const heading=event.rank?'Tournament · Place '+event.rank:'Tournament · Picked up';
+  return '<div class="arch-standings"><h3>'+heading+'</h3><ol>'+event.standings.map((s,i)=>'<li'+(s.owner?' class="owner"':'')+'><span>'+
+   (1+event.standings.slice(0,i).filter(p=>p.strokes<s.strokes).length)+'. '+esc(s.name)+'</span><b>'+s.strokes+'</b></li>').join('')+'</ol></div>';
+ },
+ records(c){
+  const s=c.visitors,avg=s.finished?(s.rating/s.finished).toFixed(1)+' ★':'–';
+  const favorite=Architect.hole(s.favorite);
+  const current=c.revisions.find(r=>r.key===c.key);
+  const revision=c.revisions.slice().reverse().map(r=>{
+   const last=r.recent.at(-1);
+   const rows=r.holes.map(([name,theme,par],i)=>{
+    const [rounds,strokes,best]=r.perHole[i];
+    return '<tr><th scope="row">'+esc(name)+'<small>'+esc(THEMES[theme].short)+'</small></th><td>'+par+'</td><td>'+
+     (last?(last[i+1]<0?'Picked up':Math.abs(last[i+1])):'–')+'</td><td>'+(best||'–')+'</td><td>'+
+     (rounds?(strokes/rounds).toFixed(1):'–')+'</td></tr>';
+   }).join('');
+   return `<details class="arch-history" ${r===current?'open':''}><summary>Revision ${r.n} · ${r.holes.length} holes · Par ${r.par}${r===current?' · Current':''}</summary>
+    ${statHTML([['Best',r.best?r.best.strokes+' · '+CourseRound.signed(r.best.strokes-r.par):'–'],['Rounds',r.played],['Aces',r.aces],['Avg strokes',r.ranked?(r.strokes/r.ranked).toFixed(1):'–']],4)}
+    ${r.last?'<p class="hint">Last completed '+esc(new Date(r.last).toLocaleDateString())+'</p>':''}
+    <div class="scroll"><table class="score round-score"><thead><tr><th>Hole</th><th>Par</th><th>Last</th><th>Best</th><th>Avg</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${r.tournaments?'<p>'+r.tournaments+' tournaments</p>':''}${r.events.length?this.standings(r.events.at(-1)):''}</details>`;
+  }).join('');
+  return `<h3>Visitor performance</h3>${statHTML([['Booked',s.starts],['Finished',s.finished],['Rating',avg],['Revenue',fmt$(c.revTotal)]],4)}
+   <p class="hint">${s.starts?Math.round(s.finished/s.starts*100)+'% finished · '+s.repeat+' replayed · '+s.returned+' returned on a later visit':'Visitor feedback appears after a round.'}</p>
+   ${s.finished?`<p>${s.price} found the fee high · ${s.difficulty} found it challenging · ${s.variety} played a mixed-world route</p>${favorite?'<p>Favorite hole <b>'+esc(favorite.name)+'</b></p>':''}`:''}
+   ${s.days.length?'<details class="arch-history"><summary>Daily guest ratings</summary><ul>'+s.days.slice().reverse().map(([day,n,score])=>'<li>Day '+day+' · '+n+' rounds · '+(score/Math.max(1,n)).toFixed(1)+' ★</li>').join('')+'</ul></details>':''}
+   <h3>Owner scorecards</h3><p class="hint">Changing the hole order, selection or playing geometry starts a new record category. Earlier scorecards stay here.</p>
+   ${revision||'<p class="arch-empty">Play a published course to set its first record.</p>'}`;
+ },
+ prestige(){
+  const awards=Object.values(park.architect.awards);
+  return `<div class="arch-cover"><img alt="" src="${Owner.portrait(park.owner.appearance)}"><div><h3>Park prestige</h3><p>Complete a ranked route through every unlocked world to earn a World Tour trophy.</p></div></div>
+    ${awards.length?'<ul class="arch-awards">'+awards.map(a=>'<li><span>★</span><div><b>'+esc(a.name)+'</b><small>Earned on day '+a.day+'</small></div></li>').join('')+'</ul>':'<p class="arch-empty">Your first trophy is earned by publishing a course.</p>'}`;
+ },
+ inspect(h){
+  const theme=THEMES[h.theme],site=Architect.physical(h.site);
+  UI.modal(`<div class="arch-inspect-head"><img alt="" src="${holeThumb(h,96)}"><div><h2>${esc(h.name)}</h2><p>${esc(theme.name)} · ${esc(site?.name||'Hole library')}</p></div></div>
+   ${statHTML([['Par',h.par||'–'],['Best',h.best||'–'],['Routes',Architect.referenceCount(h.id)],['Rounds',h.rounds||0]],4)}
+   <p>${esc(Architect.problem(h)||'Playable')} · Revision ${h.rev}</p>
+   ${h.rounds?'<p>Average '+((h.strokes||0)/h.rounds).toFixed(1)+' strokes · '+(h.aces||0)+' aces</p>':''}
+   ${h.updated?'<p>Last edited '+esc(new Date(h.updated).toLocaleDateString())+'</p>':''}
+   ${h.draft?'<p>Construction costs '+fmt$(Math.round(ITEMS.course.perHole*theme.mult))+'.</p>':''}
+   <div class="mbtns">${this.action('Close','modalCancel')}${this.action('Edit hole','archEditHole','data-hole="'+esc(h.id)+'"','green')}
+   ${h.site===null?this.action('Retire hole','archRetire','data-hole="'+esc(h.id)+'"','red'):''}</div>`,'arch-modal');
+ }
+};
+SHEETS.architect={render(o){return ArchitectUI.render(o);}};
+Object.assign(Actions,{
+ openArchitect(){ArchitectUI.open();},
+ archHome(){ArchitectUI.open();},
+ archLibrary(){ArchitectUI.open({library:true});},
+ archPrestige(){ArchitectUI.open({prestige:true});},
+ archNew(){
+  UI.ask('Name your custom course','',name=>{const c=Architect.makeCourse(name);Save.now(false);ArchitectUI.open({id:c.id});},36);
+ },
+ archCourse(el){ArchitectUI.open({id:+el.dataset.id});},
+ archView(el){ArchitectUI.change({view:el.dataset.view,choose:false});},
+ archRename(){
+  const c=Architect.get(ArchitectUI.opts().id);
+  if(c)UI.ask('Rename course',c.name,name=>{c.name=architectName(name,c.name);Save.now(false);UI.renderSheet(true);},36);
+ },
+ archDuplicate(){const c=Architect.get(ArchitectUI.opts().id);if(c)ArchitectUI.open({id:Architect.duplicate(c).id});},
+ archChoose(el){ArchitectUI.change({choose:true,replace:el.dataset.i===undefined?undefined:+el.dataset.i,page:0,query:'',world:''});},
+ archChooseCancel(){ArchitectUI.change({choose:false,replace:undefined});},
+ archPage(el){const o=ArchitectUI.opts();o.page=Math.max(0,(o.page||0)+Number(el.dataset.d));ArchitectUI.setList(o);$('#archSearch')?.focus({preventScroll:true});},
+ archAdd(el){
+  const o=ArchitectUI.opts(),c=Architect.get(o.id),id=el.dataset.hole;
+  if(!c||!Architect.eligible(Architect.hole(id)))return;
+  const slots=c.slots.slice();
+  if(o.replace===undefined)slots.push(id);else if(o.replace>=0&&o.replace<slots.length)slots[o.replace]=id;
+  if(Architect.setSlots(c,slots)){if(slots.length===c.size||o.replace!==undefined)Actions.archChooseCancel();else ArchitectUI.setList(o);}
+ },
+ archMove(el){
+  const c=Architect.get(ArchitectUI.opts().id),i=+el.dataset.i,j=i+Number(el.dataset.d);
+  if(!c||!c.slots[i]||!c.slots[j])return;
+  const slots=c.slots.slice();[slots[i],slots[j]]=[slots[j],slots[i]];
+  if(Architect.setSlots(c,slots))UI.renderSheet(true);
+ },
+ archRemove(el){
+  const c=Architect.get(ArchitectUI.opts().id),i=+el.dataset.i;
+  if(c?.slots[i]&&Architect.setSlots(c,c.slots.filter((_,n)=>n!==i)))UI.renderSheet(true);
+ },
+ archPublish(){const c=Architect.get(ArchitectUI.opts().id);if(c&&Architect.publish(c))UI.renderSheet(true);},
+ archClose(){
+  const c=Architect.get(ArchitectUI.opts().id);
+  if(!c)return;
+  c.open=false;Architect.clearQueues(c);if(park.architect.featured===c.id)park.architect.featured=null;
+  Save.now(false);UI.renderSheet(true);
+ },
+ archArchive(){const c=Architect.get(ArchitectUI.opts().id);if(c&&Architect.archive(c))UI.renderSheet(true);},
+ archUnarchive(){
+  const c=Architect.get(ArchitectUI.opts().id);
+  if(!c||c.status!=='archived'||!Architect.editable(c))return;
+  c.status='draft';Architect.sync(c);Save.now(false);UI.renderSheet(true);
+ },
+ archDelete(){
+  const c=Architect.get(ArchitectUI.opts().id);
+  if(!c||!Architect.editable(c))return;
+  UI.confirm('Delete this course?','The route and its scorecards will be deleted. Your holes will stay in the library.','Delete course',()=>{
+   if(Architect.delete(c))ArchitectUI.open();
+  });
+ },
+ archFeature(){
+  const c=Architect.get(ArchitectUI.opts().id);
+  if(!c||!park.courses.has(c.id)||!Architect.available(c))return;
+  park.architect.featured=park.architect.featured===c.id?null:c.id;Save.now(false);UI.renderSheet(true);
+ },
+ archFee(el){const c=Architect.get(+el.dataset.id);if(c){c.fee=stepFee(c.fee,+el.dataset.d,0,60);Save.now(false);UI.renderSheet(true);}},
+ archPlay(){const c=Architect.get(ArchitectUI.opts().id);if(CourseRound.locked(c))Actions.roundResume();else if(c)Architect.begin(c);},
+ archVisit(){
+  const c=Architect.get(ArchitectUI.opts().id),site=c&&Architect.host(c),o=site&&objOfCourse(site);
+  if(!o)return;
+  if(Owner.walking()){UI.closeSheet();Owner.approach({o});}
+  else Actions.courseOpen({dataset:{id:site.id}});
+ },
+ archTest(){const c=Architect.get(ArchitectUI.opts().id);if(c)Architect.begin(c,'test');},
+ archTournament(){
+  const c=Architect.get(ArchitectUI.opts().id);
+  if(!c||!Architect.tournamentReady(c))return;
+  UI.modal(`<h2>${esc(c.name)} tournament</h2><p>${esc(ARCHITECT_LENGTHS[c.size])} · ${c.size} holes · Par ${c.par}</p>
+    <p>Play a scored round against six simulated park golfers. First place earns recognition in park prestige.</p>
+    <div class="mbtns">${ArchitectUI.action('Cancel','modalCancel')}${ArchitectUI.action('Start tournament','archStartTournament','data-id="'+c.id+'"','green')}</div>`);
+ },
+ archStartTournament(el){const c=Architect.get(+el.dataset.id);UI.closeModal();if(c)Architect.begin(c,'tournament');},
+ archPreview(el){const h=Architect.hole(el.dataset.hole);if(Architect.eligible(h))Golf.open({hole:h,mode:'practice',returnSheet:{...ArchitectUI.opts()}});},
+ archInspect(el){const h=Architect.hole(el.dataset.hole);if(h&&!h.retired)ArchitectUI.inspect(h);},
+ archNewHole(){
+  UI.modal('<h2>Choose a world</h2><div class="arch-world-choices">'+ZONE_IDS.filter(z=>park.unlocked.has(z)).map(z=>
+   '<button class="arch-world-choice" data-act="archCreateHole" data-theme="'+z+'">'+ArchitectUI.flag(z)+'<span>'+esc(THEMES[z].name)+'</span></button>').join('')+
+   '</div><div class="mbtns">'+ArchitectUI.action('Cancel','modalCancel')+'</div>','arch-modal');
+ },
+ archCreateHole(el){
+  UI.closeModal();const h=Architect.createHole(el.dataset.theme);
+  if(h)Golf.open({hole:h,mode:'edit',library:h,returnSheet:{library:true}});
+ },
+ archEditHole(el){
+  const h=Architect.hole(el.dataset.hole);
+  if(!h||h.retired||!park.unlocked.has(h.theme)||Architect.lockedHole(h))return;
+  UI.closeModal();Golf.open({hole:h,mode:'edit',library:h,returnSheet:{...ArchitectUI.opts()}});
+ },
+ archRetire(el){
+  const h=Architect.hole(el.dataset.hole);
+  if(!h||h.site!==null||Architect.lockedHole(h))return;
+  UI.confirm('Retire this hole?','Courses that use this hole will keep their route and need a replacement.','Retire hole',()=>{
+   if(Architect.retire(h))UI.renderSheet(true);
+  });
+ },
+ archSaveHoleDraft(){Editor.save(false);},
+ skipWorld(){$('#gIntro').hidden=true;}
+});
+
 /* ============================== SAVING ============================== */
 const SAVE_KEY='minigolf-world-v2',SAVE_VER=2;
 const SAVE_BACKUP_KEY=SAVE_KEY+'-previous',SAVE_RECOVERY_KEY=SAVE_KEY+'-recovery';
@@ -4726,11 +5489,79 @@ const RLE={enc(str){let o='',i=0;while(i<str.length){const ch=str[i];let j=i+1;w
  },
  grid(a,max){let s='';for(let i=0;i<a.length;i++)s+=String.fromCharCode(97+Math.min(max,a[i]));return this.enc(s);},
  ungrid(str,a){const s=this.dec(str);for(let i=0;i<a.length;i++)a[i]=i<s.length?Math.max(0,s.charCodeAt(i)-97):0;}};
-const packHole=h=>{const o={i:h.id,n:h.name,t:RLE.enc(h.t),o:h.o.map(q=>q.d!==undefined?[q.k,q.x,q.y,q.d]:q.id!==undefined?[q.k,q.x,q.y,'#'+q.id]:[q.k,q.x,q.y]),tee:h.tee,cup:h.cup};if(h.best)o.b=h.best;if(h.ach&&Object.keys(h.ach).length)o.a=h.ach;if(h.custom)o.c=1;return o;};
-const unpackHole=h=>({id:typeof h.i==='string'?h.i:undefined,n:h.n,t:/[0-9]/.test(h.t)?RLE.dec(h.t,GW*GH):h.t,o:(h.o||[]).map(q=>Array.isArray(q)?(q.length<4?{k:q[0],x:q[1],y:q[2]}:typeof q[3]==='string'&&q[3][0]==='#'?{k:q[0],x:q[1],y:q[2],id:+q[3].slice(1)}:{k:q[0],x:q[1],y:q[2],d:q[3]}):q),tee:h.tee,cup:h.cup,best:h.b??h.best??null,ach:h.a||h.ach||{},custom:!!(h.c||h.custom)});
+const packHole=h=>{const o={i:h.id,n:h.name,t:RLE.enc(h.t),o:h.o.map(q=>q.d!==undefined?[q.k,q.x,q.y,q.d]:q.id!==undefined?[q.k,q.x,q.y,'#'+q.id]:[q.k,q.x,q.y]),tee:h.tee,cup:h.cup};if(h.best)o.b=h.best;if(h.ach&&Object.keys(h.ach).length)o.a=h.ach;if(h.custom)o.c=1;
+ if(h.rev>1||h.updated||h.draft||h.retired||h.rounds||h.independent)o.m=[h.rev||1,h.updated||0,+!!h.draft,+!!h.retired,h.rounds||0,h.strokes||0,h.aces||0,+!!h.independent];return o;};
+const unpackHole=h=>({id:architectReference(h.i)?h.i:undefined,n:h.n,t:/[0-9]/.test(h.t)?RLE.dec(h.t,GW*GH):h.t,o:(h.o||[]).map(q=>Array.isArray(q)?(q.length<4?{k:q[0],x:q[1],y:q[2]}:typeof q[3]==='string'&&q[3][0]==='#'?{k:q[0],x:q[1],y:q[2],id:+q[3].slice(1)}:{k:q[0],x:q[1],y:q[2],d:q[3]}):q),tee:h.tee,cup:h.cup,best:h.b??h.best??null,ach:h.a||h.ach||{},custom:!!(h.c||h.custom),
+ rev:architectCount(h.m?.[0])||1,updated:architectCount(h.m?.[1],Number.MAX_SAFE_INTEGER),draft:h.m?.[2]===1,retired:h.m?.[3]===1,
+ rounds:architectCount(h.m?.[4]),strokes:architectCount(h.m?.[5]),aces:architectCount(h.m?.[6]),independent:h.m?.[7]===1});
+const savePoint=p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isInteger(n)&&n>=0&&n<(i?GH:GW));
+function validSavedHole(h){
+ if(!h||typeof h.t!=='string'||h.t.length>GW*GH*3||!savePoint(h.tee)||!savePoint(h.cup)||h.o!=null&&!Array.isArray(h.o))return false;
+ const tiles=RLE.dec(h.t,GW*GH);
+ return tiles.length===GW*GH&&!/[^.gsh#^<>vi]/.test(tiles);
+}
+function packArchitect(p){
+ const a=p.architect,holes=[...a.holes.values()].filter(h=>h.site===null);
+ const courses=[...a.courses.values()];
+ if(!holes.length&&!courses.length&&!Object.keys(a.awards).length)return undefined;
+ return{v:1,holes:holes.map(h=>({z:h.theme,...packHole(h)})),courses:courses.map(c=>({
+  id:c.id,name:c.name,size:c.size,status:c.status,slots:c.slots,host:c.host,open:c.open,fee:c.fee,
+  plays:c.plays,playsToday:c.playsToday,revToday:c.revToday,revTotal:c.revTotal,lastEventDay:c.lastEventDay,
+  visitors:c.visitors,favorites:c.favorites&&Object.keys(c.favorites).length?c.favorites:undefined,revisions:c.revisions
+ })),featured:a.featured,awards:a.awards,returns:a.returns.length?a.returns:undefined};
+}
+function restoreArchitect(data){
+ if(!data||data.v!==1)return;
+ for(const row of Array.isArray(data.holes)?data.holes:[]){
+  if(!validSavedHole(row)||!Object.hasOwn(THEMES,row.z)||!architectReference(row.i)||Architect.hole(row.i)||
+   (row.o?.length||0)>GW*GH)continue;
+  const raw=unpackHole(row);
+  raw.o=raw.o.filter(o=>o&&savePoint([o.x,o.y])&&['bump','post','mill','move','boost','well','port'].includes(o.k)&&
+   (o.k!=='boost'||Number.isInteger(o.d)&&o.d>=0&&o.d<4)&&
+   (o.k!=='move'||o.d==='x'||o.d==='y')&&(o.k!=='port'||o.id===0||o.id===1));
+  const h=finishHole({...raw,name:architectName(row.n,'Custom hole',28),theme:row.z});
+  h.ok=!Architect.issue(h);Architect.register(h);
+ }
+ for(const raw of Array.isArray(data.courses)?data.courses:[]){
+  if(!raw||!Number.isSafeInteger(raw.id)||raw.id<1||raw.id>1e9||park.courses.has(raw.id)||Architect.get(raw.id))continue;
+  const size=Object.hasOwn(ARCHITECT_LENGTHS,raw.size)?Number(raw.size):3;
+  const c={id:raw.id,architect:true,name:architectName(raw.name,'Custom course'),size,
+   status:['draft','published','archived'].includes(raw.status)?raw.status:'draft',
+   slots:(Array.isArray(raw.slots)?raw.slots:[]).slice(0,size).map((id,i)=>architectReference(id)?id:'unavailable-'+i),
+   host:Number.isSafeInteger(raw.host)?raw.host:null,open:raw.open===true,fee:architectCount(raw.fee,60),
+   plays:architectCount(raw.plays),playsToday:architectCount(raw.playsToday),revToday:architectCount(raw.revToday),
+   revTotal:architectCount(raw.revTotal),lastEventDay:architectCount(raw.lastEventDay),playingN:0,revisions:[],visitors:architectStats(),cond:100,broken:false};
+  for(const key of ['starts','finished','repeat','returned','rating','price','difficulty','variety'])c.visitors[key]=architectCount(raw.visitors?.[key]);
+  c.visitors.favorite=architectReference(raw.visitors?.favorite)?raw.visitors.favorite:null;
+  c.visitors.days=(Array.isArray(raw.visitors?.days)?raw.visitors.days:[]).filter(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)).slice(-14);
+  c.favorites=Object.fromEntries(Object.entries(raw.favorites||{}).filter(([id,n])=>architectReference(id)&&Number.isFinite(n)).map(([id,n])=>[id,architectCount(n)]));
+  for(const record of Array.isArray(raw.revisions)?raw.revisions:[]){
+   if(!record||typeof record.key!=='string'||record.key.length>1400||!Array.isArray(record.holes)||
+    record.holes.length>18||record.holes.some(h=>!Array.isArray(h)||!Object.hasOwn(THEMES,h[1])||!Number.isFinite(h[2])))continue;
+   const r={...record,holes:record.holes.map(h=>[architectName(h[0],'Hole',28),h[1],architectCount(h[2],12)]),
+    recent:(Array.isArray(record.recent)?record.recent:[]).filter(a=>Array.isArray(a)&&a.length===record.holes.length+1&&a.every(Number.isFinite)).slice(-10),
+    events:(Array.isArray(record.events)?record.events:[]).filter(a=>a&&Number.isFinite(a.day)&&Array.isArray(a.standings)&&a.standings.length<=7&&
+     a.standings.every(s=>s&&typeof s.name==='string'&&Number.isFinite(s.strokes))).slice(-5)};
+   for(const key of ['n','par','played','ranked','strokes','aces','tournaments','lastEventDay'])r[key]=architectCount(record[key]);
+   r.last=architectCount(record.last,Number.MAX_SAFE_INTEGER);
+   r.perHole=r.holes.map((_,i)=>[0,1,2,3].map(j=>architectCount(record.perHole?.[i]?.[j])));
+   if(!Number.isFinite(r.best?.strokes)||r.best.strokes<1)r.best=null;
+   c.revisions.push(r);
+  }
+  park.nextId=Math.max(park.nextId,c.id+1);park.architect.courses.set(c.id,c);Architect.sync(c);
+ }
+ if(park.courses.get(data.featured)?.architect)park.architect.featured=data.featured;
+ park.architect.returns=(Array.isArray(data.returns)?data.returns:[]).filter(entry=>
+  Array.isArray(entry)&&entry.length===5&&Number.isInteger(entry[0])&&Number.isSafeInteger(entry[1])&&
+  Number.isInteger(entry[2])&&!!LOOKS[entry[2]]&&[2,3,4].includes(entry[3])&&typeof entry[4]==='string'
+ ).slice(0,40).map(([day,id,look,pref,name])=>[day,id,look,pref,name.slice(0,30)]);
+ for(const [key,value] of Object.entries(data.awards||{})){
+  if(/^[\w:/-]{1,160}$/.test(key)&&value&&typeof value.name==='string')
+   Object.defineProperty(park.architect.awards,key,{value:{name:value.name.slice(0,72),day:architectCount(value.day)},enumerable:true});
+ }
+}
 const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,again:null,cloudData:null,localData:null,invalidLocal:null,
  validate(d){
-  const point=p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isInteger(n)&&n>=0&&n<(i?GH:GW));
   if(!d||d.v!==SAVE_VER||typeof d.name!=='string'||typeof d.player!=='string'||typeof d.path!=='string'||
    /[^a-b0-9]/.test(d.path)||RLE.dec(d.path).length!==MAP*MAP||
    !Number.isFinite(d.money)||!Number.isFinite(d.day)||!Number.isFinite(d.minute)||
@@ -4741,7 +5572,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
   for(const c of d.courses){
    if(!c||!Object.hasOwn(THEMES,c.theme)||!Array.isArray(c.holes)||c.holes.length<1||c.holes.length>9)throw new Error('Save has an invalid course');
    for(const h of c.holes){
-    if(!h||typeof h.t!=='string'||!point(h.tee)||!point(h.cup))throw new Error('Save has an invalid hole');
+    if(!validSavedHole(h))throw new Error('Save has an invalid hole');
     const tiles=RLE.dec(h.t,GW*GH);
     if(tiles.length!==GW*GH||/[^.gsh#^<>vi]/.test(tiles)||
      !playable(tiles[h.tee[1]*GW+h.tee[0]])||!playable(tiles[h.cup[1]*GW+h.cup[0]]))throw new Error('Save has an invalid hole layout');
@@ -4760,7 +5591,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
    mode:p.owner.mode,dir:p.owner.dir,flip:p.owner.flip,petFollow:p.owner.petFollow},diff:p.diff,money:Math.round(p.money),day:p.day,minute:Math.round(p.minute),weather:p.weather,entryFee:p.entryFee,xp:Math.round(p.xp),level:p.level,
    rating:{sum:+p.rating.sum.toFixed(2),n:+p.rating.n.toFixed(2)},stats:p.stats,fin:p.fin,quest:p.quest,marketing:p.marketing,pet:{kind:p.pet.kind,breed:p.pet.breed,name:p.pet.name,collar:p.pet.collar,x:+p.pet.x.toFixed(2),y:+p.pet.y.toFixed(2),hearts:p.pet.hearts,lv:p.pet.lv||1},
    tutorial:p.tutorial,settings:p.settings,nextId:p.nextId,unlocked:[...p.unlocked],feed:p.feed.slice(0,20),round:p.round,guestsN:p.guests.length,playMs:Math.round(p.playMs),path,litter:lit,objects:objs,
-   courses:[...p.courses.values()].map(c=>({id:c.id,objId:c.objId,name:c.name,theme:c.theme,fee:c.fee,open:c.open,cond:Math.round(c.cond),broken:c.broken,plays:c.plays,revTotal:c.revTotal,playsToday:c.playsToday,revToday:c.revToday,record:c.record||undefined,
+   architect:packArchitect(p),courses:[...p.courses.values()].filter(c=>!c.architect).map(c=>({id:c.id,objId:c.objId,name:c.name,theme:c.theme,fee:c.fee,open:c.open,cond:Math.round(c.cond),broken:c.broken,plays:c.plays,revTotal:c.revTotal,playsToday:c.playsToday,revToday:c.revToday,record:c.record||undefined,
     holes:c.holes.map(packHole)})),
    staff:p.staff.map(s=>[s.id,s.role,s.name])};},
  restore(d){
@@ -4782,6 +5613,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
   for(const e of d.objects||[]){const[id,type,x,y,th,v,nat,price]=e;const theme=typeof th==='number'?ZONE_IDS[th]:th;if(!Object.hasOwn(ITEMS,type)||type==='gate')continue;let clash=false;const it=ITEMS[type];for(let j=0;j<it.h;j++)for(let i=0;i<it.w;i++)if(!inMap(x+i,y+j)||p.occ[idx(x+i,y+j)]>=0)clash=true;if(clash)continue;
    placeObject(type,x,y,{id,theme,v,nat:!!nat,free:true,data:price!==undefined?{price}:{}});}
   for(const c of d.courses||[]){if(p.objects.has(c.objId)&&c.holes&&c.holes.length)restoreCourse(Object.assign({},c,{holes:c.holes.map(unpackHole)}));}
+  restoreArchitect(d.architect);
   p.round=CourseRound.restore(d.round);
   for(const o of[...p.objects.values()])if(o.type==='course'&&!courseOf(o))removeObject(o,false);
   for(const[id,role,name]of d.staff||[]){if(!STAFF[role])continue;const s=hireStaffQuiet(role,name,id);}
@@ -4789,7 +5621,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
   Owner.reset();Owner.recover();Nav.rebuild();Render.prepare();this.warmStart(Math.min(d.guestsN||0,140));
   return p;},
  warmStart(n){if(n<=0||park.minute>=GATES_CLOSE)return;const tiles=[];const f=Nav.gateF;for(let i=0;i<MAP*MAP;i++)if(park.path[i]&&f&&f[i]>2&&zoneAt(i%MAP,(i/MAP)|0))tiles.push(i);if(!tiles.length)return;
-  for(let k=0;k<n;k++){spawnGuest();const g=park.guests[park.guests.length-1];const t=rpick(tiles);g.ix=g.nx=t%MAP;g.iy=g.ny=(t/MAP)|0;g.x=g.ix+.5+g.ox;g.y=g.iy+.5+g.oy;g.state='idle';g.timer=rrange(.1,2);g.enter=park.minute-rint(10,120);g.money=rint(15,90);}},
+  for(let k=0;k<n;k++){spawnGuest(false);const g=park.guests[park.guests.length-1];const t=rpick(tiles);g.ix=g.nx=t%MAP;g.iy=g.ny=(t/MAP)|0;g.x=g.ix+.5+g.ox;g.y=g.iy+.5+g.oy;g.state='idle';g.timer=rrange(.1,2);g.enter=park.minute-rint(10,120);g.money=rint(15,90);}},
  local(data){
   try{
    const blob=JSON.stringify(data);

@@ -1,7 +1,7 @@
 /* Each build stages a complete shell before replacing the previous worker. */
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = 'minigolf-world-pwa:' + SCOPE.href + ':';
-const CACHE = PREFIX + '7da4e46a39b07fb5';
+const CACHE = PREFIX + 'a3e11dfcaf9dc11e';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icons/icon-180.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png',

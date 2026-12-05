@@ -1,5 +1,12 @@
 # Changelog
 
+## Course Architect
+
+- Added a searchable hole library, independent hole drafts and cross-world routes of 3, 6, 9 and 18 holes.
+- Added custom course publication through existing entrances, shared guest capacity, visitor feedback and featured attractions.
+- Added full-route tests, themed transitions, revision scorecards, World Tour trophies and offline tournaments.
+- Preserved the original v2 park, owner and active round data. Unavailable holes and entrances leave routes open for repair in the workshop.
+
 ## 2.1, December 2026: the complete package
 
 **Fixes**
