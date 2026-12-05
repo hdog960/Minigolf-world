@@ -28,6 +28,14 @@ const Tutor={i:-1,spot:null,
 const App={mode:'title',speed:1,speedIdx:1,paused:false,modalOpen:false,last:0,tick:0,slow:0,demo:false,demoDir:1,demoLeg:0,demoT:0,
  boot(hot){
   for(const k in ASSETS){const im=new Image();im.decoding='async';im.src=ASSETS[k];IMG[k]=im;}
+  for(const theme of ZONE_IDS){
+   const art=resortAsset(theme);
+   if(art)art.onload=()=>{Spr.clear('resort:'+theme);Golf.stat=null;};
+   const detail=resortDetail(theme),[kind]=RESORT_PROPS[theme];
+   if(detail)detail.onload=()=>{Spr.clear('o:'+kind+':');Spr.clear('sh:'+kind+':');_thumbs.clear();Golf.stat=null;};
+   const ground=resortGround(theme);
+   if(ground)ground.onload=()=>{if(Golf.hole?.theme===theme)Golf.stat=null;};
+  }
   IMG.logo_classic.onload=()=>Spr.clear('o:gate');
   Render.init();Input.init();UI.init();Golf.init();Owner.init();
   const setLogo=f=>{const u=titleLogoURL(f);$('#tLogo').src=u;$('#tSheen').style.setProperty('--logo',`url(${u})`);};setLogo();

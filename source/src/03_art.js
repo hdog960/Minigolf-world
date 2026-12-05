@@ -318,7 +318,25 @@ function roofFor(c,t,u,v,du,dv,z,big=1){const b=t.bld;
    const m=v+dv/2;poly(c,[P(u-.08,v+dv+.08,z+3),P(u+du+.08,v+dv+.08,z+3),P(u+du+.08,m,z+20*big+1.5),P(u-.08,m,z+20*big+1.5)],'#f6fbff',OUT);
    for(let i=0;i<8;i++){const p=P(lerp(u,u+du,i/7.5),v+dv+.08,z+3);c.beginPath();c.moveTo(p[0]-1.5,p[1]);c.lineTo(p[0]+1.5,p[1]);c.lineTo(p[0],p[1]+4+(i%3)*1.5);c.closePath();c.fillStyle='#dff4ff';c.fill();}break;}
   case'turret':{roofPyr(c,u-.06,v-.06,du+.12,dv+.12,z,34*big,b.roof);cyl(c,u+du-.1,v+dv-.1,.16,z-6,24,b.wall);cone(c,u+du-.1,v+dv-.1,.21,z+18,20,b.roof);const[fx,fy]=P(u+du-.1,v+dv-.1,z+38);pole(c,fx,fy,9,b.trim,1.4);c.beginPath();c.moveTo(fx+1,fy-9);c.lineTo(fx+9,fy-7);c.lineTo(fx+1,fy-5);c.closePath();fillStroke(c,'#ffd84a',OUT,.6);break;}
-  default:roofGable(c,u-.1,v-.1,du+.2,dv+.2,z,22*big,b.roof,'u',b.wall2);
+  default:{
+   const left=u-.1,right=u+du+.1,back=v-.1,front=v+dv+.1,mid=v+dv*.5,rise=22*big;
+   roofGable(c,left,back,right-left,front-back,z,rise,b.roof,'u',b.wall2);
+   const seam=(a,f)=>P(lerp(left,right,a),lerp(mid,front,f),z+rise*(1-f));
+   if(t.id==='pirate'){
+    for(let i=1;i<10;i++){
+     c.beginPath();c.moveTo(...seam(i/10,.04));c.lineTo(...seam(i/10,.99));
+     c.strokeStyle=i%2?'rgba(44,25,16,.43)':'rgba(248,209,135,.30)';c.lineWidth=.9;c.stroke();
+    }
+   }else{
+    for(let i=1;i<7;i++){
+     const f=i/7;c.beginPath();c.moveTo(...seam(.015,f));c.lineTo(...seam(.985,f));
+     for(let j=1;j<10;j++){const a=(j+(i%2)*.5)/10;c.moveTo(...seam(a,f));c.lineTo(...seam(a,f+.11));}
+     c.strokeStyle='rgba(102,39,28,.35)';c.lineWidth=.75;c.stroke();
+    }
+   }
+   c.beginPath();c.moveTo(...P(left,mid,z+rise));c.lineTo(...P(right,mid,z+rise));
+   c.strokeStyle=shade(b.roof,.30);c.lineWidth=2;c.stroke();
+  }
  }}
 function shopArt(c,o,kind){
  const t=o.t,b=t.bld;

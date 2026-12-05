@@ -231,23 +231,31 @@ const Owner={
  drawGolf(c,golf){
   if(!App.hasPark()||golf.mode!=='round')return;
   const h=golf.hole,cs=golf.cs,[x,y]=golf.shotFrom;
-  const key=h.id+':'+x+':'+y+':'+cs+':'+golf.ox+':'+golf.oy;
+  const key=h.id+':'+x+':'+y+':'+cs+':'+golf.ox+':'+golf.oy+':'+golf.sa;
+  const scale=clamp(cs*.034,.81,2.15);
   if(this.golfPose?.key!==key){
-   const points=[[-.75,.6],[.75,.6],[-1.3,.55],[1.3,.55],[-1.75,.55],[1.75,.55],
-    [-2.15,.55],[2.15,.55],[-.8,1],[.8,1],[0,1.25]];
+   const [bx,by]=golf.screenOf(x,y);
+   const points=[[-.84,.41],[.84,.41],[-1.26,.31],[1.26,.31],[-1.65,.3],[1.65,.3],
+    [-1.42,.83],[1.42,.83],[-2.01,.67],[2.01,.67],[0,1.21],[-2.6,.65],[2.6,.65],
+    [-3.2,.50],[3.2,.50],[-.56,1.85],[.56,1.85],[0,2.28]];
    const spot=points.find(([dx,dy])=>{
-    const u=x+dx,v=y+dy,[sx,sy]=golf.screenOf(u,v);
-    if(sx<9||sx>innerWidth-9||sy<32||sy>innerHeight-25)return false;
-    return [-.22,.22].every(px=>[-.66,.04].every(py=>tAt(h,Math.floor(u+px),Math.floor(v+py))==='.'));
+    const sx=bx+dx*cs,sy=by+dy*cs;
+    if(sx<16||sx>innerWidth-16||sy<scale*36+48||sy>innerHeight-53)return false;
+    return [-10,0,10].every(px=>[-31,-20,-9,2].every(py=>{
+     const [u,v]=golf.cellAt(sx+px*scale,sy+py*scale);
+     return tAt(h,Math.floor(u),Math.floor(v))==='.';
+    }));
    });
-   this.golfPose={key,spot};
+   this.golfPose={key,at:spot?[bx+spot[0]*cs,by+spot[1]*cs,spot[0]>0]:null};
   }
-  const spot=this.golfPose.spot;
-  if(!spot)return;
-  const time=performance.now(),scale=cs*.019;
-  const frame=golf.aim?5:time<golf.swingUntil?6:golf.state==='done'&&!golf.round.results[golf.idx]?.picked?10:4;
-  c.save();c.translate((x+spot[0])*cs,(y+spot[1])*cs);c.scale(spot[0]>0?-scale:scale,scale);
-  drawPerson(c,this.look(park.owner.appearance),frame,0);c.restore();
+  const at=this.golfPose.at;
+  if(!at)return;
+  const frame=golf.aim?5:performance.now()<golf.swingUntil?6:golf.state==='done'&&!golf.round.results[golf.idx]?.picked?10:4;
+  c.setTransform(golf.dpr,0,0,golf.dpr,0,0);
+  const [sx,sy,flip]=at;
+  ell(c,sx,sy,scale*8,scale*3,'rgba(24,40,51,.32)',null);
+  c.save();c.translate(sx,sy);c.scale(flip?-scale:scale,scale);drawPerson(c,this.look(park.owner.appearance),frame,0);c.restore();
+  golf.worldTransform(c);
  },
 
 };

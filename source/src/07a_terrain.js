@@ -47,7 +47,11 @@ const Terrain={CH:8,low:new Map(),hi:new Map(),lowQ:[],stamp:0,maxHi:34,PADX:6,P
      c.globalAlpha=.12+h3*.09;c.drawImage(this.blob(h1>.5?shade(g[2],.08):shade(g[3],-.08)),x-r,y-r*.5,r*2,r);}
     if(hash2(u,v,53)<.18){const[x,y]=P(u+.5,v+.5);const r=60+hash2(u,v,59)*40;c.globalAlpha=.09;c.drawImage(this.blob(shade(g[0],hash2(u,v,61)<.5?-.16:.12)),x-r,y-r*.5,r*2,r);}}
    c.globalAlpha=1;
-   for(const[u,v,z]of land){if(this.isPath(u,v))continue;this.lotMark(c,u,v,z);this.detail(c,u,v,z);}
+   for(const[u,v,z]of land){
+    if(this.isPath(u,v))continue;
+    this.lotMark(c,u,v,z);this.detail(c,u,v,z);
+    if(DIRS.some(([dx,dy])=>this.isPath(u+dx,v+dy)))this.plantingEdge(c,u,v,z);
+   }
    for(const[u,v,z]of land){if(this.isPath(u,v))continue;this.pathAO(c,u,v);}
    for(const[u,v,z]of land)if(this.isPath(u,v))this.path(c,u,v,z);
    for(const[u,v,z]of land)this.beach(c,u,v,z);
@@ -94,14 +98,36 @@ const Terrain={CH:8,low:new Map(),hi:new Map(),lowQ:[],stamp:0,maxHi:34,PADX:6,P
     for(let i=0;i<3;i++){const[x,y]=rp();c.fillStyle='rgba(255,255,255,.95)';c.fillRect(x-1.2,y,2.4,.6);c.fillRect(x-.3,y-.9,.6,2.4);}
     if(r()<.1){const[x,y]=rp();ell(c,x,y,8,3,'rgba(214,240,255,.8)','rgba(150,200,240,.6)',.8);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=.8;c.beginPath();c.moveTo(x-4,y+.5);c.lineTo(x+1,y-1.5);c.stroke();}break;}
   }},
+ plantingEdge(c,u,v,z){
+  const seed=hash2(u,v,177);
+  if(seed>.36)return;
+  const p=RESORT[z],t=THEMES[z];
+  const dir=DIRS.find(([x,y])=>this.isPath(u+x,v+y));
+  const [x,y]=P(u+.5+dir[0]*.23,v+.5+dir[1]*.23);
+  const bed=c.createRadialGradient(x-4,y-3,1,x,y,18);
+  bed.addColorStop(0,rgba(p.cap,.59));bed.addColorStop(.71,rgba(t.path.curb,.41));bed.addColorStop(1,rgba(p.ink,.1));
+  ell(c,x,y,15,6.5,bed,rgba(p.ink,.25),.6);
+  for(let i=0;i<3;i++){
+   const sx=x+(i-1)*7,sy=y-Math.sin(seed*13+i)*2.2;
+   ell(c,sx,sy,3.2,2.0,rgba(p.ink,.54),null);
+   ell(c,sx-1,sy-1,2.2,1.4,i%2?p.stone:p.cap,null);
+  }
+ },
  pathAO(c,u,v){for(let k=0;k<4;k++){const[dx,dy]=DIRS[k];if(!this.isPath(u+dx,v+dy))continue;const[a,b]=TILE_EDGES[k];const pa=P(u+a[0],v+a[1]),pb=P(u+b[0],v+b[1]);const m=P(u+.5,v+.5);
    const g=c.createLinearGradient((pa[0]+pb[0])/2,(pa[1]+pb[1])/2,lerp((pa[0]+pb[0])/2,m[0],.32),lerp((pa[1]+pb[1])/2,m[1],.32));g.addColorStop(0,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;
    c.beginPath();c.moveTo(pa[0],pa[1]);c.lineTo(pb[0],pb[1]);c.lineTo(lerp(pb[0],m[0],.4),lerp(pb[1],m[1],.4));c.lineTo(lerp(pa[0],m[0],.4),lerp(pa[1],m[1],.4));c.closePath();c.fill();}},
  path(c,u,v,z){const t=THEMES[z],p=t.path,r=mulberry32((u*2654435761^v*40503)>>>0);
   c.save();c.beginPath();this.diamond(c,u,v,.9);c.clip();c.fillStyle=p.a;c.fill();
+  const [sx,sy]=P(u,v),soft=c.createLinearGradient(sx-16,sy,sx+16,sy+32);
+  soft.addColorStop(0,rgba('#fff8dd',.22));soft.addColorStop(1,rgba('#1d3045',.16));
+  c.fillStyle=soft;c.fill();
   const Q=(a,b)=>P(u+a,v+b),poly4=(a0,b0,a1,b1,col,st,lw=.7)=>{const q=[Q(a0,b0),Q(a1,b0),Q(a1,b1),Q(a0,b1)];c.beginPath();c.moveTo(q[0][0],q[0][1]);for(let i=1;i<4;i++)c.lineTo(q[i][0],q[i][1]);c.closePath();if(col){c.fillStyle=col;c.fill();}if(st){c.strokeStyle=st;c.lineWidth=lw;c.stroke();}};
   switch(p.style){
-   case'brick':{for(let i=0;i<5;i++)for(let j=0;j<3;j++){const off=(i%2)*.5/3;const a0=j/3+off,a1=a0+1/3;poly4(a0,i/5,Math.min(a1,1.2),(i+1)/5,shade(p.a,(r()-.5)*.14),'rgba(120,60,40,.5)',.7);}break;}
+   case'brick':{for(let i=0;i<3;i++)for(let j=-1;j<3;j++){
+    const off=(i%2)*.25,a0=j*.5+off,a1=a0+.5;
+    if(a1<=0||a0>=1)continue;
+    poly4(a0,i/3,Math.min(a1,1.15),(i+1)/3,shade(p.a,(r()-.5)*.15),'rgba(100,56,46,.36)',.72);
+   }break;}
    case'planks':{for(let i=0;i<5;i++){poly4(i/5,0,(i+1)/5,1,shade(p.a,(r()-.5)*.16),'rgba(70,40,15,.7)',.8);const q=Q(i/5+.1,.15+r()*.1),q2=Q(i/5+.1,.85);c.fillStyle='rgba(50,25,10,.6)';c.fillRect(q[0]-.6,q[1]-.6,1.2,1.2);c.fillRect(q2[0]-.6,q2[1]-.6,1.2,1.2);
      c.strokeStyle='rgba(90,55,25,.25)';c.lineWidth=.6;const g1=Q(i/5+.06,.3+r()*.2),g2=Q(i/5+.06,.7+r()*.2);c.beginPath();c.moveTo(g1[0],g1[1]);c.lineTo(g2[0],g2[1]);c.stroke();}break;}
    case'basalt':{const cells=[[.25,.25],[.75,.25],[.25,.75],[.75,.75],[.5,.5],[0,.5],[1,.5],[.5,0],[.5,1]];c.save();c.shadowColor='#ff5a00';c.shadowBlur=3;

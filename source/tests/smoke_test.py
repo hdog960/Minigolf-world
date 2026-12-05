@@ -91,8 +91,8 @@ async def main():
         await page.wait_for_timeout(2600)       # let the hole intro card fade
         box = await page.locator('#gcv').bounding_box()
         tee = await ev("(()=>{const b=Golf.ball;return Golf.screenOf(b.x,b.y);})()")
-        cup = await ev("[Golf.hole.cup[0]+.5,Golf.hole.cup[1]+.5,Golf.ball.x,Golf.ball.y]")
-        dx, dy = cup[0] - cup[2], cup[1] - cup[3]
+        cup = await ev("Golf.screenOf(Golf.hole.cup[0]+.5,Golf.hole.cup[1]+.5)")
+        dx, dy = cup[0] - tee[0], cup[1] - tee[1]
         n = max(1e-6, (dx * dx + dy * dy) ** .5)
         sx, sy = box['x'] + tee[0], box['y'] + tee[1]
         await page.mouse.move(sx, sy)

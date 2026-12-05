@@ -58,6 +58,34 @@ async def main():
             await check(page,['#gTop [data-act=roundMenu]','#gBot [data-act=toggleGuide]','#gBot [data-act=toggleGolfView]'])
             await page.locator('#gBot [data-act=toggleGolfView]').click()
             assert await page.evaluate("Golf.ys===1")
+            await page.wait_for_function("""ZONE_IDS.every(theme=>[resortAsset(theme),
+                resortDetail(theme),resortGround(theme)].every(asset=>asset?.naturalWidth))""")
+            await page.evaluate("""() => {
+                const short=innerWidth>innerHeight&&innerHeight<=540;
+                for(const overhead of [false,true]){
+                    park.settings.golfOverhead=overhead;
+                    for(const theme of ZONE_IDS){
+                        // A full custom green is each viewport's hardest framing case.
+                        const hole=finishHole({name:'Full green',t:'g'.repeat(GW*GH),
+                            theme,tee:[0,11],cup:[11,0],o:[{k:'bump',x:3,y:4},{k:'mill',x:7,y:8}]});
+                        Golf.open({mode:'practice',hole});
+                        const top=document.querySelector('#gTop').getBoundingClientRect();
+                        const bottom=document.querySelector('#gBot').getBoundingClientRect();
+                        const frame=Golf.courseFrame;
+                        const fits=short?frame.left>=top.right&&frame.right<=bottom.left:
+                            frame.top>=top.bottom&&frame.bottom<=bottom.top;
+                        if(!fits)throw Error('Course overlaps controls: '+theme+' '+overhead);
+                        for(const [x,y] of [hole.tee,hole.cup]){
+                            const [sx,sy]=Golf.screenOf(x+.5,y+.5);
+                            const [u,v]=Golf.cellAt(sx,sy);
+                            if(Math.abs(u-x-.5)>1e-8||Math.abs(v-y-.5)>1e-8)
+                                throw Error('Wrong projected tile: '+theme+' '+overhead);
+                        }
+                        Golf.draw();
+                    }
+                }
+                Golf.close();
+            }""")
             assert not errors, errors
             print(f'PASS {args.browser} {browser.version} {width} × {height}',flush=True)
             await context.close()

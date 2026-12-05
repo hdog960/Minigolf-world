@@ -46,6 +46,8 @@ tropical water. Scenic and overhead views share the same authoritative physics. 
 alongside the green where space permits, with a portrait in the golf HUD. See the [style guide](VISUAL_STYLE.md)
 and the [37-image comparison gallery](PLAYTEST.md).
 
+The follow-up graphics overhaul replaces the golf scenes with continuous terrain and low curbs across all eight themes. It also adds park entrances, planting, roof detail and course materials. The revised Opening Drive and Cutlass Curve are captured at matching layouts and screen sizes. The browser layout check now covers every theme in both camera modes, plus all artwork and the full playable grid. The follow-up 45-day soak passed all four gates and reached eight worlds, 567 holes and 74,784 visitors. Foundry v1.0.0 inventoried 54 runtime art files with zero format issues or exact duplicates. [Graphics overhaul gallery](../screenshots/graphics-overhaul)
+
 ## Final integration evidence
 
 - **Original smoke** passed 12 of 12 checks, including actual drag-and-release putting.

@@ -14,6 +14,8 @@ On a physical phone, try portrait and landscape, Home Screen relaunch in airplan
 
 ## Gallery
 
+The graphics update has matching captures of Opening Drive and Cutlass Curve, plus the eight parks and a landscape course view. [Graphics overhaul gallery](../screenshots/graphics-overhaul)
+
 - [Title](../screenshots/playtest/01-title.jpg) · [Owner creator](../screenshots/playtest/02-wizard-you.jpg) · [First day](../screenshots/playtest/06-day-one.jpg)
 - [Building a course](../screenshots/playtest/07-build-sheet.jpg) · [Mature island](../screenshots/playtest/10-island-overview.jpg) · [Owner at the gate](../screenshots/playtest/35-owner-at-the-gate.jpg) · [Pet interaction](../screenshots/playtest/36-owner-pet-interaction.jpg)
 - [Opening Drive](../screenshots/playtest/09-golf.jpg) · [Hole result](../screenshots/playtest/25-first-hole-result.jpg) · [Scorecard](../screenshots/playtest/26-scorecard.jpg)

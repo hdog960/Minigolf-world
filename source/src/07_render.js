@@ -32,11 +32,34 @@ function petAtlas(p){const B=petBreed(p);return Spr.get('pet:'+p.kind+':'+B.id+'
 
 /* ---- the course as seen in the park ---- */
 const PLINTH={classic:['#c9714a','#e8a07c','brick'],pirate:['#8b5a2e','#c08a50','plank'],volcano:['#2e2629','#4a4044','basalt'],space:['#5d667c','#aab4c8','metal'],west:['#9a6232','#c8935a','plank'],arctic:['#a9d4ee','#e6f6ff','ice'],fantasy:['#b6aac4','#e9dff2','stone'],dino:['#6e5434','#9c7a4c','log']};
+const entranceSpots=new WeakMap();
+function courseEntrance(h){
+ const cached=entranceSpots.get(h);
+ if(cached)return cached;
+ const spots=[[.98,.96],[1.06,1.45],[1.48,.83],[.66,.96]];
+ const entrance=spots.find(([u,v])=>{
+  const x=Math.floor(u*3),y=Math.floor(v*3);
+  return [[0,0],[1,0],[0,1],[-1,0],[0,-1]].every(([dx,dy])=>tAt(h,x+dx,y+dy)==='.');
+ })||spots[0];
+ entranceSpots.set(h,entrance);
+ return entrance;
+}
+function courseFacade(theme){
+ return Spr.get('resort:'+theme,128,129,64,117,ctx=>{
+  const material=RESORT[theme];
+  ell(ctx,5,0,35,9,rgba(material.ink,.28),null);
+  if(!resortSprite(ctx,theme,0,2,76,87)){
+   ctx.save();ctx.scale(1.45,1.45);attractionLandmark(ctx,theme,TOYBOX[theme]);ctx.restore();
+  }
+ },2);
+}
 function drawCourseArt(c,crs){
  const th=THEMES[crs.theme],g=th.golf,h=crs.holes[0],Z=7,cs=1/3,r=mulberry32(hashStr(h.t)+(crs.id|0)),pl=PLINTH[crs.theme]||PLINTH.classic;
  // soft ground shadow + plinth
  c.fillStyle='rgba(10,30,20,.22)';tracePts(c,[P(.05,.25),P(4.15,.25),P(4.25,4.3),P(.2,4.2)]);c.fill();
- box(c,.06,.06,3.88,3.88,0,Z,pl[0],{top:g.bg,left:pl[0],right:shade(pl[0],-.25)});
+ const stone=RESORT[crs.theme];
+ box(c,.065,.065,3.87,3.87,-3,Z+3,pl[0],{top:mix(g.bg,stone.land,.54),left:stone.stone,right:shade(stone.stone,-.29)});
+ quad(c,.14,.14,3.72,3.72,Z,rgba(stone.cap,.11),rgba(stone.mark,.36));
  // plinth trim
  const L1=P(.06,3.94,0),L2=P(3.94,3.94,0),L3=P(3.94,.06,0),T1=P(.06,3.94,Z),T2=P(3.94,3.94,Z),T3=P(3.94,.06,Z);
  c.save();tracePts(c,[L1,L2,T2,T1]);c.clip();c.strokeStyle='rgba(0,0,0,.22)';c.lineWidth=.8;
@@ -45,10 +68,15 @@ function drawCourseArt(c,crs){
  else if(pl[2]==='metal'){c.save();c.shadowColor='#38e8ff';c.shadowBlur=4;c.strokeStyle='#38e8ff';c.lineWidth=1.2;c.beginPath();c.moveTo(L1[0],(L1[1]+T1[1])/2);c.lineTo(L2[0],(L2[1]+T2[1])/2);c.stroke();c.restore();}
  else if(pl[2]==='basalt'){c.save();c.shadowColor='#ff6a00';c.shadowBlur=4;c.strokeStyle='#ff7a1a';c.lineWidth=1;c.beginPath();c.moveTo(L1[0],L1[1]-3);c.lineTo(lerp(L1[0],L2[0],.3),L1[1]-4);c.lineTo(lerp(L1[0],L2[0],.6),lerp(L1[1],L2[1],.6)-2);c.stroke();c.restore();}
  c.restore();
- c.strokeStyle=pl[1];c.lineWidth=1.8;c.beginPath();c.moveTo(T1[0],T1[1]);c.lineTo(T2[0],T2[1]);c.lineTo(T3[0],T3[1]);c.stroke();
+ c.strokeStyle=stone.cap;c.lineWidth=2.6;c.beginPath();c.moveTo(T1[0],T1[1]);c.lineTo(T2[0],T2[1]);c.lineTo(T3[0],T3[1]);c.stroke();
  // ground texture on the plinth top
  c.save();tracePts(c,[P(.06,.06,Z),P(3.94,.06,Z),P(3.94,3.94,Z),P(.06,3.94,Z)]);c.clip();
  c.fillStyle=g.bg2;for(let i=0;i<26;i++){const[x,y]=P(.2+r()*3.6,.2+r()*3.6,Z);c.beginPath();c.ellipse(x,y,3+r()*5,1.6+r()*2,0,0,TAU);c.fill();}
+ const [gateU,gateV]=courseEntrance(h);
+ for(let k=0;k<6;k++){
+  const u=gateU+(k-2.5)*.17,v=gateV+.28+Math.abs(k-2.5)*.09;
+  quad(c,u,v,.15,.55,Z+.2,shade(stone.cap,-.10-k%2*.12),rgba(stone.trim,.45));
+ }
  c.restore();
  const hc=HAZ_COL[g.haz];
  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const ch=tAt(h,x,y);if(!playable(ch))continue;let col=(y%2)?g.felt2:g.felt;
@@ -213,7 +241,10 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
   const L=this.list;L.length=0;this.bubbles.length=0;this.lights.length=0;const tod=this.tod();const night=tod.light>0;
   for(const o of park.objects.values()){const wx=(o.x-o.y)*HW,wy=(o.x+o.y)*HH,it=ITEMS[o.type];
    if(wx+o.w*HW+40<x0||wx-o.h*HW-40>x1||wy-it.hgt-60>y1||wy+(o.w+o.h)*HH+12<y0)continue;
-   if(o.type==='course'){L.push({d:o.x+o.y-.5,k:0,o});L.push({d:o.x+o.y+7.4,k:4,o});const crs=courseOf(o);if(crs){const h0=crs.holes[0];for(const m of h0.o)if(m.k==='mill')L.push({d:o.x+o.y+(m.x+m.y+1)/3+.01,k:5,o,m,crs});L.push({d:o.x+o.y+(h0.cup[0]+h0.cup[1]+1)/3+.02,k:8,o,crs});
+   if(o.type==='course'){
+    L.push({d:o.x+o.y-.5,k:0,o});if(z>=.43||UI.sel?.o===o)L.push({d:o.x+o.y+7.4,k:4,o});
+    const crs=courseOf(o);if(crs){const h0=crs.holes[0],[u,v]=courseEntrance(h0);
+     L.push({d:o.x+o.y+u+v+.12,k:11,o,u,v});for(const m of h0.o)if(m.k==='mill')L.push({d:o.x+o.y+(m.x+m.y+1)/3+.01,k:5,o,m,crs});L.push({d:o.x+o.y+(h0.cup[0]+h0.cup[1]+1)/3+.02,k:8,o,crs});
      if(night){this.lights.push({u:o.x+3.78,v:o.y+.22,z:22,s:.55,col:'#ffd27a'});this.lights.push({u:o.x+.22,v:o.y+3.78,z:22,s:.55,col:'#ffd27a'});}}}
    else L.push({d:o.x+o.w/2+o.y+o.h/2,k:1,o});
    if(night&&(it.light||it.cat==='shops'||o.type==='gate'))this.lights.push({u:o.x+o.w/2,v:o.y+o.h/2,z:Math.min(56,it.hgt*.75),s:o.w>1?1.7:1.05,col:(o.theme==='space'||o.theme==='arctic')&&o.type!=='torch'?'#7fe9ff':'#ffc46b',id:o.id});}
@@ -231,6 +262,10 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
   const far=(x,y)=>Math.abs((x-y)*HW-Cam.x)>112/z||Math.abs((x+y)*HH-Cam.y)>150/z;
   for(const e of L){switch(e.k){
    case 0:{const crs=courseOf(e.o);if(!crs)break;const sp=courseSprite(crs);const[wx,wy]=P(e.o.x,e.o.y);this.pop(c,e.o,wx,wy,sp,P(e.o.x+2,e.o.y+2));break;}
+   case 11:{
+    const sp=courseFacade(e.o.theme),[wx,wy]=P(e.o.x+e.u,e.o.y+e.v,7);
+    c.drawImage(sp.cv,wx-sp.ax,wy-sp.ay,sp.w,sp.h);break;
+   }
    case 4:{const crs=courseOf(e.o);if(!crs)break;const sp=signSprite(crs);const[wx,wy]=P(e.o.x+3.85,e.o.y+3.85);c.drawImage(sp.cv,wx-sp.ax,wy-sp.ay,sp.w,sp.h);
     if(crs.broken){const[bx,by]=P(e.o.x+2,e.o.y+2,62+Math.sin(t*4)*4);ell(c,bx,by,11,11,'#ff8c1a','rgba(0,0,0,.5)',1.5);txt(c,'!',bx,by+1,15,'#fff');}break;}
    case 5:{const g=THEMES[e.crs.theme].golf;const[bx,by]=P(e.o.x+(e.m.x+.5)/3,e.o.y+(e.m.y+.5)/3,7+13);const a=t*2.2+e.m.x;c.fillStyle=g.mill[0];c.strokeStyle=OUT;c.lineWidth=.8;
@@ -311,7 +346,7 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
   if(s.state==='work'&&s.role==='mechanic'&&Math.random()<.3)Fx.sparks(s.x,s.y,'#ffe066');},
  owner(c,z){
   const a=park.owner,L=Owner.look(a.appearance),[wx,wy]=P(a.x,a.y);
-  const scale=a.mode==='walk'?1.22:1.08;
+  const scale=a.mode==='walk'?1.42:1.12;
   const frame=a.state==='walk'?Math.floor(a.fr)%4:a.state==='sit'?7:a.state==='interact'?9:a.state==='celebrate'?10:4;
   const jump=a.state==='celebrate'&&motionEnabled()?Math.sin(a.pose/.8*Math.PI)*8:0;
   if(z>=.35){
@@ -319,7 +354,7 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
    c.save();c.translate(wx,wy-jump);c.scale(a.flip?-scale:scale,scale);drawPerson(c,L,frame,a.dir);c.restore();
   }
   if(park.settings.ownerMarker===false)return;
-  const size=1/Math.max(.38,Math.min(1.15,z)),y=wy-(z>=.35?45:22);
+  const size=1/Math.max(.38,Math.min(1.15,z)),y=wy-(z>=.35?43*scale:22);
   ell(c,wx,y,6.5*size,6.5*size,'#017e69','#d6fff4',1.25*size);
   if(a.mode==='walk'&&z>=.72)txt(c,park.player,wx,y-11*size,11*size,'#fff','#194139');
  },
@@ -370,7 +405,17 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
   if(Cam.z>=.45)for(const g of park.guests){if(g.state==='play'||g.state==='sit')continue;tryP(g.x,g.y,{g});}return best;},
  pickObject(sx,sy){const[u,v]=Cam.tileAt(sx,sy);const tx=Math.floor(u),ty=Math.floor(v);let best=null,bd=-1e9;
   if(inMap(tx,ty)){const o=park.occ[idx(tx,ty)];if(o>=0){const ob=park.objects.get(o);if(ob){best=ob;bd=ob.x+ob.w/2+ob.y+ob.h/2-.5;}}}
-  for(const o of park.objects.values()){const it=ITEMS[o.type];if(it.hgt<30||o.type==='course')continue;const[wx,wy]=P(o.x+o.w/2,o.y+o.h/2);const[px,py]=Cam.toScreen(wx,wy);const hw=(o.w+o.h)*HW*.42*Cam.z,ht=it.hgt*.95*Cam.z;
+  for(const o of park.objects.values()){const it=ITEMS[o.type];if(it.hgt<30)continue;
+   if(o.type==='course'){
+    const course=courseOf(o);
+    if(!course)continue;
+    const [u,v]=courseEntrance(course.holes[0]),[px,py]=Cam.toScreen(...P(o.x+u,o.y+v,7));
+    const silhouette=Math.abs(sx-px)<27*Cam.z&&sy>py-74*Cam.z&&sy<py-5*Cam.z;
+    const depth=o.x+o.y+u+v+.12;
+    if(silhouette&&depth>bd){best=o;bd=depth;}
+    continue;
+   }
+   const[wx,wy]=P(o.x+o.w/2,o.y+o.h/2);const[px,py]=Cam.toScreen(wx,wy);const hw=(o.w+o.h)*HW*.42*Cam.z,ht=it.hgt*.95*Cam.z;
    if(sx>px-hw&&sx<px+hw&&sy<py+6*Cam.z&&sy>py-ht){const d=o.x+o.w/2+o.y+o.h/2;if(d>bd){bd=d;best=o;}}}
   return best;},
 };

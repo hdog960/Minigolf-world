@@ -14,17 +14,17 @@ const STAFF_LOOKS={
  mechanic:{skin:'#c08454',hair:'#151313',hs:'short',shirt:'#ff8c1a',st:'overall',pants:'#3a4a6a',shoes:'#2a2a30',hat:{t:'cap',c:'#ff8c1a'},tool:'wrench'},
  entertainer:{mascot:true,shirt:'#2f8df2',skin:'#fff'}};
 const LION_LOOK={skin:'#6e4429',hair:'#17110f',hs:'buzz',shirt:'#d93a36',st:'polo',collar:'#ffffff',pants:'#c8b083',shoes:'#5a3a22',beard:true,badge:true,big:true};
-const OUTP='rgba(40,22,26,.7)';
+const OUTP='rgba(48,42,54,.67)';
 function personShape(c,fill,stroke=OUTP,lw=.8){if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.lineJoin='round';c.stroke();}}
 function limb(c,x0,y0,x1,y1,w,col){c.lineCap='round';c.strokeStyle=OUTP;c.lineWidth=w+1.3;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke();}
 // feet at (0,0). dir: 0 facing the viewer, 1 facing away. frames 0..3 walk, 4 idle, 5/6 putt, 7 sit, 8 sweep
 function drawPerson(c,L,frame,dir){
  const s=L.kid?.74:L.big?1.07:1;c.save();c.scale(s,s);
- ell(c,0,0,6.4,2.6,'rgba(10,24,14,.26)',null);
+ ell(c,1.2,.5,7.7,3.3,'rgba(19,33,29,.19)',null);
  if(L.mascot){drawMascot(c,L,frame,dir);c.restore();return;}
  const walk=frame<4,ph=walk?[0,1,0,-1][frame]:0,sit=frame===7,putt=frame===5||frame===6,sweep=frame===8;
  const bob=walk?(ph===0?-.55:0):0;c.translate(0,bob);
- const hipY=sit?-7.5:-11,shY=sit?-16:-19.6,hy=(sit?-21.4:-25)-(L.kid?.4:0),hr=L.kid?5.6:5.05;
+ const hipY=sit?-7.5:-11,shY=sit?-16:-19.6,hy=(sit?-21.8:-25.8)-(L.kid?.4:0),hr=L.kid?6.1:5.74;
  // legs
  const legW=2.9;
  if(sit){const pc=L.pants;limb(c,-1.8,hipY+1,-2,-3.2,legW,pc);limb(c,1.8,hipY+1,2.1,-3.2,legW,pc);limb(c,-2,-3.2,-2.2,-.8,legW-.4,L.shorts?L.skin:pc);limb(c,2.1,-3.2,2.3,-.8,legW-.4,L.shorts?L.skin:pc);
@@ -83,7 +83,7 @@ function drawHead(c,L,x,y,r,dir){
  if(dir===0){
   // face
   if(L.beard){c.fillStyle=hc;c.beginPath();c.moveTo(x-r+.4,y-.2);c.quadraticCurveTo(x-r+.6,y+r*.95,x,y+r+.5);c.quadraticCurveTo(x+r-.6,y+r*.95,x+r-.4,y-.2);c.lineTo(x+r-1.4,y+.4);c.quadraticCurveTo(x,y+r*.55,x-r+1.4,y+.4);c.closePath();c.fill();c.fillRect(x-1.6,y+1.25,3.2,.85);}
-  c.fillStyle='#1b1414';const ey=y-.15;c.beginPath();c.ellipse(x-1.85,ey,.72,.98,0,0,TAU);c.ellipse(x+1.85,ey,.72,.98,0,0,TAU);c.fill();
+  c.fillStyle='#292538';const ey=y-.19;c.beginPath();c.ellipse(x-1.85,ey,.72,.98,0,0,TAU);c.ellipse(x+1.85,ey,.72,.98,0,0,TAU);c.fill();
   c.fillStyle='#fff';c.beginPath();c.arc(x-2.05,ey-.35,.28,0,TAU);c.arc(x+1.65,ey-.35,.28,0,TAU);c.fill();
   c.fillStyle='rgba(255,110,120,.28)';c.beginPath();c.arc(x-3.1,y+1.5,1,0,TAU);c.arc(x+3.1,y+1.5,1,0,TAU);c.fill();
   c.strokeStyle=L.beard?'#fff':'rgba(90,40,30,.85)';c.lineWidth=.6;c.beginPath();c.arc(x,y+1.45,1.25,.25,Math.PI-.25);c.stroke();
