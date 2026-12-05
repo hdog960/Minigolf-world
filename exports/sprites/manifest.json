@@ -1,0 +1,3715 @@
+{
+ "scale": 3,
+ "tile_size_px": [
+  192,
+  96
+ ],
+ "notes": [
+  "Objects: anchor is the top (north) corner of the footprint diamond, in pixels from the sprite's top-left. Place that point on the top corner of the object's top-left tile.",
+  "Strips: frames run left to right; anchor is the feet point inside each frame."
+ ],
+ "sprites": {
+  "objects/courses/course-classic.png": {
+   "kind": "object",
+   "type": "course",
+   "world": "classic",
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    390,
+    23
+   ]
+  },
+  "objects/courses/course-pirate.png": {
+   "kind": "object",
+   "type": "course",
+   "world": "pirate",
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    390,
+    23
+   ]
+  },
+  "objects/courses/course-volcano.png": {
+   "kind": "object",
+   "type": "course",
+   "world": "volcano",
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    390,
+    23
+   ]
+  },
+  "objects/courses/course-space.png": {
+   "kind": "object",
+   "type": "course",
+   "world": "space",
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    390,
+    23
+   ]
+  },
+  "objects/courses/course-west.png": {
+   "kind": "object",
+   "type": "course",
+   "world": "west",
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    390,
+    23
+   ]
+  },
+  "objects/courses/course-arctic.png": {
+   "kind": "object",
+   "type": "course",
+   "world": "arctic",
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    390,
+    23
+   ]
+  },
+  "objects/courses/course-fantasy.png": {
+   "kind": "object",
+   "type": "course",
+   "world": "fantasy",
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    390,
+    23
+   ]
+  },
+  "objects/courses/course-dino.png": {
+   "kind": "object",
+   "type": "course",
+   "world": "dino",
+   "footprint": [
+    4,
+    4
+   ],
+   "anchor": [
+    390,
+    23
+   ]
+  },
+  "objects/shops/snack-shack-classic.png": {
+   "kind": "object",
+   "type": "snack",
+   "world": "classic",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    190,
+    108
+   ]
+  },
+  "objects/shops/snack-shack-pirate.png": {
+   "kind": "object",
+   "type": "snack",
+   "world": "pirate",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    190,
+    108
+   ]
+  },
+  "objects/shops/snack-shack-volcano.png": {
+   "kind": "object",
+   "type": "snack",
+   "world": "volcano",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    190,
+    77
+   ]
+  },
+  "objects/shops/snack-shack-space.png": {
+   "kind": "object",
+   "type": "snack",
+   "world": "space",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    190,
+    168
+   ]
+  },
+  "objects/shops/snack-shack-west.png": {
+   "kind": "object",
+   "type": "snack",
+   "world": "west",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    190,
+    70
+   ]
+  },
+  "objects/shops/snack-shack-arctic.png": {
+   "kind": "object",
+   "type": "snack",
+   "world": "arctic",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    190,
+    106
+   ]
+  },
+  "objects/shops/snack-shack-fantasy.png": {
+   "kind": "object",
+   "type": "snack",
+   "world": "fantasy",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    190,
+    101
+   ]
+  },
+  "objects/shops/snack-shack-dino.png": {
+   "kind": "object",
+   "type": "snack",
+   "world": "dino",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    190,
+    77
+   ]
+  },
+  "objects/shops/drink-stand-classic.png": {
+   "kind": "object",
+   "type": "drinks",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    119
+   ]
+  },
+  "objects/shops/drink-stand-pirate.png": {
+   "kind": "object",
+   "type": "drinks",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    119
+   ]
+  },
+  "objects/shops/drink-stand-volcano.png": {
+   "kind": "object",
+   "type": "drinks",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    119
+   ]
+  },
+  "objects/shops/drink-stand-space.png": {
+   "kind": "object",
+   "type": "drinks",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    119
+   ]
+  },
+  "objects/shops/drink-stand-west.png": {
+   "kind": "object",
+   "type": "drinks",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    119
+   ]
+  },
+  "objects/shops/drink-stand-arctic.png": {
+   "kind": "object",
+   "type": "drinks",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    119
+   ]
+  },
+  "objects/shops/drink-stand-fantasy.png": {
+   "kind": "object",
+   "type": "drinks",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    119
+   ]
+  },
+  "objects/shops/drink-stand-dino.png": {
+   "kind": "object",
+   "type": "drinks",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    119
+   ]
+  },
+  "objects/shops/ice-cream-cart-classic.png": {
+   "kind": "object",
+   "type": "icecream",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    134
+   ]
+  },
+  "objects/shops/ice-cream-cart-pirate.png": {
+   "kind": "object",
+   "type": "icecream",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    134
+   ]
+  },
+  "objects/shops/ice-cream-cart-volcano.png": {
+   "kind": "object",
+   "type": "icecream",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    134
+   ]
+  },
+  "objects/shops/ice-cream-cart-space.png": {
+   "kind": "object",
+   "type": "icecream",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    134
+   ]
+  },
+  "objects/shops/ice-cream-cart-west.png": {
+   "kind": "object",
+   "type": "icecream",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    134
+   ]
+  },
+  "objects/shops/ice-cream-cart-arctic.png": {
+   "kind": "object",
+   "type": "icecream",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    134
+   ]
+  },
+  "objects/shops/ice-cream-cart-fantasy.png": {
+   "kind": "object",
+   "type": "icecream",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    134
+   ]
+  },
+  "objects/shops/ice-cream-cart-dino.png": {
+   "kind": "object",
+   "type": "icecream",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    134
+   ]
+  },
+  "objects/shops/restrooms-classic.png": {
+   "kind": "object",
+   "type": "restroom",
+   "world": "classic",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    108
+   ]
+  },
+  "objects/shops/restrooms-pirate.png": {
+   "kind": "object",
+   "type": "restroom",
+   "world": "pirate",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    108
+   ]
+  },
+  "objects/shops/restrooms-volcano.png": {
+   "kind": "object",
+   "type": "restroom",
+   "world": "volcano",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    77
+   ]
+  },
+  "objects/shops/restrooms-space.png": {
+   "kind": "object",
+   "type": "restroom",
+   "world": "space",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    168
+   ]
+  },
+  "objects/shops/restrooms-west.png": {
+   "kind": "object",
+   "type": "restroom",
+   "world": "west",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    70
+   ]
+  },
+  "objects/shops/restrooms-arctic.png": {
+   "kind": "object",
+   "type": "restroom",
+   "world": "arctic",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    106
+   ]
+  },
+  "objects/shops/restrooms-fantasy.png": {
+   "kind": "object",
+   "type": "restroom",
+   "world": "fantasy",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    101
+   ]
+  },
+  "objects/shops/restrooms-dino.png": {
+   "kind": "object",
+   "type": "restroom",
+   "world": "dino",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    77
+   ]
+  },
+  "objects/shops/gift-shop-classic.png": {
+   "kind": "object",
+   "type": "gift",
+   "world": "classic",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    108
+   ]
+  },
+  "objects/shops/gift-shop-pirate.png": {
+   "kind": "object",
+   "type": "gift",
+   "world": "pirate",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    108
+   ]
+  },
+  "objects/shops/gift-shop-volcano.png": {
+   "kind": "object",
+   "type": "gift",
+   "world": "volcano",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    77
+   ]
+  },
+  "objects/shops/gift-shop-space.png": {
+   "kind": "object",
+   "type": "gift",
+   "world": "space",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    168
+   ]
+  },
+  "objects/shops/gift-shop-west.png": {
+   "kind": "object",
+   "type": "gift",
+   "world": "west",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    70
+   ]
+  },
+  "objects/shops/gift-shop-arctic.png": {
+   "kind": "object",
+   "type": "gift",
+   "world": "arctic",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    106
+   ]
+  },
+  "objects/shops/gift-shop-fantasy.png": {
+   "kind": "object",
+   "type": "gift",
+   "world": "fantasy",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    101
+   ]
+  },
+  "objects/shops/gift-shop-dino.png": {
+   "kind": "object",
+   "type": "gift",
+   "world": "dino",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    188,
+    77
+   ]
+  },
+  "objects/amenity/bench-classic.png": {
+   "kind": "object",
+   "type": "bench",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    40
+   ]
+  },
+  "objects/amenity/bench-pirate.png": {
+   "kind": "object",
+   "type": "bench",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    40
+   ]
+  },
+  "objects/amenity/bench-volcano.png": {
+   "kind": "object",
+   "type": "bench",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    40
+   ]
+  },
+  "objects/amenity/bench-space.png": {
+   "kind": "object",
+   "type": "bench",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    40
+   ]
+  },
+  "objects/amenity/bench-west.png": {
+   "kind": "object",
+   "type": "bench",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    40
+   ]
+  },
+  "objects/amenity/bench-arctic.png": {
+   "kind": "object",
+   "type": "bench",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    40
+   ]
+  },
+  "objects/amenity/bench-fantasy.png": {
+   "kind": "object",
+   "type": "bench",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    40
+   ]
+  },
+  "objects/amenity/bench-dino.png": {
+   "kind": "object",
+   "type": "bench",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    40
+   ]
+  },
+  "objects/amenity/trash-can-classic.png": {
+   "kind": "object",
+   "type": "bin",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    32
+   ]
+  },
+  "objects/amenity/trash-can-pirate.png": {
+   "kind": "object",
+   "type": "bin",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    32
+   ]
+  },
+  "objects/amenity/trash-can-volcano.png": {
+   "kind": "object",
+   "type": "bin",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    32
+   ]
+  },
+  "objects/amenity/trash-can-space.png": {
+   "kind": "object",
+   "type": "bin",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    32
+   ]
+  },
+  "objects/amenity/trash-can-west.png": {
+   "kind": "object",
+   "type": "bin",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    32
+   ]
+  },
+  "objects/amenity/trash-can-arctic.png": {
+   "kind": "object",
+   "type": "bin",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    32
+   ]
+  },
+  "objects/amenity/trash-can-fantasy.png": {
+   "kind": "object",
+   "type": "bin",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    32
+   ]
+  },
+  "objects/amenity/trash-can-dino.png": {
+   "kind": "object",
+   "type": "bin",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    32
+   ]
+  },
+  "objects/amenity/lamp-post-classic.png": {
+   "kind": "object",
+   "type": "lamp",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    32,
+    155
+   ]
+  },
+  "objects/amenity/lamp-post-pirate.png": {
+   "kind": "object",
+   "type": "lamp",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    28,
+    129
+   ]
+  },
+  "objects/amenity/lamp-post-volcano.png": {
+   "kind": "object",
+   "type": "lamp",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    31,
+    142
+   ]
+  },
+  "objects/amenity/lamp-post-space.png": {
+   "kind": "object",
+   "type": "lamp",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    39,
+    141
+   ]
+  },
+  "objects/amenity/lamp-post-west.png": {
+   "kind": "object",
+   "type": "lamp",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    32,
+    155
+   ]
+  },
+  "objects/amenity/lamp-post-arctic.png": {
+   "kind": "object",
+   "type": "lamp",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    32,
+    155
+   ]
+  },
+  "objects/amenity/lamp-post-fantasy.png": {
+   "kind": "object",
+   "type": "lamp",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    32,
+    155
+   ]
+  },
+  "objects/amenity/lamp-post-dino.png": {
+   "kind": "object",
+   "type": "lamp",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    31,
+    142
+   ]
+  },
+  "objects/decor/oak-tree-1.png": {
+   "kind": "object",
+   "type": "tree",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    68,
+    121
+   ]
+  },
+  "objects/decor/oak-tree-2.png": {
+   "kind": "object",
+   "type": "tree",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    68,
+    121
+   ]
+  },
+  "objects/decor/oak-tree-3.png": {
+   "kind": "object",
+   "type": "tree",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    68,
+    121
+   ]
+  },
+  "objects/decor/oak-tree-4.png": {
+   "kind": "object",
+   "type": "tree",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    68,
+    121
+   ]
+  },
+  "objects/decor/pine-tree-1.png": {
+   "kind": "object",
+   "type": "pine",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    59,
+    117
+   ]
+  },
+  "objects/decor/pine-tree-2.png": {
+   "kind": "object",
+   "type": "pine",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    59,
+    117
+   ]
+  },
+  "objects/decor/pine-tree-3.png": {
+   "kind": "object",
+   "type": "pine",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    59,
+    117
+   ]
+  },
+  "objects/decor/pine-tree-4.png": {
+   "kind": "object",
+   "type": "pine",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    59,
+    117
+   ]
+  },
+  "objects/decor/round-bush-1.png": {
+   "kind": "object",
+   "type": "bush",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    21
+   ]
+  },
+  "objects/decor/round-bush-2.png": {
+   "kind": "object",
+   "type": "bush",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    21
+   ]
+  },
+  "objects/decor/round-bush-3.png": {
+   "kind": "object",
+   "type": "bush",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    21
+   ]
+  },
+  "objects/decor/round-bush-4.png": {
+   "kind": "object",
+   "type": "bush",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    21
+   ]
+  },
+  "objects/decor/flower-bed-1.png": {
+   "kind": "object",
+   "type": "flowers",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    77,
+    15
+   ]
+  },
+  "objects/decor/flower-bed-2.png": {
+   "kind": "object",
+   "type": "flowers",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    77,
+    15
+   ]
+  },
+  "objects/decor/flower-bed-3.png": {
+   "kind": "object",
+   "type": "flowers",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    77,
+    15
+   ]
+  },
+  "objects/decor/flower-bed-4.png": {
+   "kind": "object",
+   "type": "flowers",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    77,
+    15
+   ]
+  },
+  "objects/decor/hedge-1.png": {
+   "kind": "object",
+   "type": "hedge",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    90,
+    45
+   ]
+  },
+  "objects/decor/hedge-2.png": {
+   "kind": "object",
+   "type": "hedge",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    89,
+    45
+   ]
+  },
+  "objects/decor/hedge-3.png": {
+   "kind": "object",
+   "type": "hedge",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    89,
+    45
+   ]
+  },
+  "objects/decor/hedge-4.png": {
+   "kind": "object",
+   "type": "hedge",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    92,
+    45
+   ]
+  },
+  "objects/decor/golden-ball-statue.png": {
+   "kind": "object",
+   "type": "trophy",
+   "world": "classic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    54,
+    86
+   ]
+  },
+  "objects/decor/fountain.png": {
+   "kind": "object",
+   "type": "fountain",
+   "world": "classic",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    135,
+    60
+   ]
+  },
+  "objects/decor/palm-tree-1.png": {
+   "kind": "object",
+   "type": "palm",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    74,
+    160
+   ]
+  },
+  "objects/decor/palm-tree-2.png": {
+   "kind": "object",
+   "type": "palm",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    105,
+    142
+   ]
+  },
+  "objects/decor/palm-tree-3.png": {
+   "kind": "object",
+   "type": "palm",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    74,
+    178
+   ]
+  },
+  "objects/decor/palm-tree-4.png": {
+   "kind": "object",
+   "type": "palm",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    117,
+    154
+   ]
+  },
+  "objects/decor/pirate-flag.png": {
+   "kind": "object",
+   "type": "pflag",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    33,
+    166
+   ]
+  },
+  "objects/decor/treasure-chest.png": {
+   "kind": "object",
+   "type": "chest",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    70
+   ]
+  },
+  "objects/decor/cannon.png": {
+   "kind": "object",
+   "type": "cannon",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    80,
+    32
+   ]
+  },
+  "objects/decor/barrel-stack.png": {
+   "kind": "object",
+   "type": "barrels",
+   "world": "pirate",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    67,
+    61
+   ]
+  },
+  "objects/decor/pirate-ship.png": {
+   "kind": "object",
+   "type": "ship",
+   "world": "pirate",
+   "footprint": [
+    3,
+    3
+   ],
+   "anchor": [
+    203,
+    247
+   ]
+  },
+  "objects/decor/tiki-totem.png": {
+   "kind": "object",
+   "type": "tiki",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    47,
+    128
+   ]
+  },
+  "objects/decor/lava-rock-1.png": {
+   "kind": "object",
+   "type": "lavarock",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    63,
+    15
+   ]
+  },
+  "objects/decor/lava-rock-2.png": {
+   "kind": "object",
+   "type": "lavarock",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    63,
+    15
+   ]
+  },
+  "objects/decor/lava-rock-3.png": {
+   "kind": "object",
+   "type": "lavarock",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    63,
+    15
+   ]
+  },
+  "objects/decor/lava-rock-4.png": {
+   "kind": "object",
+   "type": "lavarock",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    63,
+    15
+   ]
+  },
+  "objects/decor/obsidian-shards.png": {
+   "kind": "object",
+   "type": "obsidian",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    56
+   ]
+  },
+  "objects/decor/tiki-torch.png": {
+   "kind": "object",
+   "type": "torch",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    31,
+    142
+   ]
+  },
+  "objects/decor/steam-vent.png": {
+   "kind": "object",
+   "type": "fumarole",
+   "world": "volcano",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    69,
+    -2
+   ]
+  },
+  "objects/decor/volcano.png": {
+   "kind": "object",
+   "type": "volcano",
+   "world": "volcano",
+   "footprint": [
+    3,
+    3
+   ],
+   "anchor": [
+    230,
+    158
+   ]
+  },
+  "objects/decor/rocket.png": {
+   "kind": "object",
+   "type": "rocket",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    81,
+    215
+   ]
+  },
+  "objects/decor/alien-statue.png": {
+   "kind": "object",
+   "type": "alien",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    50,
+    122
+   ]
+  },
+  "objects/decor/radar-dish.png": {
+   "kind": "object",
+   "type": "dish",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    55,
+    102
+   ]
+  },
+  "objects/decor/energy-crystal.png": {
+   "kind": "object",
+   "type": "crystal",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    65
+   ]
+  },
+  "objects/decor/planet-globe.png": {
+   "kind": "object",
+   "type": "planet",
+   "world": "space",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    74,
+    122
+   ]
+  },
+  "objects/decor/flying-saucer.png": {
+   "kind": "object",
+   "type": "ufo",
+   "world": "space",
+   "footprint": [
+    3,
+    3
+   ],
+   "anchor": [
+    182,
+    128
+   ]
+  },
+  "objects/decor/cactus.png": {
+   "kind": "object",
+   "type": "cactus",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    56,
+    117
+   ]
+  },
+  "objects/decor/covered-wagon.png": {
+   "kind": "object",
+   "type": "wagon",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    65,
+    98
+   ]
+  },
+  "objects/decor/hay-bales.png": {
+   "kind": "object",
+   "type": "hay",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    70,
+    44
+   ]
+  },
+  "objects/decor/wanted-board.png": {
+   "kind": "object",
+   "type": "wanted",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    53,
+    80
+   ]
+  },
+  "objects/decor/wind-pump.png": {
+   "kind": "object",
+   "type": "pump",
+   "world": "west",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    226
+   ]
+  },
+  "objects/decor/water-tower.png": {
+   "kind": "object",
+   "type": "tower",
+   "world": "west",
+   "footprint": [
+    2,
+    2
+   ],
+   "anchor": [
+    135,
+    272
+   ]
+  },
+  "objects/decor/snowman.png": {
+   "kind": "object",
+   "type": "snowman",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    47,
+    128
+   ]
+  },
+  "objects/decor/snowy-pine-1.png": {
+   "kind": "object",
+   "type": "spine",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    59,
+    126
+   ]
+  },
+  "objects/decor/snowy-pine-2.png": {
+   "kind": "object",
+   "type": "spine",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    59,
+    126
+   ]
+  },
+  "objects/decor/snowy-pine-3.png": {
+   "kind": "object",
+   "type": "spine",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    59,
+    126
+   ]
+  },
+  "objects/decor/snowy-pine-4.png": {
+   "kind": "object",
+   "type": "spine",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    59,
+    126
+   ]
+  },
+  "objects/decor/ice-crystal.png": {
+   "kind": "object",
+   "type": "icecrystal",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    64,
+    68
+   ]
+  },
+  "objects/decor/penguin.png": {
+   "kind": "object",
+   "type": "penguin",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    62,
+    74
+   ]
+  },
+  "objects/decor/sled.png": {
+   "kind": "object",
+   "type": "sled",
+   "world": "arctic",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    61,
+    7
+   ]
+  },
+  "objects/decor/igloo.png": {
+   "kind": "object",
+   "type": "igloo",
+   "world": "arctic",
+   "footprint": [
+    3,
+    3
+   ],
+   "anchor": [
+    205,
+    55
+   ]
+  },
+  "objects/decor/castle-turret.png": {
+   "kind": "object",
+   "type": "turret",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    278
+   ]
+  },
+  "objects/decor/magic-mushroom.png": {
+   "kind": "object",
+   "type": "shroom",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    71,
+    93
+   ]
+  },
+  "objects/decor/royal-banner.png": {
+   "kind": "object",
+   "type": "banner",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    33,
+    173
+   ]
+  },
+  "objects/decor/pink-crystal.png": {
+   "kind": "object",
+   "type": "pcrystal",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    58,
+    71
+   ]
+  },
+  "objects/decor/topiary.png": {
+   "kind": "object",
+   "type": "topiary",
+   "world": "fantasy",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    47,
+    137
+   ]
+  },
+  "objects/decor/castle.png": {
+   "kind": "object",
+   "type": "castle",
+   "world": "fantasy",
+   "footprint": [
+    3,
+    3
+   ],
+   "anchor": [
+    268,
+    276
+   ]
+  },
+  "objects/decor/giant-fern-1.png": {
+   "kind": "object",
+   "type": "fern",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    69,
+    -9
+   ]
+  },
+  "objects/decor/giant-fern-2.png": {
+   "kind": "object",
+   "type": "fern",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    69,
+    -9
+   ]
+  },
+  "objects/decor/giant-fern-3.png": {
+   "kind": "object",
+   "type": "fern",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    69,
+    -9
+   ]
+  },
+  "objects/decor/giant-fern-4.png": {
+   "kind": "object",
+   "type": "fern",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    69,
+    -9
+   ]
+  },
+  "objects/decor/dino-nest.png": {
+   "kind": "object",
+   "type": "nest",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    65,
+    5
+   ]
+  },
+  "objects/decor/fossil-bones.png": {
+   "kind": "object",
+   "type": "bones",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    71,
+    19
+   ]
+  },
+  "objects/decor/cycad-palm.png": {
+   "kind": "object",
+   "type": "cycad",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    73,
+    56
+   ]
+  },
+  "objects/decor/bamboo-torch.png": {
+   "kind": "object",
+   "type": "btorch",
+   "world": "dino",
+   "footprint": [
+    1,
+    1
+   ],
+   "anchor": [
+    31,
+    142
+   ]
+  },
+  "objects/decor/t-rex-statue.png": {
+   "kind": "object",
+   "type": "trex",
+   "world": "dino",
+   "footprint": [
+    3,
+    3
+   ],
+   "anchor": [
+    218,
+    169
+   ]
+  },
+  "objects/special/entrance-gate.png": {
+   "kind": "object",
+   "type": "gate",
+   "world": "classic",
+   "footprint": [
+    3,
+    1
+   ],
+   "anchor": [
+    83,
+    366
+   ]
+  },
+  "people/guests/guest-01-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-02.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-03.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-04.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-05.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-06-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-07.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-08.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-09.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-10.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-11-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-12.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-13.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-14.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-15.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-16-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-17.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-18.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-19.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-20.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-21-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-22.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-23.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-24.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-25.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-26-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-27.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-28.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-29.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-30.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-31-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-32.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-33.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-34.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-35.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-36-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-37.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-38.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-39.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-40.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-41-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-42.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-43.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-44.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-45.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-46-kid.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-47.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/guests/guest-48.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/staff/janitor.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/staff/mechanic.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/staff/mascot.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "people/lion-oaks.png": {
+   "kind": "strip",
+   "frames": 9,
+   "rows": [
+    "facing camera",
+    "facing away"
+   ],
+   "frame_size": [
+    78,
+    162
+   ],
+   "anchor": [
+    39,
+    144
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "stand",
+    "putt back",
+    "putt through",
+    "sit",
+    "sweep"
+   ]
+  },
+  "pets/dogs/golden-retriever-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/yellow-lab-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/chocolate-lab-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/dalmatian-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/beagle-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/corgi-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/husky-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/pug-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/german-shepherd-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/poodle-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/dogs/border-collie-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/cats/orange-tabby-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/cats/gray-tabby-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/cats/black-cat-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/cats/siamese-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/cats/calico-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/cats/tuxedo-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/cats/snowy-white-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  },
+  "pets/cats/maine-coon-side.png": {
+   "kind": "strip",
+   "frames": 5,
+   "frame_size": [
+    144,
+    126
+   ],
+   "anchor": [
+    72,
+    108
+   ],
+   "frame_meaning": [
+    "walk 1",
+    "walk 2",
+    "walk 3",
+    "walk 4",
+    "sit"
+   ]
+  }
+ }
+}

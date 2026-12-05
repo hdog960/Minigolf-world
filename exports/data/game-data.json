@@ -1,0 +1,3408 @@
+{
+ "game": "Minigolf World",
+ "world_ids": [
+  "classic",
+  "pirate",
+  "volcano",
+  "space",
+  "west",
+  "arctic",
+  "fantasy",
+  "dino"
+ ],
+ "unlock_order": [
+  "pirate",
+  "volcano",
+  "space",
+  "west",
+  "arctic",
+  "fantasy",
+  "dino"
+ ],
+ "constants": {
+  "map_tiles": 74,
+  "world_block_tiles": 21,
+  "lot_pitch": 7,
+  "park_opens_minute": 540,
+  "gates_close_minute": 1200,
+  "park_closes_minute": 1260,
+  "game_minutes_per_real_second": 3,
+  "max_guests": 650,
+  "hole_grid": [
+   12,
+   12
+  ],
+  "tile_px": [
+   64,
+   32
+  ]
+ },
+ "worlds": {
+  "classic": {
+   "id": "classic",
+   "name": "Main Plaza",
+   "short": "Plaza",
+   "accent": "#45c25d",
+   "ground": [
+    "#6cc04a",
+    "#64b844",
+    "#73c650",
+    "#5db241"
+   ],
+   "gs": "lawn",
+   "stripes": true,
+   "shore": "#f0dba0",
+   "wet": "#cdb37c",
+   "cliff": [
+    "#d9b47c",
+    "#b98f5a",
+    "#8a6238"
+   ],
+   "amb": "butterfly",
+   "path": {
+    "a": "#e0a07c",
+    "b": "#cf8b68",
+    "edge": "#8a4f3a",
+    "curb": "#f2e2cc",
+    "style": "brick"
+   },
+   "bld": {
+    "wall": "#fff1dc",
+    "wall2": "#efd2b0",
+    "roof": "#e5483e",
+    "trim": "#6e4227",
+    "style": "gable",
+    "aw": [
+     "#e5483e",
+     "#ffffff"
+    ],
+    "sign": "#2e6fd8"
+   },
+   "golf": {
+    "felt": "#3cb04e",
+    "felt2": "#35a346",
+    "rail": "#c4683f",
+    "railTop": "#e58d5d",
+    "railStyle": "brick",
+    "haz": "water",
+    "bg": "#5db246",
+    "bg2": "#53a43d",
+    "deco": "shrub",
+    "post": "pot",
+    "mill": [
+     "#f3eee4",
+     "#d0483c"
+    ]
+   },
+   "lamp": "#2b3340",
+   "bench": "#a8673b",
+   "unlock": 0,
+   "mult": 1,
+   "names": [
+    "Windmill Way",
+    "Lucky Links",
+    "Putt Palace",
+    "Sunny Fairways",
+    "Bogey Boulevard",
+    "Hole Sweet Hole",
+    "Tee Time Terrace",
+    "Plaza Putters",
+    "Fountain Fairway",
+    "Clubhouse Classic"
+   ]
+  },
+  "pirate": {
+   "id": "pirate",
+   "name": "Pirate World",
+   "short": "Pirate",
+   "accent": "#f2b233",
+   "ground": [
+    "#7ccf3e",
+    "#73c539",
+    "#83d443",
+    "#6cbd35"
+   ],
+   "gs": "tropic",
+   "stripes": true,
+   "shore": "#f6e0a2",
+   "wet": "#d6bd84",
+   "cliff": [
+    "#e3c283",
+    "#c79c5e",
+    "#94703f"
+   ],
+   "amb": "butterfly",
+   "path": {
+    "a": "#c99358",
+    "b": "#b67f48",
+    "edge": "#5f3c1f",
+    "curb": "#8a5a2e",
+    "style": "planks"
+   },
+   "bld": {
+    "wall": "#c98d54",
+    "wall2": "#a8703e",
+    "roof": "#7b4c2b",
+    "trim": "#3d2412",
+    "style": "gable",
+    "aw": [
+     "#d93a32",
+     "#f6efe0"
+    ],
+    "sign": "#3d2412"
+   },
+   "golf": {
+    "felt": "#38b04d",
+    "felt2": "#31a245",
+    "rail": "#94602f",
+    "railTop": "#c08a50",
+    "railStyle": "wood",
+    "haz": "water",
+    "bg": "#efd38c",
+    "bg2": "#e4c57a",
+    "deco": "palm",
+    "post": "barrel",
+    "mill": [
+     "#c8955a",
+     "#2a1d14"
+    ]
+   },
+   "lamp": "#3a2a1c",
+   "bench": "#8b5a2b",
+   "unlock": 0,
+   "mult": 1.1,
+   "names": [
+    "Pirate Plank",
+    "Cannonball Cove",
+    "Skull Rock Links",
+    "Treasure Trail",
+    "Parrot's Perch",
+    "Shipwreck Shores",
+    "Jolly Roger Greens",
+    "Buccaneer Bay",
+    "Kraken Corner",
+    "Doubloon Dunes"
+   ]
+  },
+  "volcano": {
+   "id": "volcano",
+   "name": "Volcano World",
+   "short": "Volcano",
+   "accent": "#ff6a1f",
+   "ground": [
+    "#5e4c4e",
+    "#554447",
+    "#645254",
+    "#4f4144"
+   ],
+   "gs": "basalt",
+   "shore": "#3a3236",
+   "wet": "#272225",
+   "cliff": [
+    "#4c4044",
+    "#3a3034",
+    "#262022"
+   ],
+   "amb": "ember",
+   "path": {
+    "a": "#3c3639",
+    "b": "#322d30",
+    "edge": "#ff7a1a",
+    "curb": "#1e1a1c",
+    "style": "basalt"
+   },
+   "bld": {
+    "wall": "#8a5a3a",
+    "wall2": "#6e4529",
+    "roof": "#dcb45c",
+    "trim": "#3a2418",
+    "style": "thatch",
+    "aw": [
+     "#ff6a1a",
+     "#2b2224"
+    ],
+    "sign": "#ff6a1a"
+   },
+   "golf": {
+    "felt": "#7ac142",
+    "felt2": "#6eb23a",
+    "rail": "#2b2427",
+    "rail2": "#ff6a1a",
+    "railTop": "#4a4044",
+    "railStyle": "obsidian",
+    "haz": "lava",
+    "bg": "#3a3135",
+    "bg2": "#322a2e",
+    "deco": "lavarock",
+    "post": "lavarock",
+    "mill": [
+     "#ff8a2a",
+     "#3a2a28"
+    ]
+   },
+   "lamp": "#5a3a22",
+   "bench": "#6e4529",
+   "unlock": 25000,
+   "mult": 1.25,
+   "names": [
+    "Lava Links",
+    "Magma Mile",
+    "Eruption Alley",
+    "Ember Greens",
+    "Obsidian Oasis",
+    "Fire Fern Falls",
+    "Ash Cloud Course",
+    "Cinder Circuit",
+    "Pyro Putt",
+    "Scorch Spur"
+   ]
+  },
+  "space": {
+   "id": "space",
+   "name": "Space World",
+   "short": "Space",
+   "accent": "#8f6bff",
+   "ground": [
+    "#4c3f88",
+    "#45397f",
+    "#52448f",
+    "#403677"
+   ],
+   "gs": "moon",
+   "shore": "#2c2358",
+   "wet": "#1d1640",
+   "cliff": [
+    "#5a4a9a",
+    "#45387c",
+    "#2e2458"
+   ],
+   "amb": "star",
+   "path": {
+    "a": "#97a1b5",
+    "b": "#8790a5",
+    "edge": "#3ae8ff",
+    "curb": "#5d667c",
+    "style": "metal"
+   },
+   "bld": {
+    "wall": "#e9eef8",
+    "wall2": "#c3cbe0",
+    "roof": "#5e7cf0",
+    "trim": "#2a2f55",
+    "style": "dome",
+    "aw": [
+     "#7a4df0",
+     "#38e8ff"
+    ],
+    "sign": "#7a4df0"
+   },
+   "golf": {
+    "felt": "#7a52e0",
+    "felt2": "#6d47d0",
+    "rail": "#9aa6bd",
+    "rail2": "#38e8ff",
+    "railTop": "#d3dbea",
+    "railStyle": "metal",
+    "haz": "void",
+    "bg": "#140f33",
+    "bg2": "#1b1542",
+    "deco": "stars",
+    "post": "crystal",
+    "mill": [
+     "#d8e0f0",
+     "#7a4df0"
+    ]
+   },
+   "lamp": "#3a3f66",
+   "bench": "#7c86a8",
+   "unlock": 60000,
+   "mult": 1.4,
+   "names": [
+    "Zero-G Greens",
+    "Asteroid Alley",
+    "Orbit Links",
+    "Nebula Nine",
+    "Rocket Run",
+    "Comet Course",
+    "Moonwalk Mile",
+    "Galaxy Green",
+    "Lunar Loop",
+    "Starlight Strip"
+   ]
+  },
+  "west": {
+   "id": "west",
+   "name": "Wild West",
+   "short": "West",
+   "accent": "#e0893a",
+   "ground": [
+    "#e5b46c",
+    "#dcaa64",
+    "#eabb74",
+    "#d4a15a"
+   ],
+   "gs": "desert",
+   "shore": "#eec98a",
+   "wet": "#c9a266",
+   "cliff": [
+    "#df8a4e",
+    "#c16c38",
+    "#9a4e26"
+   ],
+   "amb": "dust",
+   "path": {
+    "a": "#b88350",
+    "b": "#a67444",
+    "edge": "#5e3b1f",
+    "curb": "#8a5a32",
+    "style": "dirt"
+   },
+   "bld": {
+    "wall": "#b47843",
+    "wall2": "#93602f",
+    "roof": "#7a4a24",
+    "trim": "#3a2210",
+    "style": "western",
+    "aw": [
+     "#c8352c",
+     "#f4e6c8"
+    ],
+    "sign": "#3a2210"
+   },
+   "golf": {
+    "felt": "#46ae4b",
+    "felt2": "#3da043",
+    "rail": "#8a5a2e",
+    "railTop": "#b47e48",
+    "railStyle": "wood",
+    "haz": "quicksand",
+    "bg": "#e1af63",
+    "bg2": "#d5a157",
+    "deco": "cactus",
+    "post": "cactus",
+    "mill": [
+     "#c8a070",
+     "#5a3a1e"
+    ]
+   },
+   "lamp": "#3a2210",
+   "bench": "#93602f",
+   "unlock": 110000,
+   "mult": 1.5,
+   "names": [
+    "Gold Rush Greens",
+    "Dusty Dunes",
+    "Saloon Swing",
+    "Tumbleweed Trail",
+    "Canyon Putt",
+    "High Noon Holes",
+    "Sheriff Shot",
+    "Mesa Mini",
+    "Rattlesnake Run",
+    "Prospector Path"
+   ]
+  },
+  "arctic": {
+   "id": "arctic",
+   "name": "Arctic World",
+   "short": "Arctic",
+   "accent": "#57c4ff",
+   "ground": [
+    "#eef5fb",
+    "#e6eff8",
+    "#f5f9fd",
+    "#dfeaf5"
+   ],
+   "gs": "snow",
+   "shore": "#dceef9",
+   "wet": "#b7d6ec",
+   "cliff": [
+    "#d4eaf8",
+    "#aed3ee",
+    "#86b6dc"
+   ],
+   "amb": "snow",
+   "path": {
+    "a": "#9cb1c6",
+    "b": "#8ba1b6",
+    "edge": "#ffffff",
+    "curb": "#6d859c",
+    "style": "snowstone"
+   },
+   "bld": {
+    "wall": "#dcecf8",
+    "wall2": "#b9d4ea",
+    "roof": "#3d7fc4",
+    "trim": "#24476e",
+    "style": "snow",
+    "aw": [
+     "#3d8fe0",
+     "#ffffff"
+    ],
+    "sign": "#24476e"
+   },
+   "golf": {
+    "felt": "#3cb3c6",
+    "felt2": "#35a4b6",
+    "rail": "#9fd3ee",
+    "railTop": "#e8f7ff",
+    "railStyle": "ice",
+    "haz": "icewater",
+    "bg": "#edf5fc",
+    "bg2": "#e0ecf8",
+    "deco": "snowpine",
+    "post": "snowman",
+    "mill": [
+     "#e8f6ff",
+     "#3d7fc4"
+    ]
+   },
+   "lamp": "#24476e",
+   "bench": "#8a6a4a",
+   "unlock": 180000,
+   "mult": 1.65,
+   "names": [
+    "Frozen Fairway",
+    "Polar Putt",
+    "Igloo Links",
+    "Glacier Greens",
+    "Penguin Pass",
+    "Aurora Alley",
+    "Snowdrift Swing",
+    "Blizzard Bend",
+    "Tundra Tee",
+    "Icicle Isle"
+   ]
+  },
+  "fantasy": {
+   "id": "fantasy",
+   "name": "Fairy Tale World",
+   "short": "Fairy Tale",
+   "accent": "#c86bff",
+   "ground": [
+    "#5fc44e",
+    "#57ba47",
+    "#66ca55",
+    "#52b043"
+   ],
+   "gs": "meadow",
+   "stripes": true,
+   "shore": "#eedfae",
+   "wet": "#cbbb88",
+   "cliff": [
+    "#d5cbe0",
+    "#b8acc6",
+    "#9086a4"
+   ],
+   "amb": "sparkle",
+   "path": {
+    "a": "#d0aee0",
+    "b": "#bf9cd2",
+    "edge": "#6f4688",
+    "curb": "#f6eefa",
+    "style": "pinkbrick"
+   },
+   "bld": {
+    "wall": "#fbeed9",
+    "wall2": "#e6d2b8",
+    "roof": "#8b4fd0",
+    "trim": "#d9a52a",
+    "style": "turret",
+    "aw": [
+     "#8b4fd0",
+     "#ffd84a"
+    ],
+    "sign": "#8b4fd0"
+   },
+   "golf": {
+    "felt": "#df629c",
+    "felt2": "#d2558e",
+    "rail": "#b5aea4",
+    "railTop": "#ddd6cc",
+    "railStyle": "stone",
+    "haz": "moat",
+    "bg": "#62bf4f",
+    "bg2": "#58b247",
+    "deco": "flowers",
+    "post": "mushroom",
+    "mill": [
+     "#ffd84a",
+     "#8b4fd0"
+    ]
+   },
+   "lamp": "#7a5a1a",
+   "bench": "#9a6aa8",
+   "unlock": 270000,
+   "mult": 1.8,
+   "names": [
+    "Dragon's Den",
+    "Royal Greens",
+    "Enchanted Links",
+    "Wizard Way",
+    "Unicorn Hollow",
+    "Crystal Keep",
+    "Fairy Ring Fairway",
+    "Pixie Path",
+    "Glass Slipper Greens",
+    "Beanstalk Bend"
+   ]
+  },
+  "dino": {
+   "id": "dino",
+   "name": "Dinosaur World",
+   "short": "Dino",
+   "accent": "#7bd23f",
+   "ground": [
+    "#40a13a",
+    "#389434",
+    "#46aa40",
+    "#348b30"
+   ],
+   "gs": "jungle",
+   "shore": "#d9c48b",
+   "wet": "#b39f68",
+   "cliff": [
+    "#8f7f5c",
+    "#706248",
+    "#524634"
+   ],
+   "amb": "firefly",
+   "path": {
+    "a": "#c8aa7d",
+    "b": "#b89a6e",
+    "edge": "#6d5634",
+    "curb": "#8a7450",
+    "style": "stepping"
+   },
+   "bld": {
+    "wall": "#9b6b3e",
+    "wall2": "#7d5330",
+    "roof": "#cfb264",
+    "trim": "#3d6b2a",
+    "style": "thatch",
+    "aw": [
+     "#4a9a3a",
+     "#e8d8a0"
+    ],
+    "sign": "#3d6b2a"
+   },
+   "golf": {
+    "felt": "#4ab346",
+    "felt2": "#41a33e",
+    "rail": "#7a5532",
+    "railTop": "#a07849",
+    "railStyle": "log",
+    "haz": "tar",
+    "bg": "#2f7f30",
+    "bg2": "#29732a",
+    "deco": "fern",
+    "post": "egg",
+    "mill": [
+     "#e8dcc0",
+     "#6d5634"
+    ]
+   },
+   "lamp": "#4a3a22",
+   "bench": "#7d5330",
+   "unlock": 400000,
+   "mult": 2,
+   "names": [
+    "Jurassic Links",
+    "Raptor Ridge",
+    "Fossil Fairway",
+    "T-Rex Trail",
+    "Tar Pit Putt",
+    "Dino Valley",
+    "Meteor Meadow",
+    "Amber Alley",
+    "Pterodactyl Peak",
+    "Stego Stretch"
+   ]
+  }
+ },
+ "items": {
+  "path": {
+   "cat": "paths",
+   "name": "Path",
+   "cost": 15,
+   "w": 1,
+   "h": 1,
+   "hgt": 0,
+   "desc": "Guests only walk on paths. Drag to paint.",
+   "id": "path"
+  },
+  "course": {
+   "cat": "courses",
+   "name": "Mini golf course",
+   "cost": 4000,
+   "perHole": 1000,
+   "w": 4,
+   "h": 4,
+   "hgt": 60,
+   "desc": "Opens with 3 holes; grow it to 9. Fits the front of any lot.",
+   "id": "course"
+  },
+  "snack": {
+   "cat": "shops",
+   "name": "Snack shack",
+   "cost": 2500,
+   "w": 2,
+   "h": 2,
+   "hgt": 80,
+   "svc": "food",
+   "price": 7,
+   "upkeep": 80,
+   "desc": "Burgers and fries. Fixes hunger.",
+   "id": "snack"
+  },
+  "drinks": {
+   "cat": "shops",
+   "name": "Drink stand",
+   "cost": 1200,
+   "w": 1,
+   "h": 1,
+   "hgt": 64,
+   "svc": "drink",
+   "price": 4,
+   "upkeep": 35,
+   "desc": "Cold lemonade. Fixes thirst.",
+   "id": "drinks"
+  },
+  "icecream": {
+   "cat": "shops",
+   "name": "Ice cream cart",
+   "cost": 1600,
+   "w": 1,
+   "h": 1,
+   "hgt": 64,
+   "svc": "treat",
+   "price": 5,
+   "upkeep": 40,
+   "desc": "A treat that makes guests happier.",
+   "id": "icecream"
+  },
+  "restroom": {
+   "cat": "shops",
+   "name": "Restrooms",
+   "cost": 1800,
+   "w": 2,
+   "h": 2,
+   "hgt": 72,
+   "svc": "toilet",
+   "price": 0,
+   "upkeep": 50,
+   "desc": "Every park needs them. Free to use.",
+   "id": "restroom"
+  },
+  "gift": {
+   "cat": "shops",
+   "name": "Gift shop",
+   "cost": 4500,
+   "w": 2,
+   "h": 2,
+   "hgt": 84,
+   "svc": "gift",
+   "price": 15,
+   "upkeep": 90,
+   "desc": "Souvenirs for happy guests with cash to spare.",
+   "id": "gift"
+  },
+  "bench": {
+   "cat": "amenity",
+   "name": "Bench",
+   "cost": 120,
+   "w": 1,
+   "h": 1,
+   "hgt": 24,
+   "svc": "rest",
+   "desc": "Tired guests sit and rest here.",
+   "id": "bench"
+  },
+  "bin": {
+   "cat": "amenity",
+   "name": "Trash can",
+   "cost": 90,
+   "w": 1,
+   "h": 1,
+   "hgt": 28,
+   "desc": "Guests drop less litter nearby.",
+   "id": "bin"
+  },
+  "lamp": {
+   "cat": "amenity",
+   "name": "Lamp post",
+   "cost": 160,
+   "w": 1,
+   "h": 1,
+   "hgt": 64,
+   "appeal": 1,
+   "light": true,
+   "desc": "Lights up the night.",
+   "id": "lamp"
+  },
+  "tree": {
+   "cat": "decor",
+   "theme": "classic",
+   "name": "Oak tree",
+   "cost": 220,
+   "hgt": 70,
+   "appeal": 3,
+   "id": "tree",
+   "w": 1,
+   "h": 1
+  },
+  "pine": {
+   "cat": "decor",
+   "theme": "classic",
+   "name": "Pine tree",
+   "cost": 200,
+   "hgt": 78,
+   "appeal": 3,
+   "id": "pine",
+   "w": 1,
+   "h": 1
+  },
+  "bush": {
+   "cat": "decor",
+   "theme": "classic",
+   "name": "Round bush",
+   "cost": 90,
+   "hgt": 26,
+   "appeal": 2,
+   "id": "bush",
+   "w": 1,
+   "h": 1
+  },
+  "flowers": {
+   "cat": "decor",
+   "theme": "classic",
+   "name": "Flower bed",
+   "cost": 140,
+   "hgt": 20,
+   "appeal": 3,
+   "id": "flowers",
+   "w": 1,
+   "h": 1
+  },
+  "hedge": {
+   "cat": "decor",
+   "theme": "classic",
+   "name": "Hedge",
+   "cost": 90,
+   "hgt": 26,
+   "appeal": 1,
+   "id": "hedge",
+   "w": 1,
+   "h": 1
+  },
+  "trophy": {
+   "cat": "decor",
+   "theme": "classic",
+   "name": "Golden ball statue",
+   "cost": 900,
+   "hgt": 56,
+   "appeal": 6,
+   "id": "trophy",
+   "w": 1,
+   "h": 1
+  },
+  "fountain": {
+   "cat": "decor",
+   "theme": "classic",
+   "name": "Fountain",
+   "cost": 2400,
+   "w": 2,
+   "h": 2,
+   "hgt": 62,
+   "appeal": 12,
+   "id": "fountain"
+  },
+  "palm": {
+   "cat": "decor",
+   "theme": "pirate",
+   "name": "Palm tree",
+   "cost": 240,
+   "hgt": 88,
+   "appeal": 3,
+   "id": "palm",
+   "w": 1,
+   "h": 1
+  },
+  "pflag": {
+   "cat": "decor",
+   "theme": "pirate",
+   "name": "Pirate flag",
+   "cost": 260,
+   "hgt": 76,
+   "appeal": 3,
+   "id": "pflag",
+   "w": 1,
+   "h": 1
+  },
+  "chest": {
+   "cat": "decor",
+   "theme": "pirate",
+   "name": "Treasure chest",
+   "cost": 520,
+   "hgt": 36,
+   "appeal": 4,
+   "id": "chest",
+   "w": 1,
+   "h": 1
+  },
+  "cannon": {
+   "cat": "decor",
+   "theme": "pirate",
+   "name": "Cannon",
+   "cost": 480,
+   "hgt": 34,
+   "appeal": 4,
+   "id": "cannon",
+   "w": 1,
+   "h": 1
+  },
+  "barrels": {
+   "cat": "decor",
+   "theme": "pirate",
+   "name": "Barrel stack",
+   "cost": 300,
+   "hgt": 42,
+   "appeal": 3,
+   "id": "barrels",
+   "w": 1,
+   "h": 1
+  },
+  "ship": {
+   "cat": "decor",
+   "theme": "pirate",
+   "name": "Pirate ship",
+   "cost": 9000,
+   "w": 3,
+   "h": 3,
+   "hgt": 138,
+   "appeal": 22,
+   "id": "ship"
+  },
+  "tiki": {
+   "cat": "decor",
+   "theme": "volcano",
+   "name": "Tiki totem",
+   "cost": 420,
+   "hgt": 68,
+   "appeal": 4,
+   "id": "tiki",
+   "w": 1,
+   "h": 1
+  },
+  "lavarock": {
+   "cat": "decor",
+   "theme": "volcano",
+   "name": "Lava rock",
+   "cost": 300,
+   "hgt": 36,
+   "appeal": 3,
+   "id": "lavarock",
+   "w": 1,
+   "h": 1
+  },
+  "obsidian": {
+   "cat": "decor",
+   "theme": "volcano",
+   "name": "Obsidian shards",
+   "cost": 380,
+   "hgt": 46,
+   "appeal": 3,
+   "id": "obsidian",
+   "w": 1,
+   "h": 1
+  },
+  "torch": {
+   "cat": "decor",
+   "theme": "volcano",
+   "name": "Tiki torch",
+   "cost": 260,
+   "hgt": 64,
+   "appeal": 3,
+   "light": true,
+   "id": "torch",
+   "w": 1,
+   "h": 1
+  },
+  "fumarole": {
+   "cat": "decor",
+   "theme": "volcano",
+   "name": "Steam vent",
+   "cost": 450,
+   "hgt": 28,
+   "appeal": 4,
+   "id": "fumarole",
+   "w": 1,
+   "h": 1
+  },
+  "volcano": {
+   "cat": "decor",
+   "theme": "volcano",
+   "name": "Volcano",
+   "cost": 12000,
+   "w": 3,
+   "h": 3,
+   "hgt": 122,
+   "appeal": 24,
+   "id": "volcano"
+  },
+  "rocket": {
+   "cat": "decor",
+   "theme": "space",
+   "name": "Rocket",
+   "cost": 650,
+   "hgt": 96,
+   "appeal": 5,
+   "id": "rocket",
+   "w": 1,
+   "h": 1
+  },
+  "alien": {
+   "cat": "decor",
+   "theme": "space",
+   "name": "Alien statue",
+   "cost": 520,
+   "hgt": 60,
+   "appeal": 4,
+   "id": "alien",
+   "w": 1,
+   "h": 1
+  },
+  "dish": {
+   "cat": "decor",
+   "theme": "space",
+   "name": "Radar dish",
+   "cost": 480,
+   "hgt": 60,
+   "appeal": 3,
+   "id": "dish",
+   "w": 1,
+   "h": 1
+  },
+  "crystal": {
+   "cat": "decor",
+   "theme": "space",
+   "name": "Energy crystal",
+   "cost": 420,
+   "hgt": 54,
+   "appeal": 4,
+   "light": true,
+   "id": "crystal",
+   "w": 1,
+   "h": 1
+  },
+  "planet": {
+   "cat": "decor",
+   "theme": "space",
+   "name": "Planet globe",
+   "cost": 560,
+   "hgt": 64,
+   "appeal": 4,
+   "id": "planet",
+   "w": 1,
+   "h": 1
+  },
+  "ufo": {
+   "cat": "decor",
+   "theme": "space",
+   "name": "Flying saucer",
+   "cost": 14000,
+   "w": 3,
+   "h": 3,
+   "hgt": 114,
+   "appeal": 26,
+   "id": "ufo"
+  },
+  "cactus": {
+   "cat": "decor",
+   "theme": "west",
+   "name": "Cactus",
+   "cost": 220,
+   "hgt": 60,
+   "appeal": 3,
+   "id": "cactus",
+   "w": 1,
+   "h": 1
+  },
+  "wagon": {
+   "cat": "decor",
+   "theme": "west",
+   "name": "Covered wagon",
+   "cost": 600,
+   "hgt": 48,
+   "appeal": 4,
+   "id": "wagon",
+   "w": 1,
+   "h": 1
+  },
+  "hay": {
+   "cat": "decor",
+   "theme": "west",
+   "name": "Hay bales",
+   "cost": 200,
+   "hgt": 32,
+   "appeal": 2,
+   "id": "hay",
+   "w": 1,
+   "h": 1
+  },
+  "wanted": {
+   "cat": "decor",
+   "theme": "west",
+   "name": "Wanted board",
+   "cost": 320,
+   "hgt": 48,
+   "appeal": 3,
+   "id": "wanted",
+   "w": 1,
+   "h": 1
+  },
+  "pump": {
+   "cat": "decor",
+   "theme": "west",
+   "name": "Wind pump",
+   "cost": 700,
+   "hgt": 100,
+   "appeal": 5,
+   "id": "pump",
+   "w": 1,
+   "h": 1
+  },
+  "tower": {
+   "cat": "decor",
+   "theme": "west",
+   "name": "Water tower",
+   "cost": 8000,
+   "w": 2,
+   "h": 2,
+   "hgt": 128,
+   "appeal": 18,
+   "id": "tower"
+  },
+  "snowman": {
+   "cat": "decor",
+   "theme": "arctic",
+   "name": "Snowman",
+   "cost": 300,
+   "hgt": 60,
+   "appeal": 4,
+   "id": "snowman",
+   "w": 1,
+   "h": 1
+  },
+  "spine": {
+   "cat": "decor",
+   "theme": "arctic",
+   "name": "Snowy pine",
+   "cost": 240,
+   "hgt": 78,
+   "appeal": 3,
+   "id": "spine",
+   "w": 1,
+   "h": 1
+  },
+  "icecrystal": {
+   "cat": "decor",
+   "theme": "arctic",
+   "name": "Ice crystal",
+   "cost": 380,
+   "hgt": 52,
+   "appeal": 4,
+   "id": "icecrystal",
+   "w": 1,
+   "h": 1
+  },
+  "penguin": {
+   "cat": "decor",
+   "theme": "arctic",
+   "name": "Penguin",
+   "cost": 460,
+   "hgt": 42,
+   "appeal": 5,
+   "id": "penguin",
+   "w": 1,
+   "h": 1
+  },
+  "sled": {
+   "cat": "decor",
+   "theme": "arctic",
+   "name": "Sled",
+   "cost": 260,
+   "hgt": 24,
+   "appeal": 2,
+   "id": "sled",
+   "w": 1,
+   "h": 1
+  },
+  "igloo": {
+   "cat": "decor",
+   "theme": "arctic",
+   "name": "Igloo",
+   "cost": 15000,
+   "w": 3,
+   "h": 3,
+   "hgt": 88,
+   "appeal": 26,
+   "id": "igloo"
+  },
+  "turret": {
+   "cat": "decor",
+   "theme": "fantasy",
+   "name": "Castle turret",
+   "cost": 900,
+   "hgt": 102,
+   "appeal": 6,
+   "id": "turret",
+   "w": 1,
+   "h": 1
+  },
+  "shroom": {
+   "cat": "decor",
+   "theme": "fantasy",
+   "name": "Magic mushroom",
+   "cost": 360,
+   "hgt": 56,
+   "appeal": 4,
+   "id": "shroom",
+   "w": 1,
+   "h": 1
+  },
+  "banner": {
+   "cat": "decor",
+   "theme": "fantasy",
+   "name": "Royal banner",
+   "cost": 300,
+   "hgt": 78,
+   "appeal": 3,
+   "id": "banner",
+   "w": 1,
+   "h": 1
+  },
+  "pcrystal": {
+   "cat": "decor",
+   "theme": "fantasy",
+   "name": "Pink crystal",
+   "cost": 420,
+   "hgt": 54,
+   "appeal": 4,
+   "light": true,
+   "id": "pcrystal",
+   "w": 1,
+   "h": 1
+  },
+  "topiary": {
+   "cat": "decor",
+   "theme": "fantasy",
+   "name": "Topiary",
+   "cost": 380,
+   "hgt": 58,
+   "appeal": 4,
+   "id": "topiary",
+   "w": 1,
+   "h": 1
+  },
+  "castle": {
+   "cat": "decor",
+   "theme": "fantasy",
+   "name": "Castle",
+   "cost": 20000,
+   "w": 3,
+   "h": 3,
+   "hgt": 144,
+   "appeal": 30,
+   "id": "castle"
+  },
+  "fern": {
+   "cat": "decor",
+   "theme": "dino",
+   "name": "Giant fern",
+   "cost": 200,
+   "hgt": 38,
+   "appeal": 3,
+   "id": "fern",
+   "w": 1,
+   "h": 1
+  },
+  "nest": {
+   "cat": "decor",
+   "theme": "dino",
+   "name": "Dino nest",
+   "cost": 420,
+   "hgt": 28,
+   "appeal": 4,
+   "id": "nest",
+   "w": 1,
+   "h": 1
+  },
+  "bones": {
+   "cat": "decor",
+   "theme": "dino",
+   "name": "Fossil bones",
+   "cost": 560,
+   "hgt": 42,
+   "appeal": 4,
+   "id": "bones",
+   "w": 1,
+   "h": 1
+  },
+  "cycad": {
+   "cat": "decor",
+   "theme": "dino",
+   "name": "Cycad palm",
+   "cost": 260,
+   "hgt": 66,
+   "appeal": 3,
+   "id": "cycad",
+   "w": 1,
+   "h": 1
+  },
+  "btorch": {
+   "cat": "decor",
+   "theme": "dino",
+   "name": "Bamboo torch",
+   "cost": 260,
+   "hgt": 64,
+   "appeal": 3,
+   "light": true,
+   "id": "btorch",
+   "w": 1,
+   "h": 1
+  },
+  "trex": {
+   "cat": "decor",
+   "theme": "dino",
+   "name": "T-Rex statue",
+   "cost": 22000,
+   "w": 3,
+   "h": 3,
+   "hgt": 136,
+   "appeal": 32,
+   "id": "trex"
+  },
+  "gate": {
+   "cat": "special",
+   "name": "Entrance gate",
+   "cost": 0,
+   "w": 3,
+   "h": 1,
+   "hgt": 124,
+   "id": "gate"
+  }
+ },
+ "decorations_by_world": {
+  "classic": [
+   "tree",
+   "pine",
+   "bush",
+   "flowers",
+   "hedge",
+   "trophy",
+   "fountain"
+  ],
+  "pirate": [
+   "palm",
+   "pflag",
+   "chest",
+   "cannon",
+   "barrels",
+   "ship"
+  ],
+  "volcano": [
+   "tiki",
+   "lavarock",
+   "obsidian",
+   "torch",
+   "fumarole",
+   "volcano"
+  ],
+  "space": [
+   "rocket",
+   "alien",
+   "dish",
+   "crystal",
+   "planet",
+   "ufo"
+  ],
+  "west": [
+   "cactus",
+   "wagon",
+   "hay",
+   "wanted",
+   "pump",
+   "tower"
+  ],
+  "arctic": [
+   "snowman",
+   "spine",
+   "icecrystal",
+   "penguin",
+   "sled",
+   "igloo"
+  ],
+  "fantasy": [
+   "turret",
+   "shroom",
+   "banner",
+   "pcrystal",
+   "topiary",
+   "castle"
+  ],
+  "dino": [
+   "fern",
+   "nest",
+   "bones",
+   "cycad",
+   "btorch",
+   "trex"
+  ]
+ },
+ "natural_scenery": {
+  "classic": [
+   "tree",
+   "bush",
+   "tree",
+   "pine",
+   "bush",
+   "flowers"
+  ],
+  "pirate": [
+   "palm",
+   "palm",
+   "palm",
+   "bush",
+   "barrels"
+  ],
+  "volcano": [
+   "lavarock",
+   "obsidian",
+   "palm",
+   "lavarock",
+   "fumarole",
+   "palm"
+  ],
+  "space": [
+   "crystal",
+   "crystal",
+   "planet",
+   "crystal"
+  ],
+  "west": [
+   "cactus",
+   "cactus",
+   "hay",
+   "cactus"
+  ],
+  "arctic": [
+   "spine",
+   "spine",
+   "icecrystal",
+   "spine",
+   "snowman"
+  ],
+  "fantasy": [
+   "shroom",
+   "tree",
+   "topiary",
+   "pcrystal",
+   "bush"
+  ],
+  "dino": [
+   "fern",
+   "cycad",
+   "fern",
+   "cycad",
+   "fern"
+  ]
+ },
+ "staff": {
+  "janitor": {
+   "name": "Janitor",
+   "wage": 10,
+   "desc": "Sweeps litter off the paths."
+  },
+  "mechanic": {
+   "name": "Mechanic",
+   "wage": 14,
+   "desc": "Services courses and fixes breakdowns."
+  },
+  "entertainer": {
+   "name": "Mascot",
+   "wage": 12,
+   "desc": "Cheers up guests nearby."
+  }
+ },
+ "marketing_campaigns": [
+  {
+   "id": "flyers",
+   "n": "Flyers",
+   "cost": 1500,
+   "mult": 1.25,
+   "days": 2
+  },
+  {
+   "id": "radio",
+   "n": "Radio ad",
+   "cost": 5000,
+   "mult": 1.5,
+   "days": 3
+  },
+  {
+   "id": "tv",
+   "n": "TV spot",
+   "cost": 15000,
+   "mult": 2,
+   "days": 3
+  }
+ ],
+ "difficulty": {
+  "levels": [
+   "Relaxed",
+   "Classic",
+   "Tycoon"
+  ],
+  "starting_cash": [
+   60000,
+   40000,
+   28000
+  ],
+  "course_wear_multiplier": [
+   0.75,
+   1,
+   1.35
+  ],
+  "fair_price_multiplier": [
+   1.15,
+   1,
+   0.88
+  ]
+ },
+ "golf_features_by_world": {
+  "boost": "volcano",
+  "well": "space",
+  "move": "west",
+  "ice": "arctic",
+  "port": "fantasy"
+ },
+ "hazards": {
+  "water": "Water",
+  "lava": "Lava",
+  "void": "Black hole",
+  "quicksand": "Quicksand",
+  "icewater": "Icy water",
+  "moat": "Moat",
+  "tar": "Tar pit"
+ },
+ "quests": {
+  "pirate": {
+   "main": [
+    {
+     "title": "Build your first course",
+     "description": "Open Build, choose Mini golf course, and place it on the glowing lot.",
+     "goal": 1
+    },
+    {
+     "title": "Welcome 25 guests",
+     "description": "Guests arrive by ferry at the pier. Keep the entry fee fair.",
+     "goal": 25
+    },
+    {
+     "title": "Snacks and restrooms",
+     "description": "Build a Snack shack and Restrooms in the back corner of a lot, next to a path.",
+     "goal": 2
+    },
+    {
+     "title": "Hire a janitor and a mechanic",
+     "description": "Open Staff and hire one of each.",
+     "goal": 2
+    },
+    {
+     "title": "Putt at par or better",
+     "description": "Tap a course and play one of its holes yourself.",
+     "goal": 1
+    },
+    {
+     "title": "Build a Pirate World course",
+     "description": "Pirate World is just past the plaza. Pick any glowing lot there.",
+     "goal": 1
+    },
+    {
+     "title": "Reach a 3.5★ rating",
+     "description": "Happy guests leave good reviews. Needs 20 reviews.",
+     "goal": 1
+    }
+   ],
+   "side": [
+    {
+     "title": "Deck the docks",
+     "description": "Place 8 Pirate World decorations.",
+     "goal": 8
+    },
+    {
+     "title": "Busy harbor",
+     "description": "Have 60 guests in the park at once.",
+     "goal": 60
+    },
+    {
+     "title": "Course designer",
+     "description": "Save a hole in the course editor.",
+     "goal": 1
+    },
+    {
+     "title": "Treasure day",
+     "description": "Earn $4,000 in one day.",
+     "goal": 4000
+    },
+    {
+     "title": "Full plaza",
+     "description": "Build a course on all nine Main Plaza lots.",
+     "goal": 9
+    },
+    {
+     "title": "Nine lots",
+     "description": "Build a course on all nine Pirate World lots.",
+     "goal": 9
+    }
+   ]
+  },
+  "volcano": {
+   "main": [
+    {
+     "title": "Build 2 Volcano courses",
+     "description": "Volcano courses come with lava hazards and boosters.",
+     "goal": 2
+    },
+    {
+     "title": "Feature lava in a hole",
+     "description": "Any Volcano hole with a lava hazard counts.",
+     "goal": 1
+    },
+    {
+     "title": "Earn $9,000 in one day",
+     "description": "Raise prices carefully and keep guests happy.",
+     "goal": 9000
+    },
+    {
+     "title": "Have 100 guests at once",
+     "description": "More courses and good reviews draw crowds.",
+     "goal": 100
+    },
+    {
+     "title": "Birdie in Volcano World",
+     "description": "Sink a Volcano hole one under par.",
+     "goal": 1
+    }
+   ],
+   "side": [
+    {
+     "title": "Island fever",
+     "description": "Place 10 Volcano decorations.",
+     "goal": 10
+    },
+    {
+     "title": "Make it erupt",
+     "description": "Build the Volcano centerpiece.",
+     "goal": 1
+    },
+    {
+     "title": "Pit crew",
+     "description": "Hire 3 mechanics.",
+     "goal": 3
+    },
+    {
+     "title": "Spotless",
+     "description": "Keep paths 90% clean with 80+ guests.",
+     "goal": 1
+    },
+    {
+     "title": "Nine lots",
+     "description": "Build a course on all nine Volcano World lots.",
+     "goal": 9
+    }
+   ]
+  },
+  "space": {
+   "main": [
+    {
+     "title": "Build 2 Space courses",
+     "description": "Space holes bend shots with gravity wells.",
+     "goal": 2
+    },
+    {
+     "title": "Add a gravity well",
+     "description": "Any Space hole with a gravity well counts.",
+     "goal": 1
+    },
+    {
+     "title": "Reach a 4.0★ rating",
+     "description": "Needs 60 reviews.",
+     "goal": 1
+    },
+    {
+     "title": "Hire 8 staff",
+     "description": "Big parks need a big crew.",
+     "goal": 8
+    },
+    {
+     "title": "Earn $15,000 in one day",
+     "description": "",
+     "goal": 15000
+    }
+   ],
+   "side": [
+    {
+     "title": "Star gazer",
+     "description": "Place 10 Space decorations.",
+     "goal": 10
+    },
+    {
+     "title": "Ace!",
+     "description": "Get a hole in one on any hole.",
+     "goal": 1
+    },
+    {
+     "title": "Big course",
+     "description": "Give one course 6 holes.",
+     "goal": 6
+    },
+    {
+     "title": "Close encounter",
+     "description": "Build the Flying saucer.",
+     "goal": 1
+    },
+    {
+     "title": "Nine lots",
+     "description": "Build a course on all nine Space World lots.",
+     "goal": 9
+    }
+   ]
+  },
+  "west": {
+   "main": [
+    {
+     "title": "Build 3 Wild West courses",
+     "description": "",
+     "goal": 3
+    },
+    {
+     "title": "Add a mover",
+     "description": "Any Wild West hole with a moving block counts.",
+     "goal": 1
+    },
+    {
+     "title": "Earn $22,000 in one day",
+     "description": "",
+     "goal": 22000
+    },
+    {
+     "title": "Have 160 guests at once",
+     "description": "",
+     "goal": 160
+    },
+    {
+     "title": "Par in the Wild West",
+     "description": "Play a Wild West hole at par or better.",
+     "goal": 1
+    }
+   ],
+   "side": [
+    {
+     "title": "Frontier town",
+     "description": "Place 10 Wild West decorations.",
+     "goal": 10
+    },
+    {
+     "title": "Tall order",
+     "description": "Build the Water tower.",
+     "goal": 1
+    },
+    {
+     "title": "Souvenir row",
+     "description": "Build 3 Gift shops.",
+     "goal": 3
+    },
+    {
+     "title": "Showtime",
+     "description": "Hire 3 mascots.",
+     "goal": 3
+    },
+    {
+     "title": "Nine lots",
+     "description": "Build a course on all nine Wild West lots.",
+     "goal": 9
+    }
+   ]
+  },
+  "arctic": {
+   "main": [
+    {
+     "title": "Build 3 Arctic courses",
+     "description": "",
+     "goal": 3
+    },
+    {
+     "title": "Add ice to a hole",
+     "description": "Any Arctic hole with ice counts.",
+     "goal": 1
+    },
+    {
+     "title": "Stay 90% clean with 150 guests",
+     "description": "Hire janitors and place trash cans.",
+     "goal": 1
+    },
+    {
+     "title": "Reach a 4.3★ rating",
+     "description": "Needs 150 reviews.",
+     "goal": 1
+    },
+    {
+     "title": "Earn $30,000 in one day",
+     "description": "",
+     "goal": 30000
+    }
+   ],
+   "side": [
+    {
+     "title": "Winter wonderland",
+     "description": "Place 10 Arctic decorations.",
+     "goal": 10
+    },
+    {
+     "title": "Home sweet igloo",
+     "description": "Build the Igloo.",
+     "goal": 1
+    },
+    {
+     "title": "Cool shot",
+     "description": "Birdie an Arctic hole.",
+     "goal": 1
+    },
+    {
+     "title": "Full nine",
+     "description": "Give one course 9 holes.",
+     "goal": 9
+    },
+    {
+     "title": "Nine lots",
+     "description": "Build a course on all nine Arctic World lots.",
+     "goal": 9
+    }
+   ]
+  },
+  "fantasy": {
+   "main": [
+    {
+     "title": "Build 3 Fairy Tale courses",
+     "description": "",
+     "goal": 3
+    },
+    {
+     "title": "Add portals to a hole",
+     "description": "Any Fairy Tale hole with a portal pair counts.",
+     "goal": 1
+    },
+    {
+     "title": "Have 220 guests at once",
+     "description": "",
+     "goal": 220
+    },
+    {
+     "title": "Earn $40,000 in one day",
+     "description": "",
+     "goal": 40000
+    },
+    {
+     "title": "Birdie in the fairy tale",
+     "description": "Birdie a Fairy Tale hole.",
+     "goal": 1
+    }
+   ],
+   "side": [
+    {
+     "title": "Royal gardens",
+     "description": "Place 10 Fairy Tale decorations.",
+     "goal": 10
+    },
+    {
+     "title": "A castle of your own",
+     "description": "Build the Castle.",
+     "goal": 1
+    },
+    {
+     "title": "Royal rating",
+     "description": "Reach 4.5★ with 200 reviews.",
+     "goal": 1
+    },
+    {
+     "title": "Hat trick",
+     "description": "Get 3 holes in one.",
+     "goal": 3
+    },
+    {
+     "title": "Nine lots",
+     "description": "Build a course on all nine Fairy Tale World lots.",
+     "goal": 9
+    }
+   ]
+  },
+  "dino": {
+   "main": [
+    {
+     "title": "Build 3 Dinosaur courses",
+     "description": "",
+     "goal": 3
+    },
+    {
+     "title": "Build the T-Rex statue",
+     "description": "Find it in Decor. It needs an open 3×3 patch inside a lot.",
+     "goal": 1
+    },
+    {
+     "title": "Have 260 guests at once",
+     "description": "",
+     "goal": 260
+    },
+    {
+     "title": "Earn $55,000 in one day",
+     "description": "",
+     "goal": 55000
+    },
+    {
+     "title": "Own 24 courses",
+     "description": "Fill the island with mini golf.",
+     "goal": 24
+    }
+   ],
+   "side": [
+    {
+     "title": "Lost world",
+     "description": "Place 10 Dinosaur decorations.",
+     "goal": 10
+    },
+    {
+     "title": "Jurassic par",
+     "description": "Play a Dinosaur hole at par or better.",
+     "goal": 1
+    },
+    {
+     "title": "Millionaire",
+     "description": "Have $1,000,000 in the bank.",
+     "goal": 1000000
+    },
+    {
+     "title": "Master designer",
+     "description": "Save 10 holes in the editor.",
+     "goal": 10
+    },
+    {
+     "title": "Nine lots",
+     "description": "Build a course on all nine Dinosaur World lots.",
+     "goal": 9
+    }
+   ]
+  }
+ },
+ "hole_templates": [
+  {
+   "n": "Opening Drive",
+   "r": [
+    "............",
+    "....gggg....",
+    "...gggCgg...",
+    "...gggggg...",
+    "....gggg....",
+    "...sgOggs...",
+    "...sggggs...",
+    "....gggg....",
+    "....gggg....",
+    "....gTgg....",
+    "....gggg....",
+    "............"
+   ]
+  },
+  {
+   "n": "Dogleg",
+   "r": [
+    "............",
+    ".gggg<<gggg.",
+    ".gggg<<gCgg.",
+    ".gggg<<gggg.",
+    ".ggg........",
+    ".ggg........",
+    ".gsg........",
+    ".ggg........",
+    ".ggg........",
+    ".gTg........",
+    ".ggg........",
+    "............"
+   ]
+  },
+  {
+   "n": "Windmill Walk",
+   "r": [
+    "............",
+    "...gggggg...",
+    "...ggggCg...",
+    "...gggggg...",
+    "....ggg.....",
+    "....ggg.....",
+    "....gWg.....",
+    "....ggg.....",
+    "....ggg.....",
+    "...gggggg...",
+    "...ggTsgg...",
+    "............"
+   ]
+  },
+  {
+   "n": "S-Bend",
+   "r": [
+    "............",
+    ".ggggg......",
+    ".gCggg......",
+    ".ggggg......",
+    "...gggggg...",
+    "...gggOgg...",
+    "...gggggg...",
+    "......ggggg.",
+    "......gsggg.",
+    "......ggggg.",
+    "......gggTg.",
+    "............"
+   ]
+  },
+  {
+   "n": "Island Hop",
+   "r": [
+    "............",
+    "..gggggggg..",
+    "..ggggCggg..",
+    "..gggggggg..",
+    "..hhhhgghh..",
+    "..hhhhgghh..",
+    "..gggggggg..",
+    "..gggggggg..",
+    "..ghhggggg..",
+    "..ghhggggg..",
+    "..ggggTggg..",
+    "............"
+   ]
+  },
+  {
+   "n": "Bumper Alley",
+   "r": [
+    "............",
+    "..gggggggg..",
+    "..ggggggCg..",
+    "..gOggOggg..",
+    "..gggggggg..",
+    "..ggOggOgg..",
+    "..gggggggg..",
+    "..gOggOggg..",
+    "..gggggggg..",
+    "..ggggs#gg..",
+    "..gTgggggg..",
+    "............"
+   ]
+  },
+  {
+   "n": "Hairpin",
+   "r": [
+    "............",
+    ".gggggggggg.",
+    ".gggggggggg.",
+    ".ggg....ggg.",
+    ".ggg....ggg.",
+    ".ggg....ggg.",
+    ".g^g....gsg.",
+    ".g^g....ggg.",
+    ".ggg....ggg.",
+    ".ggg....gCg.",
+    ".gTg....ggg.",
+    "............"
+   ]
+  },
+  {
+   "n": "Twin Lanes",
+   "r": [
+    "............",
+    "...gggggg...",
+    "..gggCgggg..",
+    "..gggggggg..",
+    "..gghhhhgg..",
+    "..gghhhhgg..",
+    "..gghhhhgg..",
+    "..gghhhhgg..",
+    "..gggggggg..",
+    "..gggggggg..",
+    "...ggTggg...",
+    "............"
+   ]
+  }
+ ],
+ "hole_name_words": {
+  "classic": [
+   "Lucky Bounce",
+   "The Long Putt",
+   "Corner Pocket",
+   "Garden Run",
+   "Breezy Bend",
+   "Sunny Side"
+  ],
+  "pirate": [
+   "Plank Walk",
+   "Crow's Nest",
+   "Barnacle Bay",
+   "Rum Runner",
+   "Cutlass Curve",
+   "Davy's Locker"
+  ],
+  "volcano": [
+   "Lava Lane",
+   "Ember Edge",
+   "Ash Alley",
+   "Magma Run",
+   "Caldera Curl",
+   "Hot Foot"
+  ],
+  "space": [
+   "Gravity Hop",
+   "Orbit Loop",
+   "Moon Crater",
+   "Star Drift",
+   "Warp Lane",
+   "Comet Tail"
+  ],
+  "west": [
+   "Dusty Trail",
+   "Gold Nugget",
+   "Saloon Door",
+   "Rattler Run",
+   "Mesa Bend",
+   "Spur Lane"
+  ],
+  "arctic": [
+   "Ice Slide",
+   "Snow Drift",
+   "Frosty Bend",
+   "Polar Run",
+   "Glacier Gap",
+   "Blizzard Bowl"
+  ],
+  "fantasy": [
+   "Royal Road",
+   "Wizard Bend",
+   "Fairy Ring",
+   "Dragon Gate",
+   "Moat Run",
+   "Crown Jewel"
+  ],
+  "dino": [
+   "Raptor Run",
+   "Fossil Pit",
+   "Tar Trap",
+   "Fern Gully",
+   "Egg Hunt",
+   "Rex Bend"
+  ]
+ },
+ "guide": {
+  "name": "Lion Oaks",
+  "first": "Lion"
+ },
+ "pet_breeds": {
+  "dog": [
+   {
+    "id": "golden",
+    "name": "Golden Retriever",
+    "coat": "#e2a650",
+    "coat2": "#f2c47c",
+    "belly": "#f6d9a4",
+    "ear": "flop",
+    "tail": "plume",
+    "muzzle": "long",
+    "size": 1
+   },
+   {
+    "id": "yellowlab",
+    "name": "Yellow Lab",
+    "coat": "#ecca8e",
+    "coat2": "#f7dfb2",
+    "belly": "#faeacb",
+    "ear": "flop",
+    "tail": "otter",
+    "muzzle": "long",
+    "size": 1
+   },
+   {
+    "id": "choclab",
+    "name": "Chocolate Lab",
+    "coat": "#734629",
+    "coat2": "#8f5c3a",
+    "belly": "#7c4e30",
+    "ear": "flop",
+    "tail": "otter",
+    "muzzle": "long",
+    "size": 1,
+    "nose": "#3b231a"
+   },
+   {
+    "id": "dalmatian",
+    "name": "Dalmatian",
+    "coat": "#fbfbf7",
+    "coat2": "#ffffff",
+    "belly": "#ffffff",
+    "ear": "flop",
+    "tail": "whip",
+    "muzzle": "long",
+    "size": 1,
+    "spots": "#22222a"
+   },
+   {
+    "id": "beagle",
+    "name": "Beagle",
+    "coat": "#cf8d48",
+    "coat2": "#e3a564",
+    "belly": "#fff7ea",
+    "ear": "long",
+    "tail": "flag",
+    "muzzle": "mid",
+    "size": 0.86,
+    "saddle": "#2c2426",
+    "blaze": true
+   },
+   {
+    "id": "corgi",
+    "name": "Corgi",
+    "coat": "#e48c38",
+    "coat2": "#f2a65a",
+    "belly": "#fff6e6",
+    "ear": "tall",
+    "tail": "stub",
+    "muzzle": "mid",
+    "size": 0.88,
+    "legs": 0.55,
+    "blaze": true
+   },
+   {
+    "id": "husky",
+    "name": "Husky",
+    "coat": "#737b8b",
+    "coat2": "#8e96a6",
+    "belly": "#f4f6fa",
+    "ear": "prick",
+    "tail": "curl",
+    "muzzle": "mid",
+    "size": 1.04,
+    "mask": "husky",
+    "eye": "#4fb3ff"
+   },
+   {
+    "id": "pug",
+    "name": "Pug",
+    "coat": "#e6c894",
+    "coat2": "#f0d8ac",
+    "belly": "#efd6aa",
+    "ear": "button",
+    "tail": "curl",
+    "muzzle": "flat",
+    "size": 0.78,
+    "mask": "pug"
+   },
+   {
+    "id": "shepherd",
+    "name": "German Shepherd",
+    "coat": "#c98b48",
+    "coat2": "#dba465",
+    "belly": "#dcaa6c",
+    "ear": "prick",
+    "tail": "brush",
+    "muzzle": "long",
+    "size": 1.1,
+    "saddle": "#2a211f",
+    "mask": "shepherd"
+   },
+   {
+    "id": "poodle",
+    "name": "Poodle",
+    "coat": "#f6f0e6",
+    "coat2": "#ffffff",
+    "belly": "#ffffff",
+    "ear": "poodle",
+    "tail": "pom",
+    "muzzle": "long",
+    "size": 0.94,
+    "fluffy": true
+   },
+   {
+    "id": "collie",
+    "name": "Border Collie",
+    "coat": "#2a2830",
+    "coat2": "#3c3a44",
+    "belly": "#ffffff",
+    "ear": "semi",
+    "tail": "plume",
+    "muzzle": "long",
+    "size": 1,
+    "blaze": true,
+    "collarWhite": true
+   }
+  ],
+  "cat": [
+   {
+    "id": "orange",
+    "name": "Orange Tabby",
+    "coat": "#f29a40",
+    "coat2": "#f8b867",
+    "belly": "#fde3bd",
+    "stripe": "#c4621a",
+    "eye": "#86c64a"
+   },
+   {
+    "id": "gray",
+    "name": "Gray Tabby",
+    "coat": "#9ca2ad",
+    "coat2": "#b8bdc6",
+    "belly": "#eceef2",
+    "stripe": "#5b616d",
+    "eye": "#e9b33c"
+   },
+   {
+    "id": "black",
+    "name": "Black Cat",
+    "coat": "#2a2930",
+    "coat2": "#3b3a44",
+    "belly": "#33323a",
+    "eye": "#f2c230"
+   },
+   {
+    "id": "siamese",
+    "name": "Siamese",
+    "coat": "#f3e6cf",
+    "coat2": "#fbf3e4",
+    "belly": "#fbf3e4",
+    "points": "#5a3f31",
+    "eye": "#5ab4ff"
+   },
+   {
+    "id": "calico",
+    "name": "Calico",
+    "coat": "#fbf6ee",
+    "coat2": "#ffffff",
+    "belly": "#ffffff",
+    "patch1": "#ee9240",
+    "patch2": "#2e2c32",
+    "eye": "#86c64a"
+   },
+   {
+    "id": "tuxedo",
+    "name": "Tuxedo",
+    "coat": "#2a2930",
+    "coat2": "#3b3a44",
+    "belly": "#ffffff",
+    "bib": true,
+    "eye": "#86c64a"
+   },
+   {
+    "id": "white",
+    "name": "Snowy White",
+    "coat": "#fbfbfd",
+    "coat2": "#ffffff",
+    "belly": "#ffffff",
+    "eye": "#5ab4ff",
+    "eye2": "#e9b33c"
+   },
+   {
+    "id": "mainecoon",
+    "name": "Maine Coon",
+    "coat": "#8c6545",
+    "coat2": "#a77f5c",
+    "belly": "#ead6b8",
+    "stripe": "#4f3625",
+    "eye": "#c9a332",
+    "fluffy": true
+   }
+  ]
+ },
+ "pet_names": {
+  "dog": [
+   "Buddy",
+   "Max",
+   "Bella",
+   "Cooper",
+   "Daisy",
+   "Charlie",
+   "Rosie",
+   "Biscuit",
+   "Maple",
+   "Scout",
+   "Pepper",
+   "Ziggy",
+   "Nala",
+   "Waffles",
+   "Peanut",
+   "Bear",
+   "Sunny",
+   "Rufus",
+   "Hazel",
+   "Tucker"
+  ],
+  "cat": [
+   "Whiskers",
+   "Mittens",
+   "Luna",
+   "Oliver",
+   "Cleo",
+   "Simba",
+   "Pumpkin",
+   "Shadow",
+   "Nugget",
+   "Pixel",
+   "Tiger",
+   "Misty",
+   "Socks",
+   "Ginger",
+   "Mochi",
+   "Felix",
+   "Olive",
+   "Toast"
+  ]
+ },
+ "collar_colors": [
+  "#e5483e",
+  "#39c25a",
+  "#ffcf3a",
+  "#ff6fae",
+  "#8b52f2",
+  "#ff9d1c"
+ ],
+ "player_icons": [
+  "av_7",
+  "av_0",
+  "av_1",
+  "av_6",
+  "av_3",
+  "av_5",
+  "av_4",
+  "av_2",
+  "pet",
+  "ball",
+  "flag"
+ ],
+ "guest_looks": [
+  {
+   "skin": "#f7d4b6",
+   "hair": "#f3e1ac",
+   "hs": "short",
+   "shirt": "#e5483e",
+   "st": "polo",
+   "pants": "#5a6f9a",
+   "shorts": false,
+   "shoes": "#e5483e",
+   "hat": null,
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#2f8df2"
+  },
+  {
+   "skin": "#c08454",
+   "hair": "#8a3a1a",
+   "hs": "curly",
+   "shirt": "#e5483e",
+   "st": "plain",
+   "pants": "#c9b48a",
+   "shorts": false,
+   "shoes": "#e5483e",
+   "hat": {
+    "t": "cap",
+    "c": "#ffffff"
+   },
+   "kid": false,
+   "glasses": "glasses",
+   "beard": false,
+   "acc": null,
+   "bal": "#2f8df2"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#f3e1ac",
+   "hs": "long",
+   "shirt": "#3a4a6a",
+   "st": "hawaii",
+   "pants": "#c9b48a",
+   "shorts": true,
+   "shoes": "#e5483e",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#dca276",
+   "hair": "#2a1a10",
+   "hs": "long",
+   "shirt": "#2f8df2",
+   "st": "plain",
+   "pants": "#1f2a44",
+   "shorts": false,
+   "shoes": "#e5483e",
+   "hat": null,
+   "kid": false,
+   "glasses": "shades",
+   "beard": false,
+   "acc": null,
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#9a6440",
+   "hair": "#151313",
+   "hs": "long",
+   "shirt": "#2f8df2",
+   "st": "plain",
+   "pants": "#3a3a44",
+   "shorts": true,
+   "shoes": "#2f8df2",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#2f8df2"
+  },
+  {
+   "skin": "#fde4cf",
+   "hair": "#151313",
+   "hs": "afro",
+   "shirt": "#ffffff",
+   "st": "tank",
+   "pants": "#e9e1cf",
+   "shorts": true,
+   "shoes": "#f4f4f4",
+   "hat": {
+    "t": "sunhat",
+    "c": "#6bd0ff"
+   },
+   "kid": true,
+   "glasses": "glasses",
+   "beard": false,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#d2d2d2",
+   "hs": "afro",
+   "shirt": "#ffe08a",
+   "st": "plain",
+   "pants": "#5a6f9a",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": "backpack",
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#c08454",
+   "hair": "#8a3a1a",
+   "hs": "long",
+   "shirt": "#ffe08a",
+   "st": "plain",
+   "pants": "#2a5a3a",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#7a4a2c",
+   "hair": "#2a1a10",
+   "hs": "bald",
+   "shirt": "#8b52f2",
+   "st": "polo",
+   "pants": "#3a3a44",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#2f8df2"
+  },
+  {
+   "skin": "#fde4cf",
+   "hair": "#d2d2d2",
+   "hs": "short",
+   "shirt": "#ffe08a",
+   "st": "logo",
+   "pants": "#5a6f9a",
+   "shorts": true,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": "backpack",
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#151313",
+   "hs": "spiky",
+   "shirt": "#ffcf3a",
+   "st": "hawaii",
+   "pants": "#5a6f9a",
+   "shorts": true,
+   "shoes": "#e5483e",
+   "hat": null,
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": "icecream",
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#dca276",
+   "hair": "#f3e1ac",
+   "hs": "bun",
+   "shirt": "#ffe08a",
+   "st": "logo",
+   "pants": "#e9e1cf",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ffcf3a"
+  },
+  {
+   "skin": "#dca276",
+   "hair": "#151313",
+   "hs": "long",
+   "shirt": "#ffe08a",
+   "st": "stripe",
+   "pants": "#2a5a3a",
+   "shorts": true,
+   "shoes": "#e5483e",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": "camera",
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#efc19d",
+   "hair": "#d2d2d2",
+   "hs": "spiky",
+   "shirt": "#f05a8a",
+   "st": "tank",
+   "pants": "#5a6f9a",
+   "shorts": false,
+   "shoes": "#2f8df2",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#2f8df2"
+  },
+  {
+   "skin": "#dca276",
+   "hair": "#151313",
+   "hs": "short",
+   "shirt": "#39c25a",
+   "st": "logo",
+   "pants": "#c9b48a",
+   "shorts": true,
+   "shoes": "#2f8df2",
+   "hat": {
+    "t": "beanie",
+    "c": "#ff6fae"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#f3e1ac",
+   "hs": "spiky",
+   "shirt": "#ffe08a",
+   "st": "plain",
+   "pants": "#1f2a44",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": {
+    "t": "cap",
+    "c": "#39c25a"
+   },
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": "balloon",
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#5c3520",
+   "hair": "#151313",
+   "hs": "afro",
+   "shirt": "#9be26a",
+   "st": "stripe",
+   "pants": "#5a6f9a",
+   "shorts": false,
+   "shoes": "#2a2a30",
+   "hat": null,
+   "kid": false,
+   "glasses": "shades",
+   "beard": true,
+   "acc": null,
+   "bal": "#8b52f2"
+  },
+  {
+   "skin": "#dca276",
+   "hair": "#4a2e1a",
+   "hs": "short",
+   "shirt": "#ffe08a",
+   "st": "logo",
+   "pants": "#2f4a7a",
+   "shorts": false,
+   "shoes": "#e5483e",
+   "hat": {
+    "t": "sunhat",
+    "c": "#ffe08a"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#8b52f2"
+  },
+  {
+   "skin": "#fde4cf",
+   "hair": "#4a2e1a",
+   "hs": "long",
+   "shirt": "#8b52f2",
+   "st": "plain",
+   "pants": "#6b4a2a",
+   "shorts": false,
+   "shoes": "#2a2a30",
+   "hat": null,
+   "kid": false,
+   "glasses": "shades",
+   "beard": false,
+   "acc": null,
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#fde4cf",
+   "hair": "#4a2e1a",
+   "hs": "short",
+   "shirt": "#e5483e",
+   "st": "plain",
+   "pants": "#6b4a2a",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#e9c477",
+   "hs": "long",
+   "shirt": "#ffcf3a",
+   "st": "polo",
+   "pants": "#2f4a7a",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": {
+    "t": "cap",
+    "c": "#6bd0ff"
+   },
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": "balloon",
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#c08454",
+   "hair": "#2a1a10",
+   "hs": "pony",
+   "shirt": "#ffcf3a",
+   "st": "polo",
+   "pants": "#2f4a7a",
+   "shorts": false,
+   "shoes": "#2f8df2",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#7a4a2c",
+   "hair": "#2a1a10",
+   "hs": "short",
+   "shirt": "#e5483e",
+   "st": "plain",
+   "pants": "#c9b48a",
+   "shorts": false,
+   "shoes": "#e5483e",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#fde4cf",
+   "hair": "#8a3a1a",
+   "hs": "short",
+   "shirt": "#9be26a",
+   "st": "polo",
+   "pants": "#6b4a2a",
+   "shorts": false,
+   "shoes": "#2f8df2",
+   "hat": {
+    "t": "visor",
+    "c": "#9be26a"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": "bag",
+   "bal": "#2f8df2"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#f3e1ac",
+   "hs": "bald",
+   "shirt": "#ff6fae",
+   "st": "tank",
+   "pants": "#c9b48a",
+   "shorts": true,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": true,
+   "acc": "backpack",
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#d2d2d2",
+   "hs": "short",
+   "shirt": "#ffcf3a",
+   "st": "polo",
+   "pants": "#2f4a7a",
+   "shorts": true,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ffcf3a"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#7a4a24",
+   "hs": "long",
+   "shirt": "#ffe08a",
+   "st": "plain",
+   "pants": "#2f4a7a",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": true,
+   "acc": "backpack",
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#c08454",
+   "hair": "#c98a3a",
+   "hs": "buzz",
+   "shirt": "#ffffff",
+   "st": "polo",
+   "pants": "#2f4a7a",
+   "shorts": false,
+   "shoes": "#2f8df2",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": "camera",
+   "bal": "#8b52f2"
+  },
+  {
+   "skin": "#efc19d",
+   "hair": "#f3e1ac",
+   "hs": "afro",
+   "shirt": "#3a4a6a",
+   "st": "logo",
+   "pants": "#6b4a2a",
+   "shorts": false,
+   "shoes": "#e5483e",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ffcf3a"
+  },
+  {
+   "skin": "#c08454",
+   "hair": "#f3e1ac",
+   "hs": "spiky",
+   "shirt": "#ffffff",
+   "st": "polo",
+   "pants": "#6b4a2a",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": {
+    "t": "bucket",
+    "c": "#20b2aa"
+   },
+   "kid": false,
+   "glasses": "glasses",
+   "beard": false,
+   "acc": null,
+   "bal": "#8b52f2"
+  },
+  {
+   "skin": "#fde4cf",
+   "hair": "#2a1a10",
+   "hs": "long",
+   "shirt": "#2f8df2",
+   "st": "tank",
+   "pants": "#e9e1cf",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": "icecream",
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#9a6440",
+   "hair": "#4a2e1a",
+   "hs": "buzz",
+   "shirt": "#ffcf3a",
+   "st": "tank",
+   "pants": "#5a6f9a",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": {
+    "t": "cap",
+    "c": "#2f8df2"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": true,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#fde4cf",
+   "hair": "#e9c477",
+   "hs": "pony",
+   "shirt": "#2f8df2",
+   "st": "hawaii",
+   "pants": "#e9e1cf",
+   "shorts": false,
+   "shoes": "#2f8df2",
+   "hat": {
+    "t": "cap",
+    "c": "#ff6fae"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#dca276",
+   "hair": "#d2d2d2",
+   "hs": "buzz",
+   "shirt": "#ffffff",
+   "st": "stripe",
+   "pants": "#6b4a2a",
+   "shorts": false,
+   "shoes": "#2a2a30",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#7a4a2c",
+   "hair": "#8a3a1a",
+   "hs": "pony",
+   "shirt": "#ffe08a",
+   "st": "plain",
+   "pants": "#2f4a7a",
+   "shorts": true,
+   "shoes": "#2f8df2",
+   "hat": {
+    "t": "visor",
+    "c": "#ff6fae"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#7a4a2c",
+   "hair": "#c98a3a",
+   "hs": "spiky",
+   "shirt": "#ff6fae",
+   "st": "polo",
+   "pants": "#3a3a44",
+   "shorts": true,
+   "shoes": "#e5483e",
+   "hat": null,
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": "balloon",
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#5c3520",
+   "hair": "#e9c477",
+   "hs": "curly",
+   "shirt": "#e5483e",
+   "st": "plain",
+   "pants": "#c9b48a",
+   "shorts": true,
+   "shoes": "#2a2a30",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#c08454",
+   "hair": "#f3e1ac",
+   "hs": "curly",
+   "shirt": "#3a4a6a",
+   "st": "polo",
+   "pants": "#2f4a7a",
+   "shorts": true,
+   "shoes": "#f4f4f4",
+   "hat": {
+    "t": "bucket",
+    "c": "#f05a8a"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": true,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#5c3520",
+   "hair": "#151313",
+   "hs": "short",
+   "shirt": "#20b2aa",
+   "st": "tank",
+   "pants": "#6b4a2a",
+   "shorts": false,
+   "shoes": "#2a2a30",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#9a6440",
+   "hair": "#f3e1ac",
+   "hs": "long",
+   "shirt": "#f05a8a",
+   "st": "polo",
+   "pants": "#1f2a44",
+   "shorts": true,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": "glasses",
+   "beard": true,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#2a1a10",
+   "hs": "afro",
+   "shirt": "#ffffff",
+   "st": "hawaii",
+   "pants": "#1f2a44",
+   "shorts": true,
+   "shoes": "#e5483e",
+   "hat": {
+    "t": "bucket",
+    "c": "#ffe08a"
+   },
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#7a4a2c",
+   "hair": "#d2d2d2",
+   "hs": "pony",
+   "shirt": "#3a4a6a",
+   "st": "stripe",
+   "pants": "#5a6f9a",
+   "shorts": true,
+   "shoes": "#f4f4f4",
+   "hat": null,
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#2f8df2"
+  },
+  {
+   "skin": "#dca276",
+   "hair": "#e9c477",
+   "hs": "buzz",
+   "shirt": "#20b2aa",
+   "st": "hawaii",
+   "pants": "#1f2a44",
+   "shorts": false,
+   "shoes": "#2f8df2",
+   "hat": {
+    "t": "visor",
+    "c": "#ffcf3a"
+   },
+   "kid": false,
+   "glasses": "shades",
+   "beard": false,
+   "acc": null,
+   "bal": "#ff5b4f"
+  },
+  {
+   "skin": "#f7d4b6",
+   "hair": "#c98a3a",
+   "hs": "long",
+   "shirt": "#ff6fae",
+   "st": "tank",
+   "pants": "#1f2a44",
+   "shorts": true,
+   "shoes": "#2f8df2",
+   "hat": null,
+   "kid": false,
+   "glasses": "glasses",
+   "beard": false,
+   "acc": "backpack",
+   "bal": "#39c25a"
+  },
+  {
+   "skin": "#9a6440",
+   "hair": "#4a2e1a",
+   "hs": "curly",
+   "shirt": "#2f8df2",
+   "st": "plain",
+   "pants": "#1f2a44",
+   "shorts": true,
+   "shoes": "#e5483e",
+   "hat": {
+    "t": "cap",
+    "c": "#6bd0ff"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#dca276",
+   "hair": "#8a3a1a",
+   "hs": "short",
+   "shirt": "#e5483e",
+   "st": "plain",
+   "pants": "#e9e1cf",
+   "shorts": false,
+   "shoes": "#2a2a30",
+   "hat": null,
+   "kid": true,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#8b52f2"
+  },
+  {
+   "skin": "#9a6440",
+   "hair": "#f3e1ac",
+   "hs": "short",
+   "shirt": "#6bd0ff",
+   "st": "plain",
+   "pants": "#5a6f9a",
+   "shorts": true,
+   "shoes": "#e5483e",
+   "hat": {
+    "t": "bucket",
+    "c": "#ff9d1c"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": false,
+   "acc": null,
+   "bal": "#ff6fae"
+  },
+  {
+   "skin": "#c08454",
+   "hair": "#8a3a1a",
+   "hs": "bald",
+   "shirt": "#8b52f2",
+   "st": "plain",
+   "pants": "#3a3a44",
+   "shorts": false,
+   "shoes": "#f4f4f4",
+   "hat": {
+    "t": "cap",
+    "c": "#39c25a"
+   },
+   "kid": false,
+   "glasses": null,
+   "beard": true,
+   "acc": null,
+   "bal": "#ff5b4f"
+  }
+ ],
+ "staff_looks": {
+  "janitor": {
+   "skin": "#efc19d",
+   "hair": "#2a1a10",
+   "hs": "short",
+   "shirt": "#3aa35a",
+   "st": "polo",
+   "pants": "#2a5a3a",
+   "shoes": "#2a2a30",
+   "hat": {
+    "t": "cap",
+    "c": "#2a8a4a"
+   },
+   "tool": "broom"
+  },
+  "mechanic": {
+   "skin": "#c08454",
+   "hair": "#151313",
+   "hs": "short",
+   "shirt": "#ff8c1a",
+   "st": "overall",
+   "pants": "#3a4a6a",
+   "shoes": "#2a2a30",
+   "hat": {
+    "t": "cap",
+    "c": "#ff8c1a"
+   },
+   "tool": "wrench"
+  },
+  "entertainer": {
+   "mascot": true,
+   "shirt": "#2f8df2",
+   "skin": "#fff"
+  }
+ },
+ "lion_oaks_look": {
+  "skin": "#6e4429",
+  "hair": "#17110f",
+  "hs": "buzz",
+  "shirt": "#d93a36",
+  "st": "polo",
+  "collar": "#ffffff",
+  "pants": "#c8b083",
+  "shoes": "#5a3a22",
+  "beard": true,
+  "badge": true,
+  "big": true
+ },
+ "guest_first_names": [
+  "Ava",
+  "Liam",
+  "Mia",
+  "Noah",
+  "Zoe",
+  "Eli",
+  "Ivy",
+  "Leo",
+  "Ruby",
+  "Max",
+  "Luna",
+  "Finn",
+  "Nora",
+  "Owen",
+  "Isla",
+  "Jack",
+  "Maya",
+  "Theo",
+  "Lily",
+  "Sam",
+  "Rosa",
+  "Kai",
+  "Ella",
+  "Ben",
+  "Cora",
+  "Dev",
+  "Hana",
+  "Omar",
+  "Pia",
+  "Raj",
+  "Tess",
+  "Uma",
+  "Wes",
+  "Yara",
+  "Ari",
+  "Bea",
+  "Cal",
+  "Dina",
+  "Ezra",
+  "Faye",
+  "Gus",
+  "Hugo",
+  "Iris",
+  "Jude",
+  "Kira",
+  "Lou",
+  "Milo",
+  "Nia",
+  "Otto",
+  "Quin",
+  "Amara",
+  "Kofi",
+  "Imani",
+  "Malik",
+  "Zuri",
+  "Andre",
+  "Keisha",
+  "Darius"
+ ],
+ "staff_names": [
+  "Pat",
+  "Rory",
+  "Sky",
+  "Jo",
+  "Alex",
+  "Casey",
+  "Drew",
+  "Frankie",
+  "Jamie",
+  "Kit",
+  "Morgan",
+  "Reese",
+  "Robin",
+  "Sasha",
+  "Toni",
+  "Val"
+ ],
+ "guest_thoughts": {
+  "food": [
+   "🍔",
+   "I’m hungry"
+  ],
+  "drink": [
+   "🥤",
+   "I’m so thirsty"
+  ],
+  "toilet": [
+   "🚻",
+   "I need a restroom"
+  ],
+  "rest": [
+   "🪑",
+   "My feet hurt"
+  ],
+  "litter": [
+   "🗑️",
+   "Yuck, litter everywhere"
+  ],
+  "pricey": [
+   "💸",
+   "That course costs too much"
+  ],
+  "entry": [
+   "💸",
+   "The entry fee is too high"
+  ],
+  "closed": [
+   "🚧",
+   "That course is closed"
+  ],
+  "queue": [
+   "⏳",
+   "The line was too long"
+  ],
+  "love": [
+   "😍",
+   "I loved that course"
+  ],
+  "fun": [
+   "😊",
+   "Having a great time"
+  ],
+  "lost": [
+   "❓",
+   "I can’t find a path there"
+  ],
+  "bored": [
+   "😐",
+   "There’s not much to do"
+  ],
+  "broke": [
+   "😠",
+   "The course broke down"
+  ],
+  "pretty": [
+   "🌸",
+   "This park is so pretty"
+  ],
+  "night": [
+   "🌙",
+   "It’s dark around here"
+  ]
+ }
+}
