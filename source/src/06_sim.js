@@ -121,23 +121,25 @@ function spawnPerHour(){
  return D*4.6*rf*wf*mf*gr;
 }
 function parkDraw(reachable=false){
- let draw=0;const counted=new Set();
+ let draw=0;
  const courses=[...park.courses.values()].filter(c=>Architect.available(c)&&(!reachable||objOfCourse(c)?.acc?.length));
+ const routes=courses.filter(c=>c.architect);
+ const counted=routes.length?new Set():null;
  for(const c of courses)if(!c.architect){
   draw+=c.holes.length*(.45+c.q/110)*THEMES[c.theme].mult;
-  c.holes.forEach(h=>counted.add(h.id));
+  if(counted)c.holes.forEach(h=>counted.add(h.id));
  }
- for(const c of courses)if(c.architect)for(const h of c.holes)if(!counted.has(h.id)&&Architect.usable(h)){
+ for(const c of routes)for(const h of c.holes)if(!counted.has(h.id)&&Architect.usable(h)){
   counted.add(h.id);draw+=(.45+h.q/110)*THEMES[h.theme].mult;
  }
  return draw;
 }
-function spawnGuest(){
- const li=rint(0,LOOKS.length-1),L=LOOKS[li];
+function spawnGuest(allowReturn=true){
+ const returning=allowReturn?Architect.takeReturn():null,li=returning?.[2]??rint(0,LOOKS.length-1),L=LOOKS[li];
  const g={id:park.nextId++,x:PIER_END.x+.5+rrange(-.2,.2),y:PIER_END.y+.92,ix:PIER_END.x,iy:PIER_END.y,nx:PIER_END.x,ny:PIER_END.y,ox:rrange(-.22,.22),oy:rrange(-.22,.22),look:li,
   spd:(L.kid?1.75:1.5)*rrange(.9,1.1),state:'arrive',target:0,course:null,timer:0,money:Math.round((L.kid?rint(25,60):rint(45,130))*(1+.22*Math.max(0,park.unlocked.size-2))),hap:rint(62,80),
-  hunger:rint(55,100),thirst:rint(50,100),bladder:rint(60,100),energy:rint(70,100),fun:rint(10,40),pref:rint(2,4),patience:rint(8,18),played:[],enter:park.minute,stay:rint(130,300),
-  name:rpick(FIRST_NAMES),trash:0,th:null,tht:0,fr:rnd()*4,dir:0,flip:false,wander:0,prev:-1,portrait:rint(0,6),slot:rnd()};
+  hunger:rint(55,100),thirst:rint(50,100),bladder:rint(60,100),energy:rint(70,100),fun:rint(10,40),pref:returning?.[3]??rint(2,4),patience:rint(8,18),played:[],enter:park.minute,stay:rint(130,300),
+  name:returning?.[4]??rpick(FIRST_NAMES),returnCourse:returning?.[1]??null,trash:0,th:null,tht:0,fr:rnd()*4,dir:0,flip:false,wander:0,prev:-1,portrait:rint(0,6),slot:rnd()};
  park.guests.push(g);
 }
 const fieldOf=g=>g.tmode==='gate'?Nav.gateF:g.tmode==='exit'?Nav.exitF:g.tmode==='obj'?Nav.fields.get(g.target):null;
@@ -149,6 +151,7 @@ function nextWander(g){const opts=[];for(const[dx,dy]of DIRS){const x=g.ix+dx,y=
  if(!opts.length)return false;const o=opts[Math.floor(rnd()*opts.length)];g.nx=o[0];g.ny=o[1];return true;}
 function leave(g){g.state='leave';g.tmode='exit';g.target=0;if(!stepToward(g,Nav.exitF)){const f=Nav.exitF;if(!f||f[idx(g.ix,g.iy)]!==0){g.gone=true;review(g);}}}
 function review(g){if(g.reviewed)return;g.reviewed=true;const s=clamp(Math.round(g.hap/20+rrange(-.6,.6)),1,5);park.rating.sum+=s;park.rating.n++;park.stats.reviews=(park.stats.reviews||0)+1;
+ if(g.archFavorite)Architect.inviteReturn(g);
  if(rnd()<.06){const lines={5:['Best mini golf ever!','Amazing park!','We’ll be back!'],4:['Great courses','Really fun day'],3:['Pretty good','Not bad'],2:['Could be cleaner','Too pricey'],1:['Disappointing','Not fun at all']}[s];feed('★'.repeat(s),`${g.name}: “${rpick(lines)}”`);}}
 function goTo(g,o,course=null){g.target=o.id;g.targetCourse=course;g.tmode='obj';g.state='walk';const f=Nav.fields.get(o.id);if(f&&f[idx(g.ix,g.iy)]===0){act(g);return;}if(!stepToward(g,f)){think(g,'lost');g.state='idle';g.timer=1;}}
 function nearestSvc(g,svc){let best=null,bd=1e9;const i=idx(g.ix,g.iy);
@@ -158,7 +161,7 @@ function pickCourse(g){let best=null,bs=.06;const i=idx(g.ix,g.iy);
  for(const c of park.courses.values()){if(!Architect.available(c))continue;const o=objOfCourse(c);if(!o)continue;const f=Nav.fields.get(o.id);if(!f||f[i]<0)continue;
   if(c.fee>g.money)continue;const val=courseValue(c)*DIFF.price[park.diff];if(c.fee>val*1.7){continue;}
   const avgPar=c.par/c.holes.length,dm=1-Math.abs(avgPar-g.pref)*.12;
-  const nov=g.played.includes(c.id)?(g.favorites?.has(c.id)?.48:.25):1;
+  const nov=g.played.includes(c.id)?(g.favorites?.has(c.id)?.48:.25):g.returnCourse===c.id?1.5:1;
   const qp=Architect.canAdmit(c,g)?1:.33;
   const ideal=LOOKS[g.look].kid?3:g.pref>=4?12:6;
   const length=c.architect?1/(1+Math.abs(c.size-ideal)*.048):1;
@@ -192,7 +195,11 @@ function startPlay(g,c){
  if(g.state==='play'||!Architect.canAdmit(c,g)||!Architect.reserve(g,c.holes[0]))return false;
  g.state='play';g.course=c.id;g.holeIndex=0;g.dur=g.timer=2.2*rrange(.85,1.2);g.golfWait=0;
  c.playingN++;g.money-=c.fee;earn(c.fee,'course');c.revToday+=c.fee;c.revTotal+=c.fee;c.playsToday++;c.plays++;
- if(c.architect){c.visitors.starts++;if(g.played.includes(c.id))c.visitors.repeat++;}
+ if(c.architect){
+  c.visitors.starts++;
+  if(g.played.includes(c.id))c.visitors.repeat++;
+  else if(g.returnCourse===c.id)c.visitors.returned++;
+ }
  const o=objOfCourse(c);if(o&&rnd()<.5)Fx.float(o.x+2,o.y+2,'+$'+c.fee,'#ffd84a');Snd.play('coin');return true;
 }
 function nextGuestHole(g,c){

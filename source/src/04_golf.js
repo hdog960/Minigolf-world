@@ -288,7 +288,7 @@ const Golf={on:false,mode:'practice',W:null,ball:null,hole:null,course:null,idx:
   el.classList.add('world-arrival');
   el.innerHTML=`<img alt="" src="${imgUrl('logo_'+h.theme)}"><small>${esc(theme.name)} · Hole ${this.idx+1}</small><b>${esc(h.name)}</b><button class="btn ghost xs" data-act="skipWorld">Skip</button>`;
   clearTimeout(this._it);this._it=setTimeout(()=>{el.hidden=true;},1550);
-  Snd.play('whoosh');
+  Snd.worldArrival(h.theme);
  },
  close(){const back=this.returnSheet;this.returnSheet=null;this.on=false;$('#golf').hidden=true;Editor.stop();this.hideBanner();App.setMode(App.hasPark()?'park':'title');if(App.hasPark()){UI.refresh(true);Save.auto();if(back)UI.openSheet('architect',back);}Snd.play('close');},
  resize(){

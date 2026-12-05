@@ -1,12 +1,13 @@
 /* ============================== COURSE ARCHITECT ============================== */
 const ARCHITECT_LENGTHS={3:'Mini',6:'Short',9:'Standard',18:'Championship'};
 const ARCHITECT_HOLE_CAP=4;
+const architectGuestRoutes=new WeakMap();
 const architectName=(value,fallback,limit=36)=>typeof value==='string'&&value.trim()?value.trim().slice(0,limit):fallback;
 const architectCount=(n,max=1e9)=>Number.isFinite(n)?clamp(Math.floor(n),0,max):0;
 const architectReference=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(id)&&id!=='__proto__';
-const architectStats=()=>({starts:0,finished:0,repeat:0,rating:0,price:0,difficulty:0,variety:0,favorite:null,days:[]});
+const architectStats=()=>({starts:0,finished:0,repeat:0,returned:0,rating:0,price:0,difficulty:0,variety:0,favorite:null,days:[]});
 const Architect={
- blank(){return{holes:new Map(),courses:new Map(),featured:null,awards:{},occupancy:new Map()};},
+ blank(){return{holes:new Map(),courses:new Map(),featured:null,awards:{},returns:[],occupancy:new Map()};},
  get(id){return park.architect.courses.get(id);},
  hole(id){return park.architect.holes.get(id);},
  register(h,site=null){
@@ -60,7 +61,7 @@ const Architect={
  createHole(theme){
   if(!park.unlocked.has(theme)||!Object.hasOwn(THEMES,theme))return null;
   const h=holeFromRows(TPL[0].r,THEMES[theme].short+' design',theme);
-  h.draft=true;h.custom=true;h.updated=Date.now();
+  h.draft=true;h.custom=true;h.independent=true;h.updated=Date.now();
   this.register(h);Save.now(false);return h;
  },
  writeHole(old,draft,build){
@@ -71,7 +72,7 @@ const Architect={
   const cost=build&&old.draft?Math.round(ITEMS.course.perHole*THEMES[old.theme].mult):0;
   if(cost&&!spend(cost,'build'))return null;
   if(!build&&!old.draft){
-   const copy=finishHole({...draft,id:undefined,best:null,ach:{},draft:true,custom:true,updated:Date.now()});
+   const copy=finishHole({...draft,id:undefined,best:null,ach:{},draft:true,custom:true,independent:true,updated:Date.now()});
    this.register(copy);Save.now(false);return copy;
   }
   const wasDraft=old.draft;
@@ -93,9 +94,9 @@ const Architect={
   Save.now(false);return true;
  },
  makeCourse(name='Custom course',size=3){
-  const c={id:park.nextId++,architect:true,name:architectName(name,'Custom course'),size:ARCHITECT_LENGTHS[size]?size:3,
+  const c={id:park.nextId++,architect:true,name:architectName(name,'Custom course'),size:Object.hasOwn(ARCHITECT_LENGTHS,size)?Number(size):3,
    status:'draft',slots:[],host:null,open:false,fee:10,plays:0,playsToday:0,revToday:0,revTotal:0,playingN:0,
-   revisions:[],visitors:architectStats(),cond:100,broken:false};
+   lastEventDay:0,revisions:[],visitors:architectStats(),cond:100,broken:false};
   park.architect.courses.set(c.id,c);this.sync(c);return c;
  },
  duplicate(c){
@@ -109,7 +110,7 @@ const Architect={
   return true;
  },
  setSlots(c,slots,size=c.size){
-  if(!this.editable(c)||!ARCHITECT_LENGTHS[size]||slots.length>size||
+  if(!this.editable(c)||!Object.hasOwn(ARCHITECT_LENGTHS,size)||slots.length>size||
    slots.some(id=>!architectReference(id))||new Set(slots).size!==slots.length)return false;
   c.slots=slots;c.size=size;this.sync(c);Save.now(false);return true;
  },
@@ -117,6 +118,7 @@ const Architect={
   c.holes=c.slots.map(id=>this.hole(id)).filter(h=>this.eligible(h));
   c.ready=c.slots.length===c.size&&c.holes.length===c.size&&new Set(c.slots).size===c.size;
   c.worlds=[...new Set(c.holes.map(h=>h.theme))];
+  c.sites=[...new Set(c.holes.map(h=>h.site).filter(id=>id!==null))];
   c.par=c.holes.reduce((total,h)=>total+h.par,0);
   c.variety=new Set(c.holes.flatMap(h=>[...h.t,...h.o.map(o=>o.k)])).size;
   c.q=Math.round(c.holes.reduce((total,h)=>total+h.q,0)/Math.max(1,c.holes.length));
@@ -133,7 +135,12 @@ const Architect={
   }
  },
  playable(c){return c?.ready&&c.status!=='archived';},
- available(c){return c.open&&!c.broken&&(!c.architect||c.ready&&this.host(c)&&!this.host(c).broken);},
+ available(c){
+  if(!c.open||c.broken)return false;
+  if(!c.architect)return true;
+  const site=this.host(c);
+  return c.status==='published'&&!!site&&!site.broken&&c.ready&&c.sites.every(id=>!this.physical(id)?.broken);
+ },
  clearQueues(c){
   for(const g of park.guests)if(g.course===c.id&&g.state==='queue'){g.course=null;g.state='idle';g.timer=.2;}
  },
@@ -176,7 +183,8 @@ const Architect={
   let rec=c.revisions.find(r=>r.key===c.key);
   if(!rec){
    rec={key:c.key,n:(c.revisions.at(-1)?.n||0)+1,par:c.par,holes:c.holes.map(h=>[h.name,h.theme,h.par]),
-    played:0,ranked:0,strokes:0,aces:0,best:null,last:0,recent:[],events:[],tournaments:0};
+    played:0,ranked:0,strokes:0,aces:0,best:null,last:0,recent:[],events:[],tournaments:0,lastEventDay:0,
+    perHole:c.holes.map(()=>[0,0,0,0])};
    c.revisions.push(rec);
   }
   return rec;
@@ -185,13 +193,18 @@ const Architect={
   const rec=this.revision(c),ranked=!total.pickups,now=Date.now();
   rec.played++;rec.last=now;
   rec.recent.push([now,...r.results.map(h=>h.picked?-h.strokes:h.strokes)]);if(rec.recent.length>10)rec.recent.shift();
+  r.results.forEach((h,i)=>{
+   if(h.picked)return;
+   const row=rec.perHole[i];row[0]++;row[1]+=h.strokes;row[2]=row[2]?Math.min(row[2],h.strokes):h.strokes;
+   if(h.strokes===1)row[3]++;
+  });
   if(ranked){
    rec.ranked++;rec.strokes+=total.strokes;
    rec.aces+=r.results.filter(h=>h.strokes===1).length;
    if(!rec.best||total.strokes<rec.best.strokes){rec.best={strokes:total.strokes,penalties:total.penalties,playedAt:now};r.personalBest=true;}
    if(total.strokes<=c.par)this.award('under-par','Architect at par');
-   const tour=this.tour(c);
-   if(tour){r.tour=tour;this.award('tour:'+tour,'World Tour · '+c.worlds.length+' worlds');}
+   const tour=r.tourKey;
+   if(tour){r.tour=tour;this.award('tour:'+tour,'World Tour · '+tour.split('/').length+' worlds');}
   }
   c.record=rec.best;
   if(r.kind==='tournament')this.finishTournament(c,r,rec,total);
@@ -216,13 +229,16 @@ const Architect={
   }
  },
  begin(c,kind='play'){
-  if(!this.playable(c)||kind!=='test'&&(c.status!=='published'||!this.host(c)))return false;
-  if(kind==='tournament'&&!this.tournamentReady(c))return false;
+  if(!this.canBegin(c,kind))return false;
   const site=objOfCourse(c);
   if(kind!=='test'&&Owner.walking()&&site&&!Owner.nearObject(site)){
    UI.closeSheet();Owner.approach({o:site},{id:c.id,kind});return true;
   }
   CourseRound.start(c,kind);return true;
+ },
+ canBegin(c,kind){
+  return this.playable(c)&&(kind==='test'||c.status==='published'&&!!this.host(c)&&
+   (kind==='play'||kind==='tournament'&&this.tournamentReady(c)));
  },
  reserve(g,h){
   const counts=park.architect.occupancy,count=counts.get(h.id)||0;
@@ -236,6 +252,15 @@ const Architect={
   g.golfHole=null;
  },
  usable(h){return !this.physical(h.site)?.broken;},
+ guestRoute(h){
+  const cached=architectGuestRoutes.get(h);
+  if(cached?.rev===h.rev)return cached.points;
+  const a=analyzeHole(h);
+  const points=(a.path||[]).filter((_,i,list)=>i%2===0||i===list.length-1)
+   .map(i=>[((i%GW)+.5)/3,((i/GW|0)+.5)/3]);
+  const route=points.length>1?points:[[1,3],[3,1]];
+  architectGuestRoutes.set(h,{rev:h.rev,points:route});return route;
+ },
  canAdmit(c,g){
   const h=c.holes[0];
   return this.available(c)&&h&&g.money>=c.fee&&c.playingN<courseCap(c)&&this.usable(h)&&
@@ -249,11 +274,23 @@ const Architect={
   }
   return (holes+detached.size)*30/12;
  },
+ inviteReturn(g){
+  const backlog=park.architect.returns,c=this.get(g.archFavorite);
+  if(!c||c.status!=='published'||g.hap<52||backlog.length>=40||rnd()>.27)return;
+  backlog.push([park.day+rint(1,3),c.id,g.look,g.pref,g.name]);
+ },
+ takeReturn(){
+  const backlog=park.architect.returns;
+  if(!backlog.length||rnd()>.15)return null;
+  const i=backlog.findIndex(([day])=>day<=park.day);
+  return i<0?null:backlog.splice(i,1)[0];
+ },
  guestFeedback(c,g,enjoy){
   if(!c.architect)return;
   const s=c.visitors;
   const rating=clamp(Math.round(enjoy/20),1,5);
   s.finished++;s.rating+=rating;s.price+=c.fee>courseValue(c)?1:0;
+  if(enjoy>=56)g.archFavorite=c.id;
   s.difficulty+=c.par/c.size>g.pref+.5?1:0;s.variety+=c.worlds.length>1?1:0;
   const favorite=c.holes.reduce((a,h)=>Math.abs(h.par-g.pref)<Math.abs(a.par-g.pref)?h:a);
   const votes=c.favorites||(c.favorites=Object.create(null));

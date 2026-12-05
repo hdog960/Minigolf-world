@@ -17,6 +17,13 @@ const Snd={ctx:null,master:null,sfx:null,mus:null,on:true,musicOn:true,unlocked:
  setOn(v){this.on=v;if(this.master)this.master.gain.value=v?.9:0;if(v)this.unlock();},
  setMusic(v){this.musicOn=v;if(this.mus&&this.ctx)this.mus.gain.setTargetAtTime(v?.3:0,this.ctx.currentTime,.3);},
  ok(){return this.on&&this.ctx&&this.ctx.state==='running';},
+ worldArrival(theme){
+  if(!this.ok())return;
+  const notes={classic:[392,523,659],pirate:[330,440,587],volcano:[196,233,294],space:[392,587,784],
+   west:[294,392,494],arctic:[523,659,880],fantasy:[440,659,988],dino:[262,392,523]}[theme];
+  const sound=theme==='pirate'||theme==='volcano'?'triangle':'sine';
+  notes?.forEach((f,i)=>this.tone(f,.22,sound,.077,i*.069));
+ },
  tone(f,dur,type='sine',vol=.2,when=0,f2=null,dest=null,attack=.005){
   const c=this.ctx,t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);

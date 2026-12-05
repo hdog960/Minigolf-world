@@ -267,6 +267,8 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
     c.drawImage(sp.cv,wx-sp.ax,wy-sp.ay,sp.w,sp.h);break;
    }
    case 4:{const crs=courseOf(e.o);if(!crs)break;const sp=signSprite(crs);const[wx,wy]=P(e.o.x+3.85,e.o.y+3.85);c.drawImage(sp.cv,wx-sp.ax,wy-sp.ay,sp.w,sp.h);
+    const featured=Architect.get(park.architect.featured);
+    if(featured?.objId===e.o.id){sphere(c,wx+sp.w*.33,wy-29,9,'#efc463',{stroke:'#6f4a21'});sparkle(c,wx+sp.w*.33,wy-29,5,'#fff1b4');}
     if(crs.broken){const[bx,by]=P(e.o.x+2,e.o.y+2,62+Math.sin(t*4)*4);ell(c,bx,by,11,11,'#ff8c1a','rgba(0,0,0,.5)',1.5);txt(c,'!',bx,by+1,15,'#fff');}break;}
    case 5:{const g=THEMES[e.crs.theme].golf;const[bx,by]=P(e.o.x+(e.m.x+.5)/3,e.o.y+(e.m.y+.5)/3,7+13);const a=t*2.2+e.m.x;c.fillStyle=g.mill[0];c.strokeStyle=OUT;c.lineWidth=.8;
     for(let q=0;q<4;q++){const aa=a+q*Math.PI/2;c.save();c.translate(bx,by);c.rotate(aa);c.fillRect(1,-1.7,11.5,3.4);c.strokeRect(1,-1.7,11.5,3.4);c.restore();}ell(c,bx,by,2.3,2.3,g.mill[1]);break;}
@@ -327,10 +329,10 @@ const Render={cv:null,ctx:null,W:390,H:844,dpr:2,dprCap:2,t:0,T:[1,0,0],hot:[],l
   for(const zid of UNLOCK_ORDER){if(park.unlocked.has(zid))continue;const r=zoneRect(zid);c.save();tracePts(c,[P(r.x0,r.y0),P(r.x1+1,r.y0),P(r.x1+1,r.y1+1),P(r.x0,r.y1+1)]);c.clip();
    const ox=(t*6)%256,oy=(t*2.5)%256;c.translate(ox,oy);c.globalAlpha=.55;c.fillStyle=this.mistPat;const a=P(r.x0,r.y0),b=P(r.x1+1,r.y1+1);c.fillRect(P(r.x0,r.y1+1)[0]-ox-10,a[1]-oy-160,P(r.x1+1,r.y0)[0]-P(r.x0,r.y1+1)[0]+20,b[1]-a[1]+180);c.restore();}
   c.globalAlpha=1;},
- onCourse(g){const c=park.courses.get(g.course);if(!c||!g.golfHole){g._mv=false;g._o=null;return null;}
+ onCourse(g){const c=park.courses.get(g.course);if(!c||!g.golfHole){g._mv=false;g._bf=0;g._o=null;return null;}
   const h=Architect.hole(g.golfHole),site=Architect.physical(h?.site)||Architect.host(c)||c,o=objOfCourse(site);
   if(!o)return null;
-  const R=site.route,n=R.length;const p=clamp(1-g.timer/(g.dur||1),0,.999);
+  const R=h?.site===site.id?Architect.guestRoute(h):site.route,n=R.length;const p=clamp(1-g.timer/(g.dur||1),0,.999);
   const f=p*(n-1),i=Math.floor(f),fr=f-i;const a=R[i],b=R[Math.min(n-1,i+1)];const mv=clamp((fr-.62)/.38,0,1),e=easeInOut(mv);
   const off=(g.slot-.5)*.45;const x=o.x+lerp(a[0],b[0],e)+off*.5,y=o.y+lerp(a[1],b[1],e)-off*.5;g._mv=mv>0&&mv<1;g._bf=clamp(fr/.62,0,1);g._nb=b;g._o=o;return[x,y];},
  guest(c,g,pos,low,t,z){const x=pos?pos[0]:g.x,y=pos?pos[1]:g.y;const[wx,wy0]=P(x,y);const wy=wy0-(g.state==='play'?7:0);const L=LOOKS[g.look];

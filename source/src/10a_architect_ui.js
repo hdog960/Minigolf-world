@@ -24,7 +24,7 @@ const ArchitectUI={
     '<p class="arch-empty">Create a course, then choose holes from your library.</p>');
  },
  courseCard(c){
-  const status=c.status==='archived'?'Archived':c.status==='draft'?'Draft':!c.ready||!Architect.host(c)?'Needs repair':c.open?'Open':'Closed';
+  const status=c.status==='archived'?'Archived':c.status==='draft'?'Draft':!c.ready||!Architect.host(c)?'Needs repair':!c.open?'Closed':Architect.available(c)?'Open':'Under repair';
   return `<button class="arch-course-card" data-act="archCourse" data-id="${c.id}">${this.flag(c.theme)}<span><b>${esc(c.name)}</b><small>${esc(ARCHITECT_LENGTHS[c.size])} · ${c.holes.length} of ${c.size} holes${c.ready?' · Par '+c.par:''}</small></span><span class="arch-status">${park.architect.featured===c.id?'★ Featured':status}</span></button>`;
  },
  course(c,o){
@@ -34,6 +34,7 @@ const ArchitectUI={
   const nav='<div class="arch-nav">'+this.action('Route','archView','data-view="route"',o.view!=='records'?'green':'ghost')+
    this.action('Records & guests','archView','data-view="records"',o.view==='records'?'green':'ghost')+'</div>';
   if(o.view==='records')return nav+this.records(c);
+  if(o.choose)return this.library(o,c);
   const slots=c.slots.map((id,i)=>this.slot(c,id,i)).join('');
   const empty=c.slots.length<c.size?'<li class="arch-empty">Add '+(c.size-c.slots.length)+' more '+(c.size-c.slots.length===1?'hole':'holes')+' to finish this route.</li>':'';
   const worlds=c.worlds.map(z=>`<span class="arch-world" style="--world:${THEMES[z].accent}">${this.flag(z)}${esc(THEMES[z].short)}</span>`).join('');
@@ -46,7 +47,7 @@ const ArchitectUI={
    <p>${c.ready?this.suitability(c):'Select playable holes to calculate visitor suitability.'}</p></div>
    <div class="arch-actions">${published&&c.ready&&host?this.action(locked?'Resume round':'Play course','archPlay','', 'green'):''}
    ${c.ready&&!archived?this.action('Test full route','archTest','',published?'ghost':'green'):''}
-   ${published&&Architect.tournamentReady(c)?this.action('Enter tournament','archTournament'):''}
+   ${published&&Architect.tournamentReady(c)?this.action('Enter tournament','archTournament'):''}${host?this.action('Visit entrance','archVisit'):''}
    ${this.action('Rename','archRename')}${this.action('Duplicate','archDuplicate')}</div>
    ${locked?'<p class="warnbox">Finish or abandon the round before editing this route.</p>':''}
    <div class="arch-controls"><label>Course length<select id="archLength" ${locked?'disabled':''}>
@@ -60,8 +61,7 @@ const ArchitectUI={
    ${published&&c.open&&c.ready&&host?this.action(checked?'Unfeature course':'Feature course','archFeature'):''}
    ${archived?this.action('Restore draft','archUnarchive'):this.action('Archive','archArchive')}
    ${this.action('Delete course','archDelete','','red')}</div>
-   <h3>Playing order <small>${c.slots.length} / ${c.size}</small></h3>
-   ${o.choose?this.library(o,c):design}`;
+   <h3>Playing order <small>${c.slots.length} / ${c.size}</small></h3>${design}`;
  },
  suitability(c){
   const par=c.par/c.size;
@@ -141,16 +141,20 @@ const ArchitectUI={
   const current=c.revisions.find(r=>r.key===c.key);
   const revision=c.revisions.slice().reverse().map(r=>{
    const last=r.recent.at(-1);
-   const rows=r.holes.map(([name,theme,par],i)=>'<tr><th scope="row">'+esc(name)+'</th><td>'+esc(THEMES[theme].short)+'</td><td>'+par+'</td><td>'+
-    (last?(last[i+1]<0?'Picked up':Math.abs(last[i+1])):'–')+'</td></tr>').join('');
+   const rows=r.holes.map(([name,theme,par],i)=>{
+    const [rounds,strokes,best]=r.perHole[i];
+    return '<tr><th scope="row">'+esc(name)+'<small>'+esc(THEMES[theme].short)+'</small></th><td>'+par+'</td><td>'+
+     (last?(last[i+1]<0?'Picked up':Math.abs(last[i+1])):'–')+'</td><td>'+(best||'–')+'</td><td>'+
+     (rounds?(strokes/rounds).toFixed(1):'–')+'</td></tr>';
+   }).join('');
    return `<details class="arch-history" ${r===current?'open':''}><summary>Revision ${r.n} · ${r.holes.length} holes · Par ${r.par}${r===current?' · Current':''}</summary>
     ${statHTML([['Best',r.best?r.best.strokes+' · '+CourseRound.signed(r.best.strokes-r.par):'–'],['Rounds',r.played],['Aces',r.aces],['Avg strokes',r.ranked?(r.strokes/r.ranked).toFixed(1):'–']],4)}
     ${r.last?'<p class="hint">Last completed '+esc(new Date(r.last).toLocaleDateString())+'</p>':''}
-    <div class="scroll"><table class="score round-score"><thead><tr><th>Hole</th><th>World</th><th>Par</th><th>Last</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="scroll"><table class="score round-score"><thead><tr><th>Hole</th><th>Par</th><th>Last</th><th>Best</th><th>Avg</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${r.tournaments?'<p>'+r.tournaments+' tournaments</p>':''}${r.events.length?this.standings(r.events.at(-1)):''}</details>`;
   }).join('');
   return `<h3>Visitor performance</h3>${statHTML([['Booked',s.starts],['Finished',s.finished],['Rating',avg],['Revenue',fmt$(c.revTotal)]],4)}
-   <p class="hint">${s.starts?Math.round(s.finished/s.starts*100)+'% finished · '+s.repeat+' repeat rounds':'Visitor feedback appears after a round.'}</p>
+   <p class="hint">${s.starts?Math.round(s.finished/s.starts*100)+'% finished · '+s.repeat+' replayed · '+s.returned+' returned on a later visit':'Visitor feedback appears after a round.'}</p>
    ${s.finished?`<p>${s.price} found the fee high · ${s.difficulty} found it challenging · ${s.variety} played a mixed-world route</p>${favorite?'<p>Favorite hole <b>'+esc(favorite.name)+'</b></p>':''}`:''}
    ${s.days.length?'<details class="arch-history"><summary>Daily guest ratings</summary><ul>'+s.days.slice().reverse().map(([day,n,score])=>'<li>Day '+day+' · '+n+' rounds · '+(score/Math.max(1,n)).toFixed(1)+' ★</li>').join('')+'</ul></details>':''}
    <h3>Owner scorecards</h3><p class="hint">Changing the hole order, selection or playing geometry starts a new record category. Earlier scorecards stay here.</p>
@@ -236,6 +240,12 @@ Object.assign(Actions,{
  },
  archFee(el){const c=Architect.get(+el.dataset.id);if(c){c.fee=stepFee(c.fee,+el.dataset.d,0,60);Save.now(false);UI.renderSheet(true);}},
  archPlay(){const c=Architect.get(ArchitectUI.opts().id);if(CourseRound.locked(c))Actions.roundResume();else if(c)Architect.begin(c);},
+ archVisit(){
+  const c=Architect.get(ArchitectUI.opts().id),site=c&&Architect.host(c),o=site&&objOfCourse(site);
+  if(!o)return;
+  if(Owner.walking()){UI.closeSheet();Owner.approach({o});}
+  else Actions.courseOpen({dataset:{id:site.id}});
+ },
  archTest(){const c=Architect.get(ArchitectUI.opts().id);if(c)Architect.begin(c,'test');},
  archTournament(){
   const c=Architect.get(ArchitectUI.opts().id);

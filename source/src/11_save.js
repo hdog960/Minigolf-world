@@ -17,10 +17,10 @@ const RLE={enc(str){let o='',i=0;while(i<str.length){const ch=str[i];let j=i+1;w
  grid(a,max){let s='';for(let i=0;i<a.length;i++)s+=String.fromCharCode(97+Math.min(max,a[i]));return this.enc(s);},
  ungrid(str,a){const s=this.dec(str);for(let i=0;i<a.length;i++)a[i]=i<s.length?Math.max(0,s.charCodeAt(i)-97):0;}};
 const packHole=h=>{const o={i:h.id,n:h.name,t:RLE.enc(h.t),o:h.o.map(q=>q.d!==undefined?[q.k,q.x,q.y,q.d]:q.id!==undefined?[q.k,q.x,q.y,'#'+q.id]:[q.k,q.x,q.y]),tee:h.tee,cup:h.cup};if(h.best)o.b=h.best;if(h.ach&&Object.keys(h.ach).length)o.a=h.ach;if(h.custom)o.c=1;
- if(h.rev>1||h.updated||h.draft||h.retired||h.rounds)o.m=[h.rev||1,h.updated||0,+!!h.draft,+!!h.retired,h.rounds||0,h.strokes||0,h.aces||0];return o;};
+ if(h.rev>1||h.updated||h.draft||h.retired||h.rounds||h.independent)o.m=[h.rev||1,h.updated||0,+!!h.draft,+!!h.retired,h.rounds||0,h.strokes||0,h.aces||0,+!!h.independent];return o;};
 const unpackHole=h=>({id:architectReference(h.i)?h.i:undefined,n:h.n,t:/[0-9]/.test(h.t)?RLE.dec(h.t,GW*GH):h.t,o:(h.o||[]).map(q=>Array.isArray(q)?(q.length<4?{k:q[0],x:q[1],y:q[2]}:typeof q[3]==='string'&&q[3][0]==='#'?{k:q[0],x:q[1],y:q[2],id:+q[3].slice(1)}:{k:q[0],x:q[1],y:q[2],d:q[3]}):q),tee:h.tee,cup:h.cup,best:h.b??h.best??null,ach:h.a||h.ach||{},custom:!!(h.c||h.custom),
  rev:architectCount(h.m?.[0])||1,updated:architectCount(h.m?.[1],Number.MAX_SAFE_INTEGER),draft:h.m?.[2]===1,retired:h.m?.[3]===1,
- rounds:architectCount(h.m?.[4]),strokes:architectCount(h.m?.[5]),aces:architectCount(h.m?.[6])});
+ rounds:architectCount(h.m?.[4]),strokes:architectCount(h.m?.[5]),aces:architectCount(h.m?.[6]),independent:h.m?.[7]===1});
 const savePoint=p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isInteger(n)&&n>=0&&n<(i?GH:GW));
 function validSavedHole(h){
  if(!h||typeof h.t!=='string'||h.t.length>GW*GH*3||!savePoint(h.tee)||!savePoint(h.cup)||h.o!=null&&!Array.isArray(h.o))return false;
@@ -34,8 +34,8 @@ function packArchitect(p){
  return{v:1,holes:holes.map(h=>({z:h.theme,...packHole(h)})),courses:courses.map(c=>({
   id:c.id,name:c.name,size:c.size,status:c.status,slots:c.slots,host:c.host,open:c.open,fee:c.fee,
   plays:c.plays,playsToday:c.playsToday,revToday:c.revToday,revTotal:c.revTotal,lastEventDay:c.lastEventDay,
-  visitors:c.visitors,favorites:c.favorites,revisions:c.revisions
- })),featured:a.featured,awards:a.awards};
+  visitors:c.visitors,favorites:c.favorites&&Object.keys(c.favorites).length?c.favorites:undefined,revisions:c.revisions
+ })),featured:a.featured,awards:a.awards,returns:a.returns.length?a.returns:undefined};
 }
 function restoreArchitect(data){
  if(!data||data.v!==1)return;
@@ -51,14 +51,14 @@ function restoreArchitect(data){
  }
  for(const raw of Array.isArray(data.courses)?data.courses:[]){
   if(!raw||!Number.isSafeInteger(raw.id)||raw.id<1||raw.id>1e9||park.courses.has(raw.id)||Architect.get(raw.id))continue;
-  const size=ARCHITECT_LENGTHS[raw.size]?Number(raw.size):3;
+  const size=Object.hasOwn(ARCHITECT_LENGTHS,raw.size)?Number(raw.size):3;
   const c={id:raw.id,architect:true,name:architectName(raw.name,'Custom course'),size,
    status:['draft','published','archived'].includes(raw.status)?raw.status:'draft',
    slots:(Array.isArray(raw.slots)?raw.slots:[]).slice(0,size).map((id,i)=>architectReference(id)?id:'unavailable-'+i),
    host:Number.isSafeInteger(raw.host)?raw.host:null,open:raw.open===true,fee:architectCount(raw.fee,60),
    plays:architectCount(raw.plays),playsToday:architectCount(raw.playsToday),revToday:architectCount(raw.revToday),
    revTotal:architectCount(raw.revTotal),lastEventDay:architectCount(raw.lastEventDay),playingN:0,revisions:[],visitors:architectStats(),cond:100,broken:false};
-  for(const key of ['starts','finished','repeat','rating','price','difficulty','variety'])c.visitors[key]=architectCount(raw.visitors?.[key]);
+  for(const key of ['starts','finished','repeat','returned','rating','price','difficulty','variety'])c.visitors[key]=architectCount(raw.visitors?.[key]);
   c.visitors.favorite=architectReference(raw.visitors?.favorite)?raw.visitors.favorite:null;
   c.visitors.days=(Array.isArray(raw.visitors?.days)?raw.visitors.days:[]).filter(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)).slice(-14);
   c.favorites=Object.fromEntries(Object.entries(raw.favorites||{}).filter(([id,n])=>architectReference(id)&&Number.isFinite(n)).map(([id,n])=>[id,architectCount(n)]));
@@ -71,12 +71,17 @@ function restoreArchitect(data){
      a.standings.every(s=>s&&typeof s.name==='string'&&Number.isFinite(s.strokes))).slice(-5)};
    for(const key of ['n','par','played','ranked','strokes','aces','tournaments','lastEventDay'])r[key]=architectCount(record[key]);
    r.last=architectCount(record.last,Number.MAX_SAFE_INTEGER);
+   r.perHole=r.holes.map((_,i)=>[0,1,2,3].map(j=>architectCount(record.perHole?.[i]?.[j])));
    if(!Number.isFinite(r.best?.strokes)||r.best.strokes<1)r.best=null;
    c.revisions.push(r);
   }
   park.nextId=Math.max(park.nextId,c.id+1);park.architect.courses.set(c.id,c);Architect.sync(c);
  }
  if(park.courses.get(data.featured)?.architect)park.architect.featured=data.featured;
+ park.architect.returns=(Array.isArray(data.returns)?data.returns:[]).filter(entry=>
+  Array.isArray(entry)&&entry.length===5&&Number.isInteger(entry[0])&&Number.isSafeInteger(entry[1])&&
+  Number.isInteger(entry[2])&&!!LOOKS[entry[2]]&&[2,3,4].includes(entry[3])&&typeof entry[4]==='string'
+ ).slice(0,40).map(([day,id,look,pref,name])=>[day,id,look,pref,name.slice(0,30)]);
  for(const [key,value] of Object.entries(data.awards||{})){
   if(/^[\w:/-]{1,160}$/.test(key)&&value&&typeof value.name==='string')
    Object.defineProperty(park.architect.awards,key,{value:{name:value.name.slice(0,72),day:architectCount(value.day)},enumerable:true});
@@ -143,7 +148,7 @@ const Save={lastLocal:0,lastCloud:0,doc:null,cloudState:'checking',busy:false,ag
   Owner.reset();Owner.recover();Nav.rebuild();Render.prepare();this.warmStart(Math.min(d.guestsN||0,140));
   return p;},
  warmStart(n){if(n<=0||park.minute>=GATES_CLOSE)return;const tiles=[];const f=Nav.gateF;for(let i=0;i<MAP*MAP;i++)if(park.path[i]&&f&&f[i]>2&&zoneAt(i%MAP,(i/MAP)|0))tiles.push(i);if(!tiles.length)return;
-  for(let k=0;k<n;k++){spawnGuest();const g=park.guests[park.guests.length-1];const t=rpick(tiles);g.ix=g.nx=t%MAP;g.iy=g.ny=(t/MAP)|0;g.x=g.ix+.5+g.ox;g.y=g.iy+.5+g.oy;g.state='idle';g.timer=rrange(.1,2);g.enter=park.minute-rint(10,120);g.money=rint(15,90);}},
+  for(let k=0;k<n;k++){spawnGuest(false);const g=park.guests[park.guests.length-1];const t=rpick(tiles);g.ix=g.nx=t%MAP;g.iy=g.ny=(t/MAP)|0;g.x=g.ix+.5+g.ox;g.y=g.iy+.5+g.oy;g.state='idle';g.timer=rrange(.1,2);g.enter=park.minute-rint(10,120);g.money=rint(15,90);}},
  local(data){
   try{
    const blob=JSON.stringify(data);

@@ -19,8 +19,10 @@ const CourseRound={
   this.begin(course,kind);
  },
  begin(course,kind='play'){
+  if(course.architect&&!Architect.canBegin(course,kind))return;
   park.round={v:1,courseId:course.id,holeIds:course.holes.map(h=>h.id),index:0,phase:'playing',results:[],checkpoint:null};
-  if(course.architect)Object.assign(park.round,{kind,key:course.key,eventDay:kind==='tournament'?park.day:undefined});
+  if(course.architect)Object.assign(park.round,{kind,key:course.key,eventDay:kind==='tournament'?park.day:undefined,
+   tourKey:kind==='test'?'':Architect.tour(course)});
   this.resume();
   Tutor.event('golf');
   Save.now(false);
@@ -111,14 +113,15 @@ const CourseRound={
   const test=r.kind==='test';
   let cash=0,xp=test?0:5;
   if(!picked&&!test){
+   const bonus=h.independent?.23:1;
    if(!h.best||strokes<h.best)h.best=strokes;
    if(rel<=0)stats.golfPar[h.theme]=true;
    if(rel<=-1)stats.golfBirdie[h.theme]=true;
    if(strokes===1)stats.hio=(stats.hio||0)+1;
-   if(rel<=0&&!ach.par){ach.par=1;cash+=300;xp+=20;}
-   if(rel<=-1&&!ach.bird){ach.bird=1;cash+=700;xp+=30;}
-   if(strokes===1&&!ach.hio){ach.hio=1;cash+=2500;xp+=80;}
-   if(c.architect||h.rounds){h.rounds=(h.rounds||0)+1;h.strokes=(h.strokes||0)+strokes;if(strokes===1)h.aces=(h.aces||0)+1;}
+   if(rel<=0&&!ach.par){ach.par=1;cash+=Math.round(300*bonus);xp+=Math.round(20*bonus);}
+   if(rel<=-1&&!ach.bird){ach.bird=1;cash+=Math.round(700*bonus);xp+=Math.round(30*bonus);}
+   if(strokes===1&&!ach.hio){ach.hio=1;cash+=Math.round(2500*bonus);xp+=Math.round(80*bonus);}
+   h.rounds=(h.rounds||0)+1;h.strokes=(h.strokes||0)+strokes;if(strokes===1)h.aces=(h.aces||0)+1;
   }
   const result={strokes,penalties,picked,cash,xp};
   r.results.push(result);
@@ -154,6 +157,7 @@ const CourseRound={
    !Number.isInteger(r.index)||r.index<0||r.index>=c.holes.length)return null;
   if(c.architect&&(!Architect.playable(c)||r.key!==c.key||!['play','test','tournament'].includes(r.kind)||
    r.kind==='tournament'&&(!Number.isInteger(r.eventDay)||r.eventDay<1||r.eventDay>park.day)))return null;
+  if(c.architect&&r.tourKey&&!String(r.tourKey).split('/').every(z=>c.worlds.includes(z)))r.tourKey='';
   const length=r.results.length,complete=r.index===c.holes.length-1;
   if(!(r.phase==='playing'&&length===r.index||
    r.phase===(complete?'complete':'between')&&length===r.index+1))return null;
